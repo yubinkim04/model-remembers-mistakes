@@ -125,14 +125,3 @@ Colab). Their numbers are a demonstration of the loop and are not comparable wit
 * **Code**: MIT licence (`LICENSE`).
 
 A companion weight-space track of the same project lives elsewhere and is not part of this repository.
-
-## Citation
-
-```bibtex
-@misc{cui2026remember,
-  title  = {How Long Does a Model Remember Its Own Mistakes? Self-Written Memory Locks In, Pair by Pair},
-  author = {Cui, Richard and Kim, Yubin},
-  year   = {2026},
-  note   = {Course project final paper}
-}
-```
