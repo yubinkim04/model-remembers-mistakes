@@ -88,12 +88,32 @@ The loop in `twinmem/loop/` is the paper's: table memory with the twin's record 
 from the same database, every executing answer stored, a correct and a wrong start, grading by executing the query
 against the Spider database. It also has the conversation and memory-file forms of Section 5.4.
 
+vLLM pins its own torch, so install it in a separate venv and keep the default `.venv` for setup, quickstart and
+test (on a machine with a CUDA GPU):
+
 ```bash
-pip install -r requirements-serve.txt                 # vLLM, on a machine with a CUDA GPU
-make serve MODEL=qwen3.8-27b PORT=8000                 # prints and checks the vllm serve command; EXEC=1 runs it
+make setup                                             # .venv: setup, quickstart, reproduce, test, loop
+uv venv -p 3.12 .venv-serve && VIRTUAL_ENV=.venv-serve uv pip install -r requirements-serve.txt   # vLLM only
+make serve VENV=.venv-serve MODEL=qwen3.8-27b PORT=8000 TP=2 MAX_LEN=16384   # prints the command; EXEC=1 runs it
 make loop BASE_URL=http://localhost:8000/v1 MODEL=qwen3.8-27b ARGS="--pairs 10 --gens 3"
 python -m twinmem loop --dry-run --forms table,conversation,file   # builds every request, sends nothing
 ```
+
+* **Served name.** `make serve` prints the served model name, which `make loop` takes as `MODEL`. For a bare Hugging
+  Face id it is the lower-cased basename: `make serve MODEL=Qwen/Qwen2.5-Coder-1.5B-Instruct` serves
+  `MODEL=qwen2.5-coder-1.5b-instruct`.
+* **The paper's model.** Qwen 27B (`qwen3.8-27b`) needs about 55 GB in bf16: use 2 × 80 GB GPUs (e.g. A100/H100)
+  with `TP=2`. A shorter `MAX_LEN` (e.g. 16384) is fine for the loop, whose prompts are short; the default is the
+  paper's 262144. The command pins the paper's checkpoint revision and server flags; the paper's server also set
+  `--kv-cache-dtype bfloat16` (on TPUs), which is left out here because that value is not confirmed for CUDA builds
+  of vLLM.
+* **Sampling.** The loop sends only temperature 0.7 and top-p 0.8 (and the 400-token cap), as in the paper; the
+  server's default generation config supplies the rest, as it did for the paper's runs.
+* **uv cache.** `uv` caches under `~/.cache/uv`; set `UV_CACHE_DIR` on shared machines or small quotas.
+* **Tested on** 1 × L40S (CUDA 13.2 driver, vLLM 0.35.0): the Colab notebook with its GPU live part (about 2 min),
+  and serve plus loop with the 1.5B model; 2 × A100 80GB (vLLM 0.35.0, torch 2.14): serving the 27B with `TP=2`
+  and `MAX_LEN=16384`, the loop with 10 pairs and 2 generations, and `make test` passing. These GPU runs used the serve command before the revision pin, `--seed 0`,
+  `--max-num-seqs 64` and `--no-enable-prefix-caching` were added.
 
 Defaults are small (10 start-sensitive pairs, 3 generations, both starts: 120 calls). For the paper's main model the
 study's start notes are bundled; any other model is first sampled without memory to find its own wrong notes.

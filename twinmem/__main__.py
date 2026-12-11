@@ -158,10 +158,12 @@ def cmd_serve(a):
         sys.exit(f"serve: {ex}")
     print(text)
     if a.exec:
-        import shutil
-        if shutil.which(cmd[0]) is None:
+        if serve.find_vllm() is None:
             sys.exit("vllm is not installed: pip install -r requirements-serve.txt (needs a CUDA GPU)")
-        os.execvp(cmd[0], cmd)
+        # vllm's own helpers (e.g. ninja) live next to it: put its folder on PATH, as activating the venv would
+        env = dict(os.environ, PATH=os.path.dirname(cmd[0]) + os.pathsep + os.environ.get("PATH", ""))
+        sys.stdout.flush()
+        os.execve(cmd[0], cmd, env)
 
 
 def cmd_data(a):
@@ -241,7 +243,8 @@ def main(argv=None):
     p = sub.add_parser("serve", help="print (and with --exec run) the vLLM command for a model")
     p.add_argument("--model", default="qwen3.8-27b")
     p.add_argument("--port", type=int, default=8000)
-    p.add_argument("--max_model_len", type=int, default=None)
+    p.add_argument("--max_model_len", type=int, default=None,
+                   help="context length (default: the paper's value for the model); the loop's prompts are short")
     p.add_argument("--tp", type=int, default=None, metavar="N", help="tensor-parallel size (GPUs per model copy)")
     p.add_argument("--exec", action="store_true", help="run the command (needs vllm and a GPU)")
     p.set_defaults(fn=cmd_serve)

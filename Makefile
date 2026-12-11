@@ -6,6 +6,8 @@ MODEL   ?= qwen3.8-27b
 PORT    ?= 8000
 BASE_URL ?= http://localhost:$(PORT)/v1
 ARGS    ?=
+TP      ?=
+MAX_LEN ?=
 
 .PHONY: setup setup-live quickstart reproduce figures loop serve data test clean
 
@@ -32,8 +34,8 @@ figures:
 loop:                        ## live loop against an OpenAI-compatible server: make loop BASE_URL=... MODEL=... ARGS="--pairs 20"
 	$(PY) -m twinmem loop --base-url $(BASE_URL) --model $(MODEL) $(ARGS)
 
-serve:                       ## print and check the vLLM command (EXEC=1 runs it)
-	$(PY) -m twinmem serve --model $(MODEL) --port $(PORT) $(if $(EXEC),--exec,) $(ARGS)
+serve:                       ## print and check the vLLM command (EXEC=1 runs it; TP=2 GPUs, MAX_LEN=16384 context)
+	$(PY) -m twinmem serve --model $(MODEL) --port $(PORT)$(if $(TP), --tp $(TP))$(if $(MAX_LEN), --max_model_len $(MAX_LEN))$(if $(EXEC), --exec) $(ARGS)
 
 data:                        ## full Spider development set from its official archive (for loop --full)
 	$(PY) -m twinmem data
