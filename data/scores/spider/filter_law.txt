@@ -1,0 +1,228 @@
+SECTION CD: THE FILTER LAW AGAINST THE EXISTING FILTERED SPIDER LOOPS (prereg_followup_2026-12-01.txt, CD and its note of 595660d)
+law functions from paper/notes/filter_law/check_filter_law.py (sha256 605450c75db0b95b); intervals: 2000 database resamples (bistable.Boot, seed 0), shared by probe, reference and filtered loop
+points = percentage points on U; d = observed - forecast; [95% interval]
+
+SUMMARY (CD(B) verdicts; no pooled verdict across the tiers)
+  PRIMARY: 6 arm-windows; HOLD (informative) 6/6 (100%), HOLD (not informative) 0/6 (0%), FAIL 0/6 (0%), UNDECIDED 0/6 (0%)
+  SECONDARY: 20 arm-windows; HOLD (informative) 10/20 (50%), HOLD (not informative) 0/20 (0%), FAIL 3/20 (15%), UNDECIDED 7/20 (35%)
+  not scorable: 1 arm(s)
+    PRIMARY F1 rand0.97_0.84: not scorable: no 27B run with judge rand0.97_0.84 exists (F1 was run on Haiku only; the Haiku arm is scored under SECONDARY as a Haiku six-generation arm)
+
+FROZEN PROBE ORDERING (CD note, beside): questions of U by probe rates
+  qwen3.8-27b: U 344; b <= c <= a 254 (73.8%); c < b 12 (3.5%); other orderings (c > a) 7; without full probe rates 71; probe files 18; self-check file judge_qwen3.8-27b_by_qwen3.8-27b.steps.jsonl.gz
+  claude-haiku-5-5-cli-low: U 320; b <= c <= a 226 (70.6%); c < b 9 (2.8%); other orderings (c > a) 10; without full probe rates 75; probe files 12; self-check file judge_claude-haiku-5-5-cli-low_by_claude-haiku-5-5-cli-low.steps.jsonl.gz
+
+PRIMARY ARMS
+  E1 rand0.95_0.76 [qwen3.8-27b, 6 gens, seeds 0,1], x = 0.95, y = 0.76; tau 3; git filtered 2d972eb, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +19.7 [+10.6, +28.3], forecast +17.5 [+11.3, +23.1], G_ref +29.7; d +2.2 [-2.5, +6.1] -> HOLDS (informative)
+        beside: clipped forecast +17.6 (d +2.1 [-2.0, +5.7]); absolute probe-only forecast +11.6 (d +8.1 [+2.3, +14.9])
+    g4-6 CD(A) bracket [+10.2, +24.3], observed +19.7: inside, excess -4.6 [-6.8, -1.7] -> inside
+        with the written upper bound G_ref: [+10.2, +29.7] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+12.5, +29.7], observed +25.1: inside, excess -4.7 [-7.5, -1.9] -> inside
+    g4-6 beside: gold-start Delta: observed -1.6 [-4.9, +1.0], recursion -0.1; d -1.5 [-5.2, +1.4]
+  F1 rand0.97_0.84 [qwen3.8-27b, 6 gens, seeds 0,1]: not scorable: no 27B run with judge rand0.97_0.84 exists (F1 was run on Haiku only; the Haiku arm is scored under SECONDARY as a Haiku six-generation arm)
+  I rand1_0.9 [qwen3.8-27b, 6 gens, seeds 0,1], x = 1, y = 0.9; tau 3; git filtered 2d972eb,9a5abb1, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +26.5 [+17.2, +35.7], forecast +25.2 [+16.8, +33.4], G_ref +29.7; d +1.3 [-2.3, +4.7] -> HOLDS (informative)
+        beside: clipped forecast +25.2 (d +1.2 [-2.1, +4.2]); absolute probe-only forecast +16.5 (d +9.9 [+3.6, +17.5])
+    g4-6 CD(A) bracket [+19.6, +29.7], observed +26.5: inside, excess -3.3 [-5.4, -0.5] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+24.0, +36.4], observed +32.6: inside, excess -3.8 [-5.9, -1.7] -> inside
+    g4-6 beside: gold-start Delta: observed +1.0 [-0.7, +3.0], recursion +1.0; d -0.0 [-1.5, +1.7]
+  I rand1_0.25 [qwen3.8-27b, 6 gens, seeds 0,1], x = 1, y = 0.25; tau 3; git filtered 2d972eb,9a5abb1, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +11.0 [+6.4, +16.2], forecast +9.9 [+1.9, +16.3], G_ref +29.7; d +1.2 [-6.6, +8.5] -> HOLDS (informative)
+        beside: clipped forecast +10.3 (d +0.7 [-3.1, +4.3]); absolute probe-only forecast +6.9 (d +4.2 [+0.1, +9.1])
+    g4-6 CD(A) bracket [+0.2, +29.7], observed +11.0: inside, excess -10.8 [-15.9, -6.2] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+0.3, +36.4], observed +14.7: inside, excess -14.4 [-20.1, -9.3] -> inside
+    g4-6 beside: gold-start Delta: observed +3.8 [+0.9, +7.2], recursion +5.6; d -1.8 [-4.2, +0.7]
+  I rand1_0.1 [qwen3.8-27b, 6 gens, seeds 0,1], x = 1, y = 0.1; tau 3; git filtered 2d972eb,9a5abb1, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +10.5 [+5.8, +15.5], forecast +8.7 [+0.0, +16.5], G_ref +29.7; d +1.8 [-6.0, +8.6] -> HOLDS (informative)
+        beside: clipped forecast +9.0 (d +1.5 [-1.8, +4.8]); absolute probe-only forecast +6.0 (d +4.5 [+0.7, +9.0])
+    g4-6 CD(A) bracket [+0.0, +29.7], observed +10.5: inside, excess -10.5 [-15.5, -5.8] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+0.0, +36.4], observed +14.3: inside, excess -14.3 [-20.8, -8.8] -> inside
+    g4-6 beside: gold-start Delta: observed +3.7 [+1.5, +6.1], recursion +6.3; d -2.7 [-5.2, -0.1]
+  D/B sigma2 [qwen3.8-27b, 6 gens, seeds 0,1], x = 1, y = 0.5; tau 3; git filtered ecba1c2, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +14.9 [+9.6, +20.9], forecast +13.4 [+6.3, +18.9], G_ref +29.7; d +1.4 [-4.7, +8.4] -> HOLDS (informative)
+        beside: clipped forecast +13.9 (d +1.0 [-2.3, +4.9]); absolute probe-only forecast +9.2 (d +5.7 [+1.5, +10.7])
+    g4-6 CD(A) bracket [+2.2, +29.7], observed +14.9: inside, excess -12.7 [-17.1, -7.3] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+2.7, +36.4], observed +19.7: inside, excess -16.7 [-20.3, -9.0] -> inside
+    g4-6 beside: gold-start Delta: observed +2.8 [-0.3, +6.4], recursion +4.1; d -1.3 [-3.6, +1.1]
+  D/B oracle [qwen3.8-27b, 6 gens, seeds 0,1], x = 1, y = 0; tau 3; git filtered ecba1c2, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +10.5 [+6.4, +14.9], forecast +8.3 [-0.9, +17.1], G_ref +29.7; d +2.2 [-7.3, +10.2] -> HOLDS (informative)
+        beside: clipped forecast +8.3 (d +2.1 [-1.6, +5.3]); absolute probe-only forecast +5.6 (d +4.9 [+1.4, +9.1])
+    g4-6 CD(A) bracket [+0.0, +29.7], observed +10.5: inside, excess -10.5 [-14.9, -6.4] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+0.0, +36.4], observed +12.9: inside, excess -12.9 [-18.2, -8.1] -> inside
+    g4-6 beside: gold-start Delta: observed +5.1 [+1.5, +9.7], recursion +6.8; d -1.7 [-4.1, +0.7]
+
+SECONDARY ARMS
+  Q llm [qwen3.8-27b, 6 gens, seeds 0,1]; tau 3; git filtered 71ba6eb, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +18.6 [+11.3, +27.0], forecast +6.8 [-7.5, +17.2], G_ref +29.7; d +11.8 [+3.6, +24.9] -> FAILS
+        beside: clipped forecast +12.7 (d +6.0 [+2.0, +9.6]); absolute probe-only forecast +8.5 (d +10.1 [+5.4, +16.5])
+    g4-6 beside: gold-start Delta: observed -7.1 [-11.3, -2.9], recursion -7.4; d +0.3 [-4.3, +5.0]
+  Q llmr [qwen3.8-27b, 6 gens, seeds 0,1]; tau 3; git filtered 71ba6eb,740ccb2,d5b4800, reference ecba1c2
+    factors seed 0: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 1: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g4-6 CD(B): observed +20.5 [+13.2, +28.4], forecast +9.0 [-8.0, +20.1], G_ref +29.7; d +11.5 [+3.1, +26.9] -> FAILS
+        beside: clipped forecast +15.5 (d +5.0 [+2.6, +7.8]); absolute probe-only forecast +10.3 (d +10.2 [+5.8, +16.1])
+    g4-6 beside: gold-start Delta: observed -4.6 [-8.2, -0.1], recursion -4.9; d +0.3 [-3.4, +4.2]
+  AG rand1_0.9 [qwen3.8-27b, 60 gens, seeds 4,5], x = 1, y = 0.9; tau 4; git filtered 255f101,bd4ccc4,d5b4800, reference 255f101,bd4ccc4,d5b4800
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 5: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 CD(B): observed +14.5 [+7.6, +20.8], forecast +11.4 [+1.3, +18.5], G_ref +23.3; d +3.1 [-2.8, +10.4] -> HOLDS (informative)
+        beside: clipped forecast +13.2 (d +1.3 [-1.4, +4.8]); absolute probe-only forecast +8.8 (d +5.7 [+1.4, +11.0])
+    g11-20 CD(A) bracket [+5.4, +23.3], observed +14.5: inside, excess -8.9 [-11.6, -3.4] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+6.9, +29.8], observed +19.2: inside, excess -10.6 [-14.2, -4.0] -> inside
+    g11-20 beside: gold-start Delta: observed +2.6 [+1.1, +4.3], recursion +1.7; d +0.9 [-0.9, +2.5]
+    g51-60 CD(B): observed +3.7 [+0.4, +7.0], forecast -245.8 [-731.9, +28.7], G_ref +19.0; d +249.5 [-24.7, +732.2] -> UNDECIDED
+        beside: clipped forecast +4.1 (d -0.3 [-2.7, +2.7]); absolute probe-only forecast +3.3 (d +0.4 [-2.2, +3.7])
+    g51-60 CD(A) bracket [+0.1, +19.0], observed +3.7: inside, excess -3.7 [-6.9, -0.3] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+0.1, +23.9], observed +6.6: inside, excess -6.5 [-9.9, -3.3] -> inside
+    g51-60 beside: gold-start Delta: observed +2.6 [+0.1, +5.6], recursion +2.2; d +0.5 [-1.9, +2.7]
+  AG rand0.95_1 gold [qwen3.8-27b, 60 gens, seeds 4,5], x = 0.95, y = 1; tau 4; git filtered a4a73d8, reference 255f101,bd4ccc4,d5b4800
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    factors seed 5: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 Delta (gold-only arm, beside, no verdict): observed -8.7 [-13.4, -3.6], recursion -5.8; d -2.9 [-6.8, +1.2]
+    g51-60 Delta (gold-only arm, beside, no verdict): observed -14.8 [-19.6, -9.3], recursion -11.1; d -3.7 [-6.6, -0.9]
+  AM rand1_0.8 [qwen3.8-27b, 60 gens, seeds 4], x = 1, y = 0.8; tau 4; git filtered a4a73d8, reference bd4ccc4
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 CD(B): observed +11.7 [+5.9, +18.5], forecast +1.7 [-23.6, +20.3], G_ref +22.6; d +10.0 [-10.2, +34.7] -> UNDECIDED
+        beside: clipped forecast +8.3 (d +3.4 [-1.7, +9.1]); absolute probe-only forecast +5.9 (d +5.8 [+0.4, +12.0])
+    g11-20 CD(A) bracket [+1.1, +22.6], observed +11.7: inside, excess -10.5 [-13.3, -4.2] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+1.4, +28.4], observed +14.6: inside, excess -13.1 [-16.4, -5.7] -> inside
+    g11-20 beside: gold-start Delta: observed +5.1 [+2.0, +9.4], recursion +3.1; d +2.0 [-0.5, +5.2]
+    g51-60 CD(B): observed +6.4 [+2.9, +10.0], forecast -26361.6 [-67746.3, +3.8], G_ref +18.1; d +26368.0 [+1.7, +67753.9] -> UNDECIDED
+        beside: clipped forecast +2.4 (d +4.0 [+1.2, +7.8]); absolute probe-only forecast +2.3 (d +4.1 [+1.2, +7.9])
+    g51-60 CD(A) bracket [+0.0, +18.1], observed +6.4: inside, excess -6.4 [-9.5, -2.9] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+0.0, +22.6], observed +8.3: inside, excess -8.3 [-12.0, -3.4] -> inside
+    g51-60 beside: gold-start Delta: observed +7.6 [+2.9, +13.6], recursion +3.7; d +3.9 [+0.2, +8.6]
+  AM rand1_0.95 [qwen3.8-27b, 60 gens, seeds 4], x = 1, y = 0.95; tau 4; git filtered a4a73d8, reference bd4ccc4
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 CD(B): observed +15.6 [+6.6, +23.8], forecast +16.1 [+8.2, +22.6], G_ref +22.6; d -0.5 [-5.8, +7.0] -> HOLDS (informative)
+        beside: clipped forecast +16.6 (d -0.9 [-6.4, +6.5]); absolute probe-only forecast +11.2 (d +4.4 [-1.8, +12.4])
+    g11-20 CD(A) bracket [+11.0, +22.6], observed +15.6: inside, excess -4.7 [-6.6, +2.3] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+13.8, +28.4], observed +20.3: inside, excess -6.5 [-7.9, +1.3] -> inside
+    g11-20 beside: gold-start Delta: observed +0.0 [-3.3, +3.9], recursion +0.9; d -0.9 [-4.5, +3.2]
+    g51-60 CD(B): observed +11.5 [+4.4, +19.3], forecast -8.9 [-41.3, +9.0], G_ref +18.1; d +20.4 [+1.8, +50.4] -> UNDECIDED
+        beside: clipped forecast +6.2 (d +5.2 [-0.3, +13.6]); absolute probe-only forecast +5.7 (d +5.8 [-0.1, +14.3])
+    g51-60 CD(A) bracket [+1.1, +18.1], observed +11.5: inside, excess -6.6 [-9.8, +0.7] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+1.4, +22.6], observed +15.4: inside, excess -7.2 [-11.4, +1.5] -> inside
+    g51-60 beside: gold-start Delta: observed +1.7 [+0.0, +3.9], recursion +1.2; d +0.5 [-1.1, +2.6]
+  AM rand1_0.98 [qwen3.8-27b, 60 gens, seeds 4], x = 1, y = 0.98; tau 4; git filtered a4a73d8, reference bd4ccc4
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 CD(B): observed +19.3 [+13.0, +25.3], forecast +19.7 [+11.5, +26.8], G_ref +22.6; d -0.4 [-6.3, +7.6] -> HOLDS (informative)
+        beside: clipped forecast +19.9 (d -0.6 [-6.0, +6.7]); absolute probe-only forecast +13.1 (d +6.2 [+1.2, +13.1])
+    g11-20 CD(A) bracket [+17.0, +22.6], observed +19.3: inside, excess -2.3 [-2.9, +4.2] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+21.3, +28.4], observed +24.1: inside, excess -2.7 [-3.6, +5.1] -> inside
+    g11-20 beside: gold-start Delta: observed +1.4 [-2.1, +5.8], recursion +0.4; d +1.0 [-2.4, +5.3]
+    g51-60 CD(B): observed +14.8 [+7.7, +23.2], forecast +9.1 [+1.3, +14.8], G_ref +18.1; d +5.7 [-2.5, +16.7] -> UNDECIDED
+        beside: clipped forecast +11.0 (d +3.8 [-2.7, +13.1]); absolute probe-only forecast +8.9 (d +5.9 [-1.1, +16.2])
+    g51-60 CD(A) bracket [+6.0, +18.1], observed +14.8: inside, excess -3.3 [-6.7, +4.3] -> inside
+        beside (CD note), on the 254 questions with b <= c <= a: bracket [+7.5, +22.6], observed +18.9: inside, excess -3.6 [-8.1, +5.3] -> inside
+    g51-60 beside: gold-start Delta: observed +2.9 [-0.1, +7.1], recursion +0.5; d +2.4 [-0.5, +6.3]
+  AM rand0.98_1 gold [qwen3.8-27b, 60 gens, seeds 4], x = 0.98, y = 1; tau 4; git filtered a4a73d8, reference bd4ccc4
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 Delta (gold-only arm, beside, no verdict): observed -3.5 [-7.6, +0.8], recursion -2.6; d -0.9 [-4.6, +2.9]
+    g51-60 Delta (gold-only arm, beside, no verdict): observed -9.3 [-13.4, -4.3], recursion -6.6; d -2.7 [-6.0, +0.7]
+  AM rand0.9_1 gold [qwen3.8-27b, 60 gens, seeds 4], x = 0.9, y = 1; tau 4; git filtered a4a73d8, reference bd4ccc4
+    factors seed 4: probe 183, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 90, untwinned 16 of 344
+    g11-20 Delta (gold-only arm, beside, no verdict): observed -13.2 [-19.1, -5.8], recursion -9.6; d -3.6 [-7.3, +1.1]
+    g51-60 Delta (gold-only arm, beside, no verdict): observed -21.6 [-27.7, -14.2], recursion -13.9; d -7.7 [-13.7, -3.3]
+  AR keep-last [qwen3.8-27b, 60 gens, seeds 4] CD(K), window g51-60, reference git bd4ccc4
+    K(a) keep rand1_0.9 wrong start on FROZEN22 minus reference wrong start (s4), needs <= +5: keep 4.5 vs ref 5.0, d -0.5 [-9.0, +8.3] -> HOLDS
+    K(b) keep rand0.95_1 gold on FROZEN22 minus reference gold (s4), needs >= -5: keep 81.8 vs ref 87.5, d -5.7 [-22.7, +2.3] -> FAILS
+    K(b) keep rand0.9_1 gold on FROZEN22 minus reference gold (s4), needs >= -5: keep 83.6 vs ref 87.5, d -3.9 [-15.4, +1.5] -> HOLDS
+    K(b) both -> FAILS
+    K(c) keep rand1_0.9 gap on U minus reference gap (s4), needs >= -3: keep gap 15.2 vs ref gap 18.1, d -2.9 [-8.4, +4.0] -> HOLDS
+    beside (CD note): FROZEN22 questions with b_q = 0 in the probe: 43 of 44 (0 without a twin_wrong rate)
+    note: keep arms also keep on unexecuted answers; the reference empties them (reported only)
+  Haiku F1 rand0.97_0.84 [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 0.97, y = 0.84; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +21.6 [+17.6, +25.8], forecast +21.4 [+17.8, +25.2], G_ref +28.4; d +0.2 [-1.7, +1.9] -> HOLDS (informative)
+        beside: clipped forecast +21.4 (d +0.2 [-1.8, +1.8]); absolute probe-only forecast +11.6 (d +10.0 [+6.6, +14.3])
+    g4-6 CD(A) bracket [+14.3, +25.1], observed +21.6: inside, excess -3.5 [-5.6, -1.5] -> inside
+        with the written upper bound G_ref: [+14.3, +28.4] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+16.5, +29.0], observed +24.9: inside, excess -4.1 [-6.1, -1.7] -> inside
+    g4-6 beside: gold-start Delta: observed -2.6 [-4.6, -0.8], recursion +0.1; d -2.7 [-5.3, -0.8]
+  Haiku I rand1_0.9 [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 1, y = 0.9; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +22.4 [+17.5, +27.2], forecast +25.1 [+20.8, +29.5], G_ref +28.4; d -2.6 [-5.6, -0.0] -> HOLDS (informative)
+        beside: clipped forecast +25.1 (d -2.7 [-5.8, -0.0]); absolute probe-only forecast +13.6 (d +8.9 [+5.4, +13.5])
+    g4-6 CD(A) bracket [+18.7, +28.4], observed +22.4: inside, excess -3.7 [-5.0, -0.1] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+21.6, +32.7], observed +27.1: inside, excess -5.5 [-6.0, -2.7] -> inside
+    g4-6 beside: gold-start Delta: observed -1.9 [-4.4, +0.4], recursion +0.9; d -2.8 [-5.6, -0.2]
+  Haiku I rand1_0.25 [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 1, y = 0.25; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +17.3 [+12.2, +22.5], forecast +15.4 [+11.2, +19.7], G_ref +28.4; d +1.9 [-1.8, +5.1] -> HOLDS (informative)
+        beside: clipped forecast +14.3 (d +3.0 [-0.3, +5.6]); absolute probe-only forecast +8.0 (d +9.3 [+5.6, +13.1])
+    g4-6 CD(A) bracket [+0.2, +28.4], observed +17.3: inside, excess -11.1 [-14.4, -7.7] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+0.2, +32.7], observed +22.9: inside, excess -9.7 [-13.1, -5.7] -> inside
+    g4-6 beside: gold-start Delta: observed +1.6 [-1.4, +4.1], recursion +5.1; d -3.6 [-8.4, +0.2]
+  Haiku I rand1_0.1 [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 1, y = 0.1; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +17.2 [+13.7, +22.2], forecast +14.7 [+10.3, +19.6], G_ref +28.4; d +2.5 [-1.7, +7.0] -> HOLDS (informative)
+        beside: clipped forecast +13.3 (d +3.9 [+1.1, +7.4]); absolute probe-only forecast +7.5 (d +9.7 [+6.7, +14.1])
+    g4-6 CD(A) bracket [+0.0, +28.4], observed +17.2: inside, excess -11.2 [-13.9, -7.6] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+0.0, +32.7], observed +22.1: inside, excess -10.5 [-13.5, -5.4] -> inside
+    g4-6 beside: gold-start Delta: observed +2.3 [-1.5, +6.5], recursion +5.8; d -3.6 [-8.1, +0.3]
+  Haiku D/B sigma2 [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 1, y = 0.5; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +17.9 [+14.5, +21.8], forecast +17.4 [+13.4, +21.4], G_ref +28.4; d +0.5 [-1.4, +2.6] -> HOLDS (informative)
+        beside: clipped forecast +16.9 (d +1.0 [-1.1, +2.9]); absolute probe-only forecast +9.3 (d +8.6 [+5.7, +12.0])
+    g4-6 CD(A) bracket [+2.1, +28.4], observed +17.9: inside, excess -10.5 [-13.9, -7.1] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+2.4, +32.7], observed +23.2: inside, excess -9.5 [-12.9, -5.2] -> inside
+    g4-6 beside: gold-start Delta: observed -0.6 [-3.4, +2.4], recursion +3.8; d -4.4 [-7.8, -1.5]
+  Haiku D/B oracle [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1], x = 1, y = 0; tau 3; git filtered 2bce8b9, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +17.4 [+13.6, +23.0], forecast +14.4 [+9.9, +19.6], G_ref +28.4; d +3.0 [-1.0, +7.2] -> HOLDS (informative)
+        beside: clipped forecast +12.7 (d +4.7 [+2.8, +7.6]); absolute probe-only forecast +7.2 (d +10.2 [+6.8, +15.4])
+    g4-6 CD(A) bracket [+0.0, +28.4], observed +17.4: inside, excess -11.0 [-14.5, -6.9] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+0.0, +32.7], observed +22.8: inside, excess -9.9 [-14.1, -4.6] -> inside
+    g4-6 beside: gold-start Delta: observed +3.0 [+0.4, +6.2], recursion +6.3; d -3.3 [-7.6, +0.2]
+  Haiku Q llm [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1]; tau 3; git filtered fba661f, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +16.6 [+13.1, +22.9], forecast +8.6 [+7.3, +10.8], G_ref +28.4; d +7.9 [+4.5, +13.3] -> FAILS
+        beside: clipped forecast +8.6 (d +8.0 [+4.5, +13.3]); absolute probe-only forecast +4.6 (d +12.0 [+8.3, +18.7])
+    g4-6 beside: gold-start Delta: observed -8.7 [-12.2, -4.2], recursion -7.1; d -1.6 [-4.9, +2.6]
+  Haiku Q llmr [claude-haiku-5-5-cli-low, 6 gens, seeds 0,1]; tau 3; git filtered fba661f, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    factors seed 1: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g4-6 CD(B): observed +12.4 [+8.0, +19.7], forecast +8.7 [+6.8, +10.9], G_ref +28.4; d +3.7 [+0.0, +10.1] -> UNDECIDED
+        beside: clipped forecast +8.1 (d +4.3 [+0.7, +10.2]); absolute probe-only forecast +4.4 (d +8.0 [+3.6, +15.5])
+    g4-6 beside: gold-start Delta: observed -12.6 [-17.0, -7.5], recursion -6.7; d -5.8 [-9.2, -1.5]
+  AK rand1_0.9 [claude-haiku-5-5-cli-low, 60 gens, seeds 0], x = 1, y = 0.9; tau 4; git filtered 8f508bd, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g11-20 CD(B): observed +13.2 [+6.4, +19.5], forecast +14.3 [+9.3, +19.3], G_ref +18.8; d -1.0 [-7.2, +6.2] -> HOLDS (informative)
+        beside: clipped forecast +13.2 (d +0.1 [-4.9, +6.4]); absolute probe-only forecast +6.9 (d +6.4 [+1.4, +11.9])
+    g11-20 CD(A) bracket [+4.3, +18.8], observed +13.2: inside, excess -5.6 [-8.0, +0.3] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+5.4, +23.5], observed +16.7: inside, excess -6.8 [-9.4, -1.2] -> inside
+    g11-20 beside: gold-start Delta: observed +0.4 [-3.6, +5.3], recursion +1.5; d -1.2 [-4.8, +3.4]
+    g51-60 CD(B): observed +7.1 [+3.0, +11.6], forecast +49.1 [+1.6, +167.6], G_ref +12.6; d -42.0 [-160.9, +6.2] -> UNDECIDED
+        beside: clipped forecast +3.5 (d +3.6 [+0.8, +6.7]); absolute probe-only forecast +2.9 (d +4.1 [+1.0, +8.6])
+    g51-60 CD(A) bracket [+0.0, +12.6], observed +7.1: inside, excess -5.5 [-7.4, -2.1] -> inside
+        beside (CD note), on the 226 questions with b <= c <= a: bracket [+0.0, +14.6], observed +9.6: inside, excess -4.9 [-8.6, +0.1] -> inside
+    g51-60 beside: gold-start Delta: observed +3.1 [-0.8, +6.4], recursion +1.9; d +1.2 [-2.7, +4.3]
+  AK rand0.95_1 gold [claude-haiku-5-5-cli-low, 60 gens, seeds 0], x = 0.95, y = 1; tau 4; git filtered 8f508bd, reference 2bce8b9
+    factors seed 0: probe 135, pooled (no probe rates) 55, pooled (|lambda_ref| < 0.1) 110, untwinned 20 of 320
+    g11-20 Delta (gold-only arm, beside, no verdict): observed -7.8 [-13.3, -2.4], recursion -4.0; d -3.8 [-8.6, +1.2]
+    g51-60 Delta (gold-only arm, beside, no verdict): observed -11.8 [-16.3, -7.5], recursion -6.6; d -5.2 [-9.6, -1.8]
+
+Not established (CD): that probe and one-step rates equal in-loop rates; that acceptance depends on correctness only; c_q near 0 rests on 24 samples.

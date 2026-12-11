@@ -1,0 +1,72 @@
+SECTION CE: RANDOM REJECTION AT ONE RATE (rand0.9_0.9, gamma = 0.9), THE EXACT TEST OF THE FILTER LAW'S gamma^(t-1) (qwen3.8-27b, seed 4, 20 generations, gold and wrong starts; rule E: a rejected or unexecuted answer leaves its slot empty; f = 0, direct, twin retrieval, replace memory). Reference: tail60's plain exec loop, same seed, generations 1-20. Written by spiderworld/score_ce.py; laptop only, no model calls.
+   reference|gold  : results/spiderworld/tail60/loop_qwen3.8-27b_direct_exec_f0_gold_seed4.json (sha256 4962f5d4318d780f, git bd4ccc4, data d51fab917c70b02d)
+   reference|wrong : results/spiderworld/tail60/loop_qwen3.8-27b_direct_exec_f0_wrong_seed4.json (sha256 be5009ee11f9c530, git bd4ccc4, data d51fab917c70b02d)
+   CE|gold         : results/spiderworld/filter_xy/loop_qwen3.8-27b_direct_rand0.9_0.9_f0_gold_seed4.json (sha256 ba80128c62261966, git 2bfc9a5, data d51fab917c70b02d)
+   CE|wrong        : results/spiderworld/filter_xy/loop_qwen3.8-27b_direct_rand0.9_0.9_f0_wrong_seed4.json (sha256 de9ac93c85f72259, git 2bfc9a5, data d51fab917c70b02d)
+G_t = strict accuracy on U (344 questions), gold start minus wrong start, points; F_t = 0.9^(t-1) G_ref,t; window values are means over the window's generations. 95% intervals over 2000 resamples of the 20 databases (bistable.Boot, seed 0), one weight matrix for the CE loops and the reference; point values decide.
+
+VERDICTS (section CE, as pre-registered; tau = 4 points)
+CE(a) generations 6-10: G +13.6 [+5.3, +22.8], F +13.0 [+7.7, +18.4], G_ref +26.6 [+15.8, +37.8]
+      G - F +0.6 [-3.9, +6.7]; needs |G - F| <= 4 -> HOLDS (informative)
+      informativeness: |G - F| 0.6, |G - G_ref| 13.0 (G - G_ref -13.0 [-18.3, -5.5]), |G| 13.6; G / G_ref 0.511 [0.288, 0.753] (mean of 0.9^(t-1) over the window 0.484)
+CE(b) generations 11-20: G +4.8 [-2.6, +13.5], F +5.3 [+3.2, +7.2], G_ref +22.6 [+13.8, +30.6]
+      G - F -0.5 [-6.6, +6.8]; needs |G - F| <= 4 -> HOLDS (informative)
+      informativeness: |G - F| 0.5, |G - G_ref| 17.8 (G - G_ref -17.8 [-23.1, -11.1]), |G| 4.8; G / G_ref 0.212 [-0.165, 0.481] (mean of 0.9^(t-1) over the window 0.227)
+
+==============================================================================================================
+REPORTED BESIDE, NO PREDICTION
+1. By generation (points): G_t, F_t, G_t - F_t, G_ref,t; G_t / G_ref,t against gamma^(t-1)
+   g 1: G +43.3 [+34.3, +52.0]    F +45.9 [+37.1, +55.8]    G - F -2.6 [-7.1, +1.7]       G_ref +45.9; G/G_ref 0.943 [0.847, 1.040]    gamma^(t-1) 1.000
+   g 2: G +34.9 [+25.3, +44.0]    F +33.2 [+25.2, +41.5]    G - F +1.7 [-2.9, +6.4]       G_ref +36.9; G/G_ref 0.945 [0.813, 1.083]    gamma^(t-1) 0.900
+   g 3: G +31.1 [+22.6, +39.7]    F +27.3 [+20.1, +34.9]    G - F +3.8 [-0.6, +9.1]       G_ref +33.7; G/G_ref 0.922 [0.793, 1.116]    gamma^(t-1) 0.810
+   g 4: G +23.5 [+15.6, +31.9]    F +22.7 [+16.0, +29.8]    G - F +0.9 [-3.4, +5.2]       G_ref +31.1; G/G_ref 0.757 [0.613, 0.922]    gamma^(t-1) 0.729
+   g 5: G +20.6 [+12.9, +28.8]    F +20.4 [+13.5, +28.1]    G - F +0.2 [-3.2, +5.0]       G_ref +31.1; G/G_ref 0.664 [0.552, 0.825]    gamma^(t-1) 0.656
+   g 6: G +15.4 [+7.0, +23.7]     F +16.8 [+10.8, +22.9]    G - F -1.4 [-6.0, +5.1]       G_ref +28.5; G/G_ref 0.541 [0.343, 0.796]    gamma^(t-1) 0.590
+   g 7: G +14.5 [+4.8, +24.8]     F +14.8 [+9.1, +20.8]     G - F -0.3 [-5.5, +5.8]       G_ref +27.9; G/G_ref 0.521 [0.263, 0.717]    gamma^(t-1) 0.531
+   g 8: G +14.8 [+6.8, +23.6]     F +12.7 [+6.8, +18.6]     G - F +2.2 [-1.8, +7.8]       G_ref +26.5; G/G_ref 0.560 [0.388, 0.837]    gamma^(t-1) 0.478
+   g 9: G +12.5 [+4.6, +21.3]     F +11.4 [+6.6, +16.2]     G - F +1.1 [-3.7, +7.5]       G_ref +26.5; G/G_ref 0.472 [0.257, 0.741]    gamma^(t-1) 0.430
+   g10: G +10.8 [+1.1, +22.5]     F +9.2 [+5.0, +13.2]      G - F +1.5 [-6.1, +10.3]      G_ref +23.8; G/G_ref 0.451 [0.059, 0.787]    gamma^(t-1) 0.387
+   g11: G +7.8 [-0.8, +18.1]      F +8.4 [+4.6, +12.2]      G - F -0.6 [-6.4, +6.8]       G_ref +24.1; G/G_ref 0.325 [-0.054, 0.574]   gamma^(t-1) 0.349
+   g12: G +7.8 [-0.8, +17.6]      F +7.8 [+4.7, +11.1]      G - F +0.0 [-6.2, +7.2]       G_ref +25.0; G/G_ref 0.314 [-0.041, 0.549]   gamma^(t-1) 0.314
+   g13: G +5.2 [-3.7, +16.0]      F +7.4 [+4.3, +10.5]      G - F -2.2 [-9.0, +6.0]       G_ref +26.2; G/G_ref 0.200 [-0.212, 0.465]   gamma^(t-1) 0.282
+   g14: G +4.9 [-4.9, +16.4]      F +6.0 [+3.7, +8.0]       G - F -1.0 [-9.5, +8.7]       G_ref +23.5; G/G_ref 0.210 [-0.271, 0.560]   gamma^(t-1) 0.254
+   g15: G +1.7 [-7.6, +10.6]      F +5.1 [+3.0, +6.9]       G - F -3.3 [-11.5, +4.4]      G_ref +22.1; G/G_ref 0.079 [-0.483, 0.403]   gamma^(t-1) 0.229
+   g16: G +4.7 [-4.3, +15.4]      F +4.5 [+2.7, +6.0]       G - F +0.1 [-7.9, +9.9]       G_ref +22.1; G/G_ref 0.210 [-0.250, 0.603]   gamma^(t-1) 0.206
+   g17: G +3.5 [-3.4, +11.2]      F +3.9 [+2.4, +5.1]       G - F -0.4 [-6.4, +6.6]       G_ref +21.2; G/G_ref 0.164 [-0.234, 0.460]   gamma^(t-1) 0.185
+   g18: G +4.1 [-3.4, +12.3]      F +3.5 [+2.1, +4.5]       G - F +0.6 [-6.1, +8.1]       G_ref +20.9; G/G_ref 0.194 [-0.211, 0.531]   gamma^(t-1) 0.167
+   g19: G +4.7 [-1.4, +11.9]      F +3.1 [+1.8, +4.1]       G - F +1.6 [-3.8, +8.2]       G_ref +20.6; G/G_ref 0.225 [-0.096, 0.507]   gamma^(t-1) 0.150
+   g20: G +3.5 [-0.7, +9.3]       F +2.7 [+1.7, +3.6]       G - F +0.7 [-3.2, +6.5]       G_ref +20.3; G/G_ref 0.171 [-0.046, 0.482]   gamma^(t-1) 0.135
+2. Accuracy on U (percent): CE loop against the reference, each start; CE minus reference
+   g 1: gold CE  69.8 ref  69.5 diff +0.3 [-3.3, +3.9]       wrong CE  26.5 ref  23.5 diff +2.9 [+0.7, +5.2]
+   g 2: gold CE  61.6 ref  61.6 diff +0.0 [-2.9, +3.1]       wrong CE  26.7 ref  24.7 diff +2.0 [-0.4, +4.2]
+   g 3: gold CE  57.6 ref  60.5 diff -2.9 [-7.9, +1.4]       wrong CE  26.5 ref  26.7 diff -0.3 [-3.9, +2.8]
+   g 4: gold CE  52.6 ref  57.8 diff -5.2 [-8.6, -1.9]       wrong CE  29.1 ref  26.7 diff +2.3 [-2.2, +6.0]
+   g 5: gold CE  49.1 ref  57.0 diff -7.8 [-10.8, -4.5]      wrong CE  28.5 ref  25.9 diff +2.6 [-1.7, +6.4]
+   g 6: gold CE  46.5 ref  56.1 diff -9.6 [-12.4, -5.7]      wrong CE  31.1 ref  27.6 diff +3.5 [-2.2, +7.6]
+   g 7: gold CE  47.1 ref  55.2 diff -8.1 [-10.4, -4.6]      wrong CE  32.6 ref  27.3 diff +5.2 [+1.4, +8.0]
+   g 8: gold CE  47.7 ref  53.8 diff -6.1 [-10.3, -0.9]      wrong CE  32.8 ref  27.3 diff +5.5 [+0.4, +8.7]
+   g 9: gold CE  44.5 ref  53.5 diff -9.0 [-13.1, -3.7]      wrong CE  32.0 ref  27.0 diff +4.9 [-0.7, +9.2]
+   g10: gold CE  43.0 ref  51.7 diff -8.7 [-11.9, -4.4]      wrong CE  32.3 ref  27.9 diff +4.4 [-0.9, +9.1]
+   g11: gold CE  41.0 ref  52.6 diff -11.6 [-14.4, -7.6]     wrong CE  33.1 ref  28.5 diff +4.7 [+0.7, +7.8]
+   g12: gold CE  40.1 ref  52.3 diff -12.2 [-15.1, -8.1]     wrong CE  32.3 ref  27.3 diff +4.9 [+1.3, +7.8]
+   g13: gold CE  40.4 ref  52.0 diff -11.6 [-16.0, -5.7]     wrong CE  35.2 ref  25.9 diff +9.3 [+6.7, +11.7]
+   g14: gold CE  40.1 ref  50.9 diff -10.8 [-14.4, -6.6]     wrong CE  35.2 ref  27.3 diff +7.8 [+2.9, +11.4]
+   g15: gold CE  38.1 ref  50.3 diff -12.2 [-16.4, -6.5]     wrong CE  36.3 ref  28.2 diff +8.1 [+4.8, +11.3]
+   g16: gold CE  40.1 ref  50.6 diff -10.5 [-14.9, -5.8]     wrong CE  35.5 ref  28.5 diff +7.0 [+1.6, +11.0]
+   g17: gold CE  40.1 ref  49.4 diff -9.3 [-13.4, -4.0]      wrong CE  36.6 ref  28.2 diff +8.4 [+4.3, +12.3]
+   g18: gold CE  39.0 ref  49.4 diff -10.5 [-14.4, -5.5]     wrong CE  34.9 ref  28.5 diff +6.4 [+1.6, +10.5]
+   g19: gold CE  38.4 ref  48.5 diff -10.2 [-13.6, -5.8]     wrong CE  33.7 ref  27.9 diff +5.8 [+2.1, +8.6]
+   g20: gold CE  37.5 ref  48.3 diff -10.8 [-16.7, -3.7]     wrong CE  34.0 ref  27.9 diff +6.1 [+1.4, +9.4]
+   CE(a) window 6-10: gold CE 45.8 [38.5, 54.2], ref 54.1 [46.2, 62.7], diff -8.3 [-11.0, -4.6]; wrong CE 32.2 [26.4, 39.9], ref 27.4 [20.5, 36.8], diff +4.7 [-0.1, +8.0]
+   CE(b) window 11-20: gold CE 39.5 [32.3, 48.1], ref 50.4 [44.0, 57.4], diff -11.0 [-14.3, -6.8]; wrong CE 34.7 [27.6, 43.4], ref 27.8 [20.7, 37.6], diff +6.9 [+3.6, +9.4]
+3. Rejections by the judge (executed answers not stored; expected near 0.1 of the executed answers, right and wrong alike). rand judges write no rejection field: a rejection is a step with executed true and stored false. Storing check: stored = memloop.judge_stores(judge, strict, executed, judge_draw(arm, judge, gen, qid)).
+   gold start: all questions, rejected / executed 2075 / 20670 = 0.1004 (right 0.0998, wrong 0.103); U 0.1045 (right 0.1062, wrong 0.103)
+      share by generation (all): 0.095 0.085 0.110 0.097 0.116 0.095 0.103 0.100 0.104 0.105 0.103 0.099 0.083 0.087 0.096 0.098 0.101 0.109 0.111 0.111
+      share by generation (U):   0.108 0.079 0.126 0.090 0.114 0.096 0.108 0.111 0.099 0.111 0.108 0.087 0.084 0.108 0.076 0.131 0.128 0.128 0.122 0.079
+      unexecuted 10, stored unexecuted 0, fresh records 0, steps with another judge 0, storing-check mismatches 0
+   wrong start: all questions, rejected / executed 2090 / 20676 = 0.1011 (right 0.1008, wrong 0.102); U 0.1014 (right 0.0987, wrong 0.1026)
+      share by generation (all): 0.105 0.104 0.125 0.102 0.089 0.081 0.110 0.104 0.096 0.106 0.104 0.102 0.091 0.104 0.116 0.103 0.073 0.097 0.096 0.110
+      share by generation (U):   0.128 0.076 0.108 0.111 0.099 0.096 0.111 0.119 0.105 0.108 0.099 0.105 0.081 0.102 0.108 0.111 0.082 0.085 0.102 0.096
+      unexecuted 4, stored unexecuted 0, fresh records 0, steps with another judge 0, storing-check mismatches 0
+
+NOT ESTABLISHED: one seed, one model; the reference is a single seed-4 run, so its own noise enters F; the CE loops ran on code 2bfc9a5, the reference on tail60's commits (the plain arm unchanged between them).

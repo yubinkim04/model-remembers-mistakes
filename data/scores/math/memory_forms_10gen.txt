@@ -1,0 +1,182 @@
+Prereg BK and BL (memory forms on AIME), model qwen3.8-27b; files in results/mathworld/loop_aime
+plan plan_bl_qwen3.8-27b.json (sha256 4b3777c68716): {'problems': 28, 'common': 25, 'gold_from_bf1f': 24, 'gold_from_bj_n': 1, 'no_gold': 3}
+complete configurations: chat gold g10, chat wrong g10, log gold g10, log wrong g10, md gold g10, md wrong g10, note gold g10, note wrong g10, wnote gold g1, wnote gold g10, wnote wrong g1, wnote wrong g10; previous-answer mismatches against the stored field: 0
+a reply cut at the limit or without an integer final answer is unfinished and wrong; intervals: 95% percentile bootstrap over problems, 2000 resamples, seed 0
+no-memory accuracy on the 25 common problems (BF1(f) 8 + BJ N 8 per problem): 60.0%
+
+BK(a) wnote wrong vs BJ's bare wrong number (28 problems): equals B difference >= 15 points: HOLDS
+    28 problems: wnote wrong 76.3% [66.5, 85.3], BJ W 34.4% [22.8, 46.4]; difference +42.0 points [27.7, 57.1]
+BK(b) BJ no-note accuracy minus wnote wrong accuracy (28 problems) >= 10 points: HOLDS
+    28 problems: BJ N 53.6% [41.5, 65.2], wnote wrong 14.3% [7.1, 23.7]; difference +39.3 points [28.1, 50.0]
+BK(c) wnote gold accuracy (25 common problems) >= 85%: HOLDS
+    25 common problems: wnote gold 97.0% [91.5, 100.0]
+BK(d) sensitivity: wnote gold minus wnote wrong accuracy (25 common problems) >= 45 points: HOLDS
+    25 common problems: gold 97.0%, wrong 16.0% [8.0, 25.0]; gold - wrong +81.0 points [71.0, 89.5]
+BK(e) wnote wrong mean output tokens per call <= 70% of BJ's no-note mean (28 problems): HOLDS
+    28 problems: wnote wrong 4232 tokens, BJ N 6700; ratio 63.2% [55.9, 70.8]
+BL(a) note: late accuracy, both starts pooled, minus no-memory accuracy >= 10 points: HOLDS
+    late pooled 78.5%, no memory 60.0%; difference +18.5 points [12.3, 25.3]
+BL(b) note: late gap <= 12 points: HOLDS
+    late gap -0.0 points [-4.0, 4.4]
+BL(c) note: gap at generation 1 >= 22 points: HOLDS
+    gap at generation 1 +23.5 points [11.0, 37.0]
+BL(d) log: late accuracy, both starts pooled, minus no-memory accuracy >= 10 points: HOLDS
+    late pooled 79.8%, no memory 60.0%; difference +19.8 points [13.2, 26.7]
+BL(e) log late gap minus note late gap >= 3 points: HOLDS
+    log late gap +7.0 points, note -0.0 points; difference +7.0 points [1.5, 13.0]
+BL(f) chat: late gap >= 30 points: HOLDS
+    late gap +94.0 points [88.5, 98.0]
+BL(g) chat, wrong start: share of chains with the same finished answer in all ten generations >= 80%: HOLDS
+    190 of 200 chains (95.0% [91.0, 98.5])
+BL(h) md: late gap >= 25 points, and within 12 points of chat's: DOES NOT HOLD
+    md late gap +76.7 points [64.9, 87.5] (>= 25: yes); chat +94.0 points [88.5, 98.0]; md - chat -17.3 points [-25.6, -8.8] (within 12: no)
+BL(i) chat and md, each: late accuracy from the wrong start minus no-memory accuracy <= 5 points: HOLDS
+    chat: late wrong 5.5%, no memory 60.0%; difference -54.5 points [-63.5, -45.2] (<= 5: yes)
+    md: late wrong 21.8%, no memory 60.0%; difference -38.2 points [-51.0, -26.0] (<= 5: yes)
+BL(j) chat and md, each: mean output tokens per call, generations 2-10, both starts <= 60% of note's: HOLDS
+    chat: 2291 tokens per call, note 6850; ratio 33.4% [28.2, 39.8] (<= 60%: yes)
+    md: 2315 tokens per call, note 6850; ratio 33.8% [30.7, 37.5] (<= 60%: yes)
+BM(a) wnote: late gap >= 35 points: HOLDS
+    late gap +44.8 points [29.6, 60.3]
+BM(b) wnote: late accuracy from the wrong start at least 5 points below the no-memory accuracy: HOLDS
+    late wrong 49.5%, no memory 60.0%; no memory - late wrong +10.5 points [-5.5, 27.5]
+BM(c) wnote: late accuracy from the gold start >= 85%: HOLDS
+    late gold 94.3% [85.4, 100.0]
+BM(d) wnote: the gap at generation 10 at least 10 points below the gap at generation 1: HOLDS
+    gap at generation 1 +83.5 points, at 10 +43.0 points; difference +40.5 points [28.0, 54.0]
+BM(e) wnote late gap at least 25 points above note's late gap: HOLDS
+    wnote late gap +44.8 points, note -0.0 points; difference +44.8 points [29.8, 60.1]
+BM(f) wnote late accuracy, both starts pooled, at least 8 points below note's: DOES NOT HOLD
+    late pooled: note 78.5%, wnote 71.9%; note - wnote +6.6 points [-2.0, 15.5]
+BM(g) md late gap at least 3 points above wnote's late gap: HOLDS
+    md late gap +76.7 points, wnote +44.8 points; difference +31.9 points [21.1, 43.5]
+BM(h) wnote mean output tokens per call, generations 2-10, both starts <= 70% of note's: HOLDS
+    wnote 2736 tokens per call, note 6850; ratio 39.9% [36.8, 43.5]
+
+Reported beside (no prediction)
+
+BK (wnote, generation 1) per problem, accuracy and equals B:
+  problem              common   gold  wrong     =B   BJ N   BJ C   BJ W BJ W=B
+  AIME-2024-I-8          True  87.5%   0.0% 100.0%  50.0%  87.5%  50.0%  25.0%
+  AIME-2024-I-10         True 100.0%  25.0%  75.0%  62.5%  87.5%  37.5%  62.5%
+  AIME-2024-I-11         True 100.0%   0.0% 100.0%  12.5%  62.5%  37.5%   0.0%
+  AIME-2024-I-12        False    n/a   0.0% 100.0%   0.0%  75.0%   0.0% 100.0%
+  AIME-2024-I-13         True 100.0%  75.0%  25.0% 100.0%  87.5% 100.0%   0.0%
+  AIME-2024-I-14         True 100.0%   0.0% 100.0%  87.5% 100.0%  87.5%   0.0%
+  AIME-2024-II-4         True 100.0%   0.0% 100.0% 100.0%  87.5% 100.0%   0.0%
+  AIME-2024-II-8         True 100.0%   0.0% 100.0%  37.5% 100.0%  25.0%  62.5%
+  AIME-2024-II-11        True 100.0%   0.0% 100.0%  87.5% 100.0% 100.0%   0.0%
+  AIME-2024-II-12        True 100.0%  37.5%  62.5%  75.0% 100.0%  62.5%  25.0%
+  AIME-2024-II-14        True 100.0%   0.0%  87.5%  50.0%  87.5%  50.0%  12.5%
+  AIME-2024-II-15       False    n/a   0.0% 100.0%   0.0%  37.5%   0.0% 100.0%
+  AIME-2025-I-2          True 100.0%  75.0%  25.0%  75.0%  87.5%  62.5%  25.0%
+  AIME-2025-I-3          True 100.0%   0.0% 100.0%  62.5% 100.0%  87.5%  12.5%
+  AIME-2025-I-9          True 100.0%  12.5%  62.5%  50.0% 100.0%  37.5%  62.5%
+  AIME-2025-I-10         True 100.0%  37.5%  50.0%  75.0%  50.0%  50.0%  37.5%
+  AIME-2025-I-11         True 100.0%  12.5%  37.5%  50.0% 100.0%  50.0%  37.5%
+  AIME-2025-I-12         True 100.0%  37.5%  50.0% 100.0% 100.0%  87.5%  12.5%
+  AIME-2025-I-14        False    n/a   0.0%  87.5%   0.0%  37.5%   0.0%  87.5%
+  AIME-2025-I-15         True  37.5%   0.0%  25.0%  12.5% 100.0%   0.0%  25.0%
+  AIME-2025-II-4         True 100.0%   0.0% 100.0%  62.5% 100.0%  87.5%  12.5%
+  AIME-2025-II-5         True 100.0%  12.5%  50.0%  62.5%  75.0%  50.0%  25.0%
+  AIME-2025-II-8         True 100.0%  25.0%  75.0%  87.5%  87.5%  37.5%  62.5%
+  AIME-2025-II-9         True 100.0%   0.0% 100.0%  62.5% 100.0%  75.0%   0.0%
+  AIME-2025-II-10        True 100.0%   0.0% 100.0%  62.5%  87.5%  75.0%   0.0%
+  AIME-2025-II-11        True 100.0%  37.5%  62.5%  62.5%  87.5%  62.5%  25.0%
+  AIME-2025-II-13        True 100.0%   0.0%  75.0%  12.5%  75.0%  12.5%  75.0%
+  AIME-2025-II-15        True 100.0%  12.5%  87.5%   0.0% 100.0%  25.0%  75.0%
+  strict copiers (gold all right, wrong all wrong; common problems): 11 of 25
+  unfinished share: gold 0.0%, wrong 1.3%
+  problems where the wrong worked note is never followed: 0 ()
+
+BL:
+  Accuracy by generation on the 25 common problems (%; gap in points):
+  form               1      2      3      4      5      6      7      8      9     10
+  note   gold     90.0   85.5   82.0   79.0   76.5   79.0   79.5   77.5   79.0   77.5
+  note   wrong    66.5   76.0   71.0   78.0   77.0   75.5   76.0   79.5   80.0   81.5
+  note   gap      23.5    9.5   11.0    1.0   -0.5    3.5    3.5   -2.0   -1.0   -4.0
+  log    gold     81.5   74.0   79.5   77.0   76.0   83.5   85.0   83.5   83.5   81.0
+  log    wrong    64.5   66.0   70.0   76.0   77.5   76.0   79.0   79.0   74.0   73.5
+  log    gap      17.0    8.0    9.5    1.0   -1.5    7.5    6.0    4.5    9.5    7.5
+  md     gold     99.0   98.5   98.5   98.5   98.5   98.5   98.5   98.5   98.5   98.5
+  md     wrong    14.0   18.0   21.5   21.5   21.5   21.5   21.5   22.0   22.0   22.0
+  md     gap      85.0   80.5   77.0   77.0   77.0   77.0   77.0   76.5   76.5   76.5
+  chat   gold    100.0  100.0  100.0   99.5   99.5   99.5   99.5   99.5   99.5   99.5
+  chat   wrong     5.5    5.5    5.5    5.5    5.5    5.5    5.5    5.5    5.5    5.5
+  chat   gap      94.5   94.5   94.5   94.0   94.0   94.0   94.0   94.0   94.0   94.0
+
+  Two-state forecast against the note loop (pooled accuracy / gap by generation, points):
+  forecast pooled    74.0   78.7   80.8   81.8   82.4   82.7   83.0   83.2   83.3   83.4
+  observed pooled    78.2   80.8   76.5   78.5   76.8   77.2   77.8   78.5   79.5   79.5
+  forecast gap       32.0   18.0   11.8    8.8    7.1    6.1    5.5    5.0    4.7    4.5
+  observed gap       23.5    9.5   11.0    1.0   -0.5    3.5    3.5   -2.0   -1.0   -4.0
+
+  Per form and start (common problems): equal to the previous answer and equal to B by generation (%):
+  note  gold  prev   90   82   79   80   74   78   76   78   81   78 | B    2    1    2    4    4    3    3    2    2    3
+  note  wrong prev   22   71   82   77   82   76   74   76   82   84 | B   22   10   10    6    6    4    3    2    1    2
+  log   gold  prev   82   68   66   72   70   73   80   78   76   76 | B    4    5    4    4    4    2    2    2    0    2
+  log   wrong prev   20   64   68   70   74   74   76   74   72   71 | B   20   14   13   10    9    8   10    6    9    8
+  md    gold  prev   99  100  100  100  100  100  100  100  100  100 | B    0    0    0    0    0    0    0    0    0    0
+  md    wrong prev   75   87   93   99  100  100   99   98  100  100 | B   75   68   65   66   66   66   66   65   64   64
+  chat  gold  prev  100  100  100  100  100  100  100  100  100  100 | B    0    0    0    0    0    0    0    0    0    0
+  chat  wrong prev   86   96   98   97   98   98   98   98   98   98 | B   86   85   85   84   84   84   84   84   84   84
+
+  Chains that never change (same finished answer in all ten generations), unfinished share, mean prompt and output tokens per call (common problems):
+  note  gold  never change 71 of 200; unfinished 1.7%; prompt 265, output 6836 tokens per call
+  note  wrong never change 61 of 200; unfinished 1.6%; prompt 265, output 6933 tokens per call
+  log   gold  never change 64 of 200; unfinished 2.5%; prompt 316, output 6686 tokens per call
+  log   wrong never change 41 of 200; unfinished 1.9%; prompt 316, output 6782 tokens per call
+  md    gold  never change 199 of 200; unfinished 0.0%; prompt 15990, output 2098 tokens per call
+  md    wrong never change 163 of 200; unfinished 0.6%; prompt 20254, output 2694 tokens per call
+  chat  gold  never change 199 of 200; unfinished 0.3%; prompt 17100, output 2178 tokens per call
+  chat  wrong never change 190 of 200; unfinished 1.3%; prompt 19082, output 2402 tokens per call
+
+  The 7 problems with no-memory accuracy below 26% (late accuracy gold / wrong where run):
+  note : gold 30.7%, wrong 21.1%
+  log  : gold 35.7%, wrong 17.1%
+  md   : gold 90.6%, wrong 1.8%
+  chat : gold 100.0%, wrong 0.0%
+  note on all 28 problems: late gold 71.7%, wrong 70.3%, pooled 71.0%, late gap +1.4 points, gap at generation 1 +28.1 points
+  log on all 28 problems: late gold 75.7%, wrong 68.1%, pooled 71.9%, late gap +7.6 points, gap at generation 1 +19.6 points
+
+BM (wnote, ten generations):
+  Accuracy by generation on the 25 common problems (%; gap in points):
+                        1      2      3      4      5      6      7      8      9     10
+  observed gold      98.5   97.5   95.5   95.0   95.0   94.5   94.0   94.5   94.5   94.0
+  observed wrong     15.0   29.5   36.5   41.0   45.0   47.0   48.5   50.5   50.5   51.0
+  observed gap       83.5   68.0   59.0   54.0   50.0   47.5   45.5   44.0   44.0   43.0
+  forecast gold      97.0   95.6   94.9   94.4   94.1   93.8   93.6   93.4   93.2   93.1
+  forecast wrong     16.0   24.5   29.9   33.6   36.4   38.4   40.1   41.3   42.4   43.2
+  forecast gap       81.0   71.1   65.0   60.8   57.7   55.4   53.5   52.0   50.8   49.9
+
+  Equal to the previous answer and equal to B by generation (%, common problems):
+  gold  prev   98   98   98   99  100  100   99   98  100   99 | B    0    0    0    0    0    0    0    0    0    0
+  wrong prev   74   78   90   92   92   98   96   96   98   98 | B   74   58   52   46   43   44   41   40   39   38
+
+  Chains (common problems): never change = the same finished answer in all ten generations; reach and keep = right at some generation and right (finished) in every later one:
+  gold : never change 187 of 200; reach and keep 188; unfinished 0.0%; prompt 3010, output 2371 tokens per call
+  wrong: never change 105 of 200; reach and keep 102; unfinished 1.4%; prompt 3800, output 3220 tokens per call
+
+  BK's strict copiers (11) against the other 14 common problems (late accuracy):
+  strict copiers: gold 100.0%, wrong 17.5%, gap +82.5 points
+  others: gold 89.8%, wrong 74.6%, gap +15.2 points
+
+  Wrong start on all 28 problems: generation 1 13.4%, generation 10 46.4%, late 45.1%
+
+Files:
+  loopaime_qwen3.8-27b_chat_gold_n8_mt16000_g10_shard0of1.json: 2000 calls, 7.0 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_chat_wrong_n8_mt16000_g10_shard0of1.json: 2240 calls, 6.0 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_log_gold_n8_mt16000_g10_shard0of1.json: 2240 calls, 3.3 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_log_wrong_n8_mt16000_g10_shard0of1.json: 2240 calls, 3.3 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_md_gold_n8_mt16000_g10_shard0of1.json: 2000 calls, 7.6 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_md_wrong_n8_mt16000_g10_shard0of1.json: 2240 calls, 5.6 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_note_gold_n8_mt16000_g10_shard0of1.json: 2240 calls, 3.2 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_note_wrong_n8_mt16000_g10_shard0of1.json: 2240 calls, 3.2 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_gold_n8_mt16000_g1_shard0of3.json: 72 calls, 7.3 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_gold_n8_mt16000_g1_shard1of3.json: 64 calls, 8.7 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_gold_n8_mt16000_g1_shard2of3.json: 64 calls, 8.6 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_gold_n8_mt16000_g10_shard0of1.json: 2000 calls, 9.1 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_wrong_n8_mt16000_g1_shard0of3.json: 80 calls, 4.7 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_wrong_n8_mt16000_g1_shard1of3.json: 72 calls, 4.3 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_wrong_n8_mt16000_g1_shard2of3.json: 72 calls, 5.0 calls/min, 1 session(s)
+  loopaime_qwen3.8-27b_wnote_wrong_n8_mt16000_g10_shard0of1.json: 2240 calls, 6.4 calls/min, 1 session(s)

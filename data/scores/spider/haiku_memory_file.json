@@ -1,0 +1,1422 @@
+{
+ "model": "claude-haiku-5-5-cli-low",
+ "section": "BU",
+ "n_U": 320,
+ "n_pairs": 150,
+ "n_session_questions": 300,
+ "resamples": 2000,
+ "thresholds": {
+  "gap20": 30.0,
+  "within": 8.0,
+  "never1_wrong": 0.9,
+  "fade": 5.0
+ },
+ "bq_gap20_expected": 43.3,
+ "files": {
+  "seed0": {
+   "gold": [
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed0_fmt-md_shard0of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed0_fmt-md_shard1of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed0_fmt-md_shard2of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed0_fmt-md_shard3of4.json"
+   ],
+   "wrong": [
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed0_fmt-md_shard0of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed0_fmt-md_shard1of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed0_fmt-md_shard2of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed0_fmt-md_shard3of4.json"
+   ]
+  },
+  "seed1": {
+   "gold": [
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed1_fmt-md_shard0of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed1_fmt-md_shard1of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed1_fmt-md_shard2of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_gold_seed1_fmt-md_shard3of4.json"
+   ],
+   "wrong": [
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed1_fmt-md_shard0of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed1_fmt-md_shard1of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed1_fmt-md_shard2of4.json",
+    "claude-haiku-5-5-cli-low/session/session_claude-haiku-5-5-cli-low_wrong_seed1_fmt-md_shard3of4.json"
+   ]
+  }
+ },
+ "reference": {
+  "files": {
+   "gold": "claude-haiku-5-5-cli-low/long/loop_claude-haiku-5-5-cli-low_direct_exec_f0_gold_seed0.json",
+   "wrong": "claude-haiku-5-5-cli-low/long/loop_claude-haiku-5-5-cli-low_direct_exec_f0_wrong_seed0.json"
+  },
+  "status": "read",
+  "plain20": {
+   "value": 17.3333,
+   "ci": [
+    12.4056,
+    22.2563
+   ]
+  }
+ },
+ "quantities": {
+  "seed0": {
+   "gap20": {
+    "value": 43.3333,
+    "ci": [
+     39.1718,
+     47.7106
+    ]
+   },
+   "drop": {
+    "value": 11.3333,
+    "ci": [
+     7.1429,
+     17.9024
+    ]
+   },
+   "never1_wrong": {
+    "value": 0.9533,
+    "ci": [
+     0.9213,
+     0.9721
+    ]
+   },
+   "never1_gold": {
+    "value": 0.8633,
+    "ci": [
+     0.7898,
+     0.906
+    ]
+   },
+   "over_plain": {
+    "value": 26.0,
+    "ci": [
+     20.089,
+     32.6095
+    ]
+   }
+  },
+  "seed1": {
+   "gap20": {
+    "value": 44.3333,
+    "ci": [
+     40.9375,
+     48.9586
+    ]
+   },
+   "drop": {
+    "value": 8.0,
+    "ci": [
+     4.6081,
+     12.5022
+    ]
+   },
+   "never1_wrong": {
+    "value": 0.9567,
+    "ci": [
+     0.938,
+     0.9795
+    ]
+   },
+   "never1_gold": {
+    "value": 0.8867,
+    "ci": [
+     0.8371,
+     0.9234
+    ]
+   },
+   "over_plain": {
+    "value": 27.0,
+    "ci": [
+     21.2869,
+     33.3333
+    ]
+   }
+  },
+  "pooled": {
+   "gap20": {
+    "value": 43.8333,
+    "ci": [
+     40.4562,
+     47.9045
+    ]
+   },
+   "drop": {
+    "value": 9.6667,
+    "ci": [
+     6.2099,
+     14.7601
+    ]
+   },
+   "never1_wrong": {
+    "value": 0.955,
+    "ci": [
+     0.935,
+     0.9721
+    ]
+   },
+   "never1_gold": {
+    "value": 0.875,
+    "ci": [
+     0.8163,
+     0.9115
+    ]
+   },
+   "over_plain": {
+    "value": 26.5,
+    "ci": [
+     20.7919,
+     32.7507
+    ]
+   }
+  }
+ },
+ "by_round": [
+  {
+   "round": 1,
+   "seed0": {
+    "gold": {
+     "value": 74.0,
+     "ci": [
+      68.5055,
+      82.4004
+     ]
+    },
+    "wrong": {
+     "value": 17.0,
+     "ci": [
+      12.8374,
+      21.3769
+     ]
+    },
+    "gap": {
+     "value": 57.0,
+     "ci": [
+      52.5711,
+      65.1316
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 72.6667,
+     "ci": [
+      66.6667,
+      80.8514
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.4444,
+      24.391
+     ]
+    },
+    "gap": {
+     "value": 53.6667,
+     "ci": [
+      49.129,
+      60.8254
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 55.3333,
+    "ci": [
+     51.146,
+     62.6507
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "seed0": {
+    "gold": {
+     "value": 72.3333,
+     "ci": [
+      66.6667,
+      80.694
+     ]
+    },
+    "wrong": {
+     "value": 17.6667,
+     "ci": [
+      13.4211,
+      22.5617
+     ]
+    },
+    "gap": {
+     "value": 54.6667,
+     "ci": [
+      50.5548,
+      61.7675
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 71.3333,
+     "ci": [
+      65.1636,
+      79.8509
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.563,
+      24.1013
+     ]
+    },
+    "gap": {
+     "value": 52.3333,
+     "ci": [
+      47.769,
+      59.5893
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 53.5,
+    "ci": [
+     49.5168,
+     60.4173
+    ]
+   }
+  },
+  {
+   "round": 3,
+   "seed0": {
+    "gold": {
+     "value": 71.3333,
+     "ci": [
+      65.384,
+      79.5621
+     ]
+    },
+    "wrong": {
+     "value": 17.6667,
+     "ci": [
+      13.304,
+      22.6118
+     ]
+    },
+    "gap": {
+     "value": 53.6667,
+     "ci": [
+      49.7189,
+      60.4545
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 71.3333,
+     "ci": [
+      64.5956,
+      80.5316
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.563,
+      24.1013
+     ]
+    },
+    "gap": {
+     "value": 52.3333,
+     "ci": [
+      47.8122,
+      59.6387
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 53.0,
+    "ci": [
+     48.936,
+     59.7727
+    ]
+   }
+  },
+  {
+   "round": 4,
+   "seed0": {
+    "gold": {
+     "value": 70.3333,
+     "ci": [
+      63.6749,
+      79.1677
+     ]
+    },
+    "wrong": {
+     "value": 18.0,
+     "ci": [
+      13.5842,
+      23.1196
+     ]
+    },
+    "gap": {
+     "value": 52.3333,
+     "ci": [
+      47.945,
+      59.1607
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 69.3333,
+     "ci": [
+      61.6391,
+      79.0188
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.563,
+      24.1013
+     ]
+    },
+    "gap": {
+     "value": 50.3333,
+     "ci": [
+      45.2963,
+      57.6933
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 51.3333,
+    "ci": [
+     46.779,
+     58.2708
+    ]
+   }
+  },
+  {
+   "round": 5,
+   "seed0": {
+    "gold": {
+     "value": 70.0,
+     "ci": [
+      63.4965,
+      78.3584
+     ]
+    },
+    "wrong": {
+     "value": 18.0,
+     "ci": [
+      13.5842,
+      23.1196
+     ]
+    },
+    "gap": {
+     "value": 52.0,
+     "ci": [
+      47.7522,
+      58.6365
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 69.3333,
+     "ci": [
+      61.6391,
+      79.0188
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.563,
+      24.1013
+     ]
+    },
+    "gap": {
+     "value": 50.3333,
+     "ci": [
+      45.2963,
+      57.6933
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 51.1667,
+    "ci": [
+     46.6895,
+     57.832
+    ]
+   }
+  },
+  {
+   "round": 6,
+   "seed0": {
+    "gold": {
+     "value": 68.6667,
+     "ci": [
+      61.9205,
+      77.1026
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.4228,
+      24.2861
+     ]
+    },
+    "gap": {
+     "value": 49.6667,
+     "ci": [
+      44.9704,
+      56.5974
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 69.3333,
+     "ci": [
+      61.6391,
+      79.0188
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.563,
+      24.1013
+     ]
+    },
+    "gap": {
+     "value": 50.3333,
+     "ci": [
+      45.2963,
+      57.6933
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 50.0,
+    "ci": [
+     45.4124,
+     56.7491
+    ]
+   }
+  },
+  {
+   "round": 7,
+   "seed0": {
+    "gold": {
+     "value": 68.3333,
+     "ci": [
+      61.5941,
+      76.7123
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.24,
+      23.9612
+     ]
+    },
+    "gap": {
+     "value": 49.6667,
+     "ci": [
+      44.9436,
+      56.3696
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 69.0,
+     "ci": [
+      61.4213,
+      78.1284
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.2857,
+      24.0741
+     ]
+    },
+    "gap": {
+     "value": 50.3333,
+     "ci": [
+      45.4537,
+      57.2035
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 50.0,
+    "ci": [
+     45.5314,
+     56.3699
+    ]
+   }
+  },
+  {
+   "round": 8,
+   "seed0": {
+    "gold": {
+     "value": 67.0,
+     "ci": [
+      60.7727,
+      74.5693
+     ]
+    },
+    "wrong": {
+     "value": 18.0,
+     "ci": [
+      13.5213,
+      22.8574
+     ]
+    },
+    "gap": {
+     "value": 49.0,
+     "ci": [
+      45.0255,
+      54.1988
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 68.0,
+     "ci": [
+      60.7999,
+      76.6236
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.2857,
+      24.0741
+     ]
+    },
+    "gap": {
+     "value": 49.3333,
+     "ci": [
+      44.3873,
+      55.912
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 49.1667,
+    "ci": [
+     45.1655,
+     54.6196
+    ]
+   }
+  },
+  {
+   "round": 9,
+   "seed0": {
+    "gold": {
+     "value": 66.6667,
+     "ci": [
+      60.7133,
+      73.9678
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.2398,
+      24.0516
+     ]
+    },
+    "gap": {
+     "value": 48.0,
+     "ci": [
+      44.5453,
+      52.381
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 66.6667,
+     "ci": [
+      60.2607,
+      74.6667
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      13.8552,
+      24.1228
+     ]
+    },
+    "gap": {
+     "value": 48.0,
+     "ci": [
+      43.3506,
+      54.8198
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 48.0,
+    "ci": [
+     44.2674,
+     53.1958
+    ]
+   }
+  },
+  {
+   "round": 10,
+   "seed0": {
+    "gold": {
+     "value": 65.3333,
+     "ci": [
+      58.4998,
+      72.99
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.3821,
+      23.5087
+     ]
+    },
+    "gap": {
+     "value": 46.6667,
+     "ci": [
+      42.3604,
+      51.866
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 65.0,
+     "ci": [
+      58.7151,
+      73.0007
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      13.8552,
+      23.9673
+     ]
+    },
+    "gap": {
+     "value": 46.3333,
+     "ci": [
+      41.8599,
+      52.869
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 46.5,
+    "ci": [
+     42.8564,
+     51.5271
+    ]
+   }
+  },
+  {
+   "round": 11,
+   "seed0": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      57.5331,
+      71.9595
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.4221,
+      24.6386
+     ]
+    },
+    "gap": {
+     "value": 45.3333,
+     "ci": [
+      40.7285,
+      50.0
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.6667,
+     "ci": [
+      58.5878,
+      72.3883
+     ]
+    },
+    "wrong": {
+     "value": 19.0,
+     "ci": [
+      14.4294,
+      23.9796
+     ]
+    },
+    "gap": {
+     "value": 45.6667,
+     "ci": [
+      41.5377,
+      51.8767
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.5,
+    "ci": [
+     41.5983,
+     50.5358
+    ]
+   }
+  },
+  {
+   "round": 12,
+   "seed0": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      57.5331,
+      71.9595
+     ]
+    },
+    "wrong": {
+     "value": 18.3333,
+     "ci": [
+      13.9472,
+      23.889
+     ]
+    },
+    "gap": {
+     "value": 46.0,
+     "ci": [
+      41.8505,
+      50.6887
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.6667,
+     "ci": [
+      58.8588,
+      72.2732
+     ]
+    },
+    "wrong": {
+     "value": 19.6667,
+     "ci": [
+      14.732,
+      24.325
+     ]
+    },
+    "gap": {
+     "value": 45.0,
+     "ci": [
+      40.7801,
+      51.4176
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.5,
+    "ci": [
+     41.9833,
+     50.4822
+    ]
+   }
+  },
+  {
+   "round": 13,
+   "seed0": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      57.5331,
+      71.9595
+     ]
+    },
+    "wrong": {
+     "value": 18.3333,
+     "ci": [
+      14.2045,
+      22.8206
+     ]
+    },
+    "gap": {
+     "value": 46.0,
+     "ci": [
+      41.4622,
+      51.0754
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.6667,
+     "ci": [
+      58.8588,
+      72.2732
+     ]
+    },
+    "wrong": {
+     "value": 19.6667,
+     "ci": [
+      14.732,
+      24.325
+     ]
+    },
+    "gap": {
+     "value": 45.0,
+     "ci": [
+      40.7801,
+      51.4176
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.5,
+    "ci": [
+     41.7177,
+     50.8553
+    ]
+   }
+  },
+  {
+   "round": 14,
+   "seed0": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      57.5331,
+      71.9595
+     ]
+    },
+    "wrong": {
+     "value": 18.3333,
+     "ci": [
+      14.1563,
+      23.1409
+     ]
+    },
+    "gap": {
+     "value": 46.0,
+     "ci": [
+      41.616,
+      50.885
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      58.4966,
+      71.9752
+     ]
+    },
+    "wrong": {
+     "value": 18.3333,
+     "ci": [
+      13.7354,
+      23.5977
+     ]
+    },
+    "gap": {
+     "value": 46.0,
+     "ci": [
+      41.7499,
+      52.0844
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 46.0,
+    "ci": [
+     42.3521,
+     50.9895
+    ]
+   }
+  },
+  {
+   "round": 15,
+   "seed0": {
+    "gold": {
+     "value": 64.3333,
+     "ci": [
+      57.5331,
+      71.9595
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.2036,
+      24.0746
+     ]
+    },
+    "gap": {
+     "value": 45.6667,
+     "ci": [
+      41.6656,
+      50.0
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.0,
+     "ci": [
+      57.9806,
+      71.5002
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.0733,
+      23.742
+     ]
+    },
+    "gap": {
+     "value": 45.3333,
+     "ci": [
+      41.2645,
+      51.2519
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.5,
+    "ci": [
+     41.9207,
+     50.4429
+    ]
+   }
+  },
+  {
+   "round": 16,
+   "seed0": {
+    "gold": {
+     "value": 63.6667,
+     "ci": [
+      56.8493,
+      71.1547
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.4227,
+      23.7412
+     ]
+    },
+    "gap": {
+     "value": 45.0,
+     "ci": [
+      40.8253,
+      49.3649
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.0,
+     "ci": [
+      58.282,
+      71.7391
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.0733,
+      23.742
+     ]
+    },
+    "gap": {
+     "value": 45.3333,
+     "ci": [
+      41.1562,
+      51.7062
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.1667,
+    "ci": [
+     41.6656,
+     50.0
+    ]
+   }
+  },
+  {
+   "round": 17,
+   "seed0": {
+    "gold": {
+     "value": 63.0,
+     "ci": [
+      56.023,
+      70.6216
+     ]
+    },
+    "wrong": {
+     "value": 19.3333,
+     "ci": [
+      14.8019,
+      24.2188
+     ]
+    },
+    "gap": {
+     "value": 43.6667,
+     "ci": [
+      39.3256,
+      48.4381
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.0,
+     "ci": [
+      58.282,
+      71.7391
+     ]
+    },
+    "wrong": {
+     "value": 18.0,
+     "ci": [
+      13.5914,
+      23.022
+     ]
+    },
+    "gap": {
+     "value": 46.0,
+     "ci": [
+      41.9442,
+      52.1515
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 44.8333,
+    "ci": [
+     41.4857,
+     49.5371
+    ]
+   }
+  },
+  {
+   "round": 18,
+   "seed0": {
+    "gold": {
+     "value": 63.0,
+     "ci": [
+      56.023,
+      70.6216
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      13.9663,
+      23.7346
+     ]
+    },
+    "gap": {
+     "value": 44.3333,
+     "ci": [
+      39.735,
+      49.5104
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 64.0,
+     "ci": [
+      58.282,
+      71.7391
+     ]
+    },
+    "wrong": {
+     "value": 18.3333,
+     "ci": [
+      13.7055,
+      23.3819
+     ]
+    },
+    "gap": {
+     "value": 45.6667,
+     "ci": [
+      41.5697,
+      52.0021
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 45.0,
+    "ci": [
+     41.7567,
+     49.6048
+    ]
+   }
+  },
+  {
+   "round": 19,
+   "seed0": {
+    "gold": {
+     "value": 62.3333,
+     "ci": [
+      55.8544,
+      69.5893
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.2396,
+      23.7375
+     ]
+    },
+    "gap": {
+     "value": 43.6667,
+     "ci": [
+      39.634,
+      47.7886
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 63.6667,
+     "ci": [
+      58.0766,
+      70.9515
+     ]
+    },
+    "wrong": {
+     "value": 18.0,
+     "ci": [
+      13.5914,
+      23.022
+     ]
+    },
+    "gap": {
+     "value": 45.6667,
+     "ci": [
+      41.83,
+      51.1495
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 44.6667,
+    "ci": [
+     41.4507,
+     48.9248
+    ]
+   }
+  },
+  {
+   "round": 20,
+   "seed0": {
+    "gold": {
+     "value": 62.0,
+     "ci": [
+      55.4783,
+      69.4596
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      14.1663,
+      23.7291
+     ]
+    },
+    "gap": {
+     "value": 43.3333,
+     "ci": [
+      39.1718,
+      47.7106
+     ]
+    }
+   },
+   "seed1": {
+    "gold": {
+     "value": 63.0,
+     "ci": [
+      57.0215,
+      70.1345
+     ]
+    },
+    "wrong": {
+     "value": 18.6667,
+     "ci": [
+      13.9997,
+      23.8744
+     ]
+    },
+    "gap": {
+     "value": 44.3333,
+     "ci": [
+      40.9375,
+      48.9586
+     ]
+    }
+   },
+   "pooled_gap": {
+    "value": 43.8333,
+    "ci": [
+     40.4562,
+     47.9045
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "gold": {
+   "calls": 6000,
+   "input_tokens": 12000,
+   "cache_read_tokens": 1967,
+   "cache_creation_tokens": 20592921,
+   "output_tokens": 678307,
+   "thinking_tokens": 195586,
+   "cost_usd": 89.1791,
+   "reused": 0,
+   "limit_failures": 0,
+   "calls_in_overage": 0,
+   "calls_with_rate_limit": 6000,
+   "max_util_5h": 0.43,
+   "max_util_7d": 0.17,
+   "mean_prompt_tokens": 3434.5,
+   "mean_output_tokens": 113.1
+  },
+  "wrong": {
+   "calls": 6000,
+   "input_tokens": 12000,
+   "cache_read_tokens": 0,
+   "cache_creation_tokens": 21683824,
+   "output_tokens": 729534,
+   "thinking_tokens": 198649,
+   "cost_usd": 94.0546,
+   "reused": 0,
+   "limit_failures": 0,
+   "calls_in_overage": 0,
+   "calls_with_rate_limit": 6000,
+   "max_util_5h": 0.61,
+   "max_util_7d": 0.19,
+   "mean_prompt_tokens": 3616.0,
+   "mean_output_tokens": 121.6
+  }
+ },
+ "verdicts": {
+  "BU(a)": {
+   "holds": true,
+   "gap20": {
+    "value": 44.3333,
+    "ci": [
+     40.9375,
+     48.9586
+    ]
+   },
+   "gold20": {
+    "value": 63.0,
+    "ci": [
+     57.0215,
+     70.1345
+    ]
+   },
+   "wrong20": {
+    "value": 18.6667,
+    "ci": [
+     13.9997,
+     23.8744
+    ]
+   }
+  },
+  "BU(b)": {
+   "holds": true,
+   "gap20": {
+    "value": 44.3333,
+    "ci": [
+     40.9375,
+     48.9586
+    ]
+   },
+   "bq_gap20": {
+    "value": 43.3333,
+    "ci": [
+     39.1718,
+     47.7106
+    ]
+   },
+   "diff": {
+    "value": 1.0,
+    "ci": [
+     -2.0,
+     4.8786
+    ]
+   }
+  },
+  "BU(c)": {
+   "holds": true,
+   "wrong": {
+    "value": 0.9567,
+    "ci": [
+     0.938,
+     0.9795
+    ]
+   },
+   "gold_reported": {
+    "value": 0.8867,
+    "ci": [
+     0.8371,
+     0.9234
+    ]
+   }
+  },
+  "BU(d)": {
+   "holds": true,
+   "gap2": {
+    "value": 52.3333,
+    "ci": [
+     47.769,
+     59.5893
+    ]
+   },
+   "gap20": {
+    "value": 44.3333,
+    "ci": [
+     40.9375,
+     48.9586
+    ]
+   },
+   "fade": {
+    "value": 8.0,
+    "ci": [
+     4.6081,
+     12.5022
+    ]
+   }
+  }
+ },
+ "status": "scored"
+}

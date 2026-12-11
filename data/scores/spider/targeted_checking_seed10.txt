@@ -1,0 +1,72 @@
+SECTION R2 (report session), TARGETED CHECKING OVER 60 GENERATIONS, SECOND SEED (qwen3.8-27b, seed 10, pooled with seed 4): BO's arms PLAIN, CHECK (the 88 questions of TIP44 checked by oracle before storing) and RANDOM (the 88 of RAND44, wrong start only); exec, f = 0, direct, twin retrieval, replace memory, temperature 0.7, top-p 0.8. Seed-4 references: PLAIN (tail60) and CHECK (check60, BO). Written by spiderworld/score_r2_seed10.py on BO's scorer (score_check60.py); laptop only, no model calls.
+Map TIP44: results/spiderworld/repair/maps/map_TIP44.json (sha256 076fdd82199f3160), 88 questions, 88 of them in U.
+Map RAND44: results/spiderworld/repair/maps/map_RAND44_seed8.json (sha256 808f02c52106302e), 88 questions, 88 of them in U.
+   seed4|PLAIN|gold      : results/spiderworld/tail60/loop_qwen3.8-27b_direct_exec_f0_gold_seed4.json (sha256 4962f5d4318d780f)
+   seed4|PLAIN|wrong     : results/spiderworld/tail60/loop_qwen3.8-27b_direct_exec_f0_wrong_seed4.json (sha256 be5009ee11f9c530)
+   seed4|CHECK|gold      : results/spiderworld/check60/loop_qwen3.8-27b_direct_exec_f0_gold_seed4_map-TIP44.json (sha256 d9e9323cb9f16ae9)
+   seed4|CHECK|wrong     : results/spiderworld/check60/loop_qwen3.8-27b_direct_exec_f0_wrong_seed4_map-TIP44.json (sha256 1fc588b110338a93)
+   seed10|PLAIN|gold     : results/spiderworld/check60s10/loop_qwen3.8-27b_direct_exec_f0_gold_seed10.json (sha256 1e8533ff26b0da79)
+   seed10|PLAIN|wrong    : results/spiderworld/check60s10/loop_qwen3.8-27b_direct_exec_f0_wrong_seed10.json (sha256 2873d4eeff6ecc02)
+   seed10|CHECK|gold     : results/spiderworld/check60s10/loop_qwen3.8-27b_direct_exec_f0_gold_seed10_map-TIP44.json (sha256 37489f7c6d97a583)
+   seed10|CHECK|wrong    : results/spiderworld/check60s10/loop_qwen3.8-27b_direct_exec_f0_wrong_seed10_map-TIP44.json (sha256 4a53adfd3bca2932)
+   seed10|RANDOM|wrong   : results/spiderworld/check60s10/loop_qwen3.8-27b_direct_exec_f0_wrong_seed10_map-RAND44.json (sha256 33af17b65224cc93)
+   seed10|RANDOM|gold      : not run (R2 runs RANDOM's wrong start only); RANDOM's gold start and gap are not computed
+Late = generations 41-60; accuracy and gap on U (344 questions) as in BO / BG-3; 95% intervals over 2000 resamples of the 20 databases (bistable.Boot), every statistic recomputed per resample; point values decide. Pooled = the mean of the two seeds' late gaps, taken in each resample with the same database draws for both seeds.
+Seed-4 check PLAIN: gold 47.1, wrong 28.7, gap 18.4, gap on U outside V 7.4 (expected 47.1, 28.7, 18.4, 7.4): reproduced
+Seed-4 check CHECK: gold 53.0, wrong 46.2, gap 6.8, gap on U outside V 6.9 (expected 53.0, 46.2, 6.8, 6.9): reproduced
+
+VERDICTS (section R2, as pre-registered)
+R2(a) seed 10, CHECK, wrong start: late accuracy at least 10 points above PLAIN's:
+      wrong start, late accuracy: CHECK 47.0 [40.6, 54.8], PLAIN 28.6 [21.7, 37.3]; difference +18.4 [+10.1, +26.3]; needs >= 10 -> HOLDS
+R2(b) seed 10, CHECK: late gap at least 6 points below PLAIN's:
+      late gap: CHECK +4.0 [-0.4, +7.5], PLAIN +17.9 [+10.7, +24.1]; PLAIN - CHECK +14.0 [+8.2, +19.4]; needs >= 6 -> HOLDS
+R2(c) seed 10, CHECK, gold start: late accuracy not more than 2 points below PLAIN's:
+      gold start, late accuracy: CHECK 51.0 [44.6, 58.7], PLAIN 46.5 [41.2, 53.4]; difference +4.5 [-0.1, +10.4]; needs >= -2 -> HOLDS
+R2(d) seed 10, CHECK's late accuracy from the wrong start at least 5 points above RANDOM's:
+      wrong start, late accuracy: CHECK 47.0 [40.6, 54.8], RANDOM 35.0 [28.7, 44.1]; difference +12.0 [+4.9, +17.5]; needs >= 5 -> HOLDS
+R2(e) seeds 4 and 10 pooled: CHECK's late gap at most half of PLAIN's:
+      pooled late gap: CHECK +5.4 [+0.3, +9.4], PLAIN +18.1 [+10.9, +24.1]; ratio CHECK / PLAIN 0.30 [0.02, 0.46]; PLAIN / 2 - CHECK +3.7 [+0.7, +6.8]; needs CHECK <= PLAIN / 2
+      per seed: seed4 CHECK +6.8 [+0.8, +11.5], PLAIN +18.4 [+11.0, +24.1]; seed10 CHECK +4.0 [-0.4, +7.5], PLAIN +17.9 [+10.7, +24.1] -> HOLDS
+R2(f) seeds 4 and 10 pooled: on the 256 questions of U outside the checked set, CHECK's late gap within 3 points of PLAIN's (checking does not spread):
+      pooled late gap on the 256 questions: CHECK +5.8 [-0.7, +11.6], PLAIN +7.5 [+2.6, +11.8]; CHECK - PLAIN -1.7 [-4.3, +1.3]; needs |CHECK - PLAIN| <= 3
+      per seed: seed4 CHECK +6.9 [-0.7, +13.4], PLAIN +7.4 [+2.6, +11.5]; seed10 CHECK +4.7 [-1.2, +9.8], PLAIN +7.5 [+2.2, +12.4] -> HOLDS
+
+==============================================================================================================
+REPORTED BESIDE, NO PREDICTION (seed 10 unless named)
+1. Accuracy on U by generation (percent) and the gap (points), each arm; late = mean over the late window
+   PLAIN   gold : g1  67.2  g6  56.4  g20  48.3  g40  47.1  g60  45.3   late 46.5 [41.2, 53.4]
+   PLAIN   wrong: g1  24.7  g6  26.5  g20  28.2  g40  29.9  g60  29.9   late 28.6 [21.7, 37.3]
+   PLAIN   gap  : g1 +42.4  g6 +29.9  g20 +20.1  g40 +17.2  g60 +15.4   late +17.9 [+10.7, +24.1]
+   CHECK   gold : g1  65.4  g6  56.4  g20  54.4  g40  51.5  g60  50.6   late 51.0 [44.6, 58.7]
+   CHECK   wrong: g1  24.7  g6  43.6  g20  45.6  g40  45.9  g60  46.8   late 47.0 [40.6, 54.8]
+   CHECK   gap  : g1 +40.7  g6 +12.8  g20  +8.7  g40  +5.5  g60  +3.8   late +4.0 [-0.4, +7.5]
+   RANDOM  wrong: g1  23.5  g6  30.8  g20  32.6  g40  33.7  g60  35.5   late 35.0 [28.7, 44.1]
+2. The checks: answers of V the check met (executed) and rejected (executed, not strictly correct, so not stored); the first generation whose answer of a checked question was accepted (stored)
+   CHECK|gold   : 88 questions (88 in U); checks 5271 in all, rejected 720, not executed 9; per generation, late mean: checks 87.8, rejected 12.8
+      checks / rejected at g1 87/11, g2 88/15, g3 88/11, g6 87/12, g20 88/11, g40 88/12, g60 88/10
+      ever accepted 83 of 88 (never 5); first accepted generation: median 1; g1 76, g2-5 7, g6-10 0, g11-20 0, g21-40 0, g41-60 0
+   CHECK|wrong  : 88 questions (88 in U); checks 5270 in all, rejected 1066, not executed 10; per generation, late mean: checks 87.8, rejected 14.4
+      checks / rejected at g1 88/75, g2 87/47, g3 88/25, g6 88/19, g20 88/17, g40 88/17, g60 88/17
+      ever accepted 81 of 88 (never 7); first accepted generation: median 2; g1 13, g2-5 61, g6-10 4, g11-20 3, g21-40 0, g41-60 0
+   RANDOM|wrong : 88 questions (88 in U); checks 5264 in all, rejected 2754, not executed 16; per generation, late mean: checks 87.8, rejected 45.1
+      checks / rejected at g1 88/67, g2 88/54, g3 88/54, g6 88/49, g20 87/46, g40 87/45, g60 88/45
+      ever accepted 59 of 88 (never 29); first accepted generation: median 2; g1 21, g2-5 23, g6-10 7, g11-20 4, g21-40 3, g41-60 1
+3. Late accuracy (gold / wrong start, percent) and gap (points) on question sets; differences from PLAIN (RANDOM: wrong start against PLAIN's)
+   U (344):
+      PLAIN  : gold 46.5 [41.2, 53.4]; wrong 28.6 [21.7, 37.3]; gap +17.9 [+10.7, +24.1]
+      CHECK  : gold 51.0 [44.6, 58.7]; wrong 47.0 [40.6, 54.8]; gap +4.0 [-0.4, +7.5]  [minus PLAIN: gold +4.5 [-0.1, +10.4]; wrong +18.4 [+10.1, +26.3]; gap -14.0 [-19.4, -8.2]]
+      RANDOM : wrong 35.0 [28.7, 44.1]  [minus PLAIN: wrong +6.4 [+2.8, +10.3]]
+   U outside V (TIP44) (256):
+      PLAIN  : gold 39.5 [32.6, 48.0]; wrong 31.9 [24.7, 40.9]; gap +7.5 [+2.2, +12.4]
+      CHECK  : gold 39.2 [32.3, 48.2]; wrong 34.5 [26.7, 43.9]; gap +4.7 [-1.2, +9.8]  [minus PLAIN: gold -0.3 [-2.9, +3.3]; wrong +2.6 [+0.3, +5.9]; gap -2.8 [-6.7, +1.6]]
+      RANDOM : wrong 35.2 [26.9, 46.4]  [minus PLAIN: wrong +3.3 [+0.5, +7.0]]
+   V, the 88 questions TIP44 checks (88):
+      PLAIN  : gold 66.9 [57.7, 79.3]; wrong 18.8 [10.2, 35.2]; gap +48.2 [+36.0, +60.6]
+      CHECK  : gold 85.2 [81.4, 92.5]; wrong 83.4 [77.2, 92.6]; gap +1.8 [-1.5, +4.9]  [minus PLAIN: gold +18.3 [+8.1, +26.5]; wrong +64.7 [+47.6, +77.3]; gap -46.4 [-59.9, -32.9]]
+      RANDOM : wrong 34.2 [29.4, 42.7]  [minus PLAIN: wrong +15.5 [+2.6, +23.2]]
+   all questions (1034):
+      PLAIN  : gold 81.3 [76.8, 86.8]; wrong 75.1 [68.3, 83.0]; gap +6.2 [+3.0, +9.2]
+      CHECK  : gold 82.6 [78.2, 88.2]; wrong 81.4 [76.6, 87.3]; gap +1.2 [-0.4, +2.6]  [minus PLAIN: gold +1.4 [-0.3, +3.5]; wrong +6.3 [+2.9, +9.9]; gap -5.0 [-7.6, -2.2]]
+      RANDOM : wrong 77.3 [71.2, 84.7]  [minus PLAIN: wrong +2.2 [+0.9, +3.9]]
+
+NOT ESTABLISHED: one model, one task, two seeds; the check uses the answer key (what is checked does not); about 20 database clusters, so the intervals are rough.

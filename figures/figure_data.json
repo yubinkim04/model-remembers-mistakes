@@ -1,0 +1,2259 @@
+{
+ "generated_by": "twinmem/figures.py",
+ "palette": {
+  "correct_start": "#0072B2",
+  "wrong_start": "#D55E00",
+  "no_memory": "#6E6E6E",
+  "per_pair_formula": "#009E73",
+  "averaged_rate_baseline": "#CC79A7",
+  "observed_gap": "#000000",
+  "top44_band": "#4D4D4D",
+  "rest_band": "#C4C4C4",
+  "note": "Okabe-Ito colours; formula always dashed, baseline always dotted (secondary encoding)",
+  "filter_10pct_seed4": "#E69F00",
+  "filter_10pct_seed5": "#56B4E9",
+  "filter_30pct_seed4": "#CC79A7",
+  "unfiltered_reference": "#9A9A9A"
+ },
+ "figures": {
+  "fig_shape": {
+   "size_in": [
+    6.75,
+    2.35
+   ],
+   "question_set": "328 paired start-sensitive questions (164 twin pairs), Spider dev, qwen3.8-27b, store-everything memory (exec, f = 0)",
+   "runs": "four 60-round runs per start, seeds 2, 3, 4, 5",
+   "panel_a": {
+    "correct_start_mean": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_gold_all",
+     "rounds": "1-60"
+    },
+    "wrong_start_mean": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_wrong_all",
+     "rounds": "1-60"
+    },
+    "correct_start_runs": {
+     "source": "data/spider/gap_by_round.csv",
+     "columns": [
+      "s2_gold_all",
+      "s3_gold_all",
+      "s4_gold_all",
+      "s5_gold_all"
+     ]
+    },
+    "wrong_start_runs": {
+     "source": "data/spider/gap_by_round.csv",
+     "columns": [
+      "s2_wrong_all",
+      "s3_wrong_all",
+      "s4_wrong_all",
+      "s5_wrong_all"
+     ]
+    },
+    "no_memory_level": {
+     "value": 32.8125,
+     "interval": [
+      28.81224798387097,
+      37.3138849990173
+     ],
+     "interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, seed 0); 15 of the 20 databases hold the 328 paired questions (score_paper txt line 2)",
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "S1.nomem",
+     "printed_at": "data/scores/spider/main_experiment.txt:29",
+     "what": "mean accuracy of the 32 fresh no-memory samples of section AS on the 328",
+     "n_seeds": "32 samples per question; no runs"
+    },
+    "values_at_round_60": {
+     "correct": 47.865854,
+     "wrong": 29.801829
+    }
+   },
+   "panel_b": {
+    "observed_mean": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_gap_all",
+     "check": "equals score_paper JSON S1.observed_curve"
+    },
+    "observed_runs": {
+     "source": "data/spider/gap_by_round.csv",
+     "columns": [
+      "s2_gap_all",
+      "s3_gap_all",
+      "s4_gap_all",
+      "s5_gap_all"
+     ]
+    },
+    "observed_error_bars": {
+     "1": {
+      "value": 45.96036585365854,
+      "interval": [
+       36.894727959421985,
+       57.46598290987462
+      ],
+      "source": "data/scores/spider/main_experiment.json",
+      "key": "S1.gap_r1",
+      "printed_at": "data/scores/spider/main_experiment.txt:14"
+     },
+     "20": {
+      "value": 22.25609756097561,
+      "interval": [
+       12.912617573663498,
+       30.593319159902062
+      ],
+      "source": "data/scores/spider/main_experiment.json",
+      "key": "S1.gap_r20",
+      "printed_at": "data/scores/spider/main_experiment.txt:16"
+     },
+     "60": {
+      "value": 18.0640243902439,
+      "interval": [
+       8.236951717103025,
+       26.8093431663837
+      ],
+      "source": "data/scores/spider/main_experiment.json",
+      "key": "S1.gap_r60",
+      "printed_at": "data/scores/spider/main_experiment.txt:18"
+     }
+    },
+    "observed_error_bars_interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, seed 0); 15 of the 20 databases hold the 328 paired questions (score_paper txt line 2); databases only, not run-to-run noise",
+    "per_pair_formula": {
+     "source": "data/spider/pairs_anon.csv",
+     "columns": "fc<t>_a_<k>, fc<t>_b_<k>, start_note_wrong_in_gold_start_<k>, start_note_wrong_in_wrong_start_<k> for t = 2..5, k = 1, 2",
+     "method": "README.md 'Rebuilding the forecast'; chain() copied from twinmem/figures.py; mean of the four target seeds",
+     "check_against_printed": {
+      "1": {
+       "line": 36,
+       "printed": 45.5,
+       "rebuilt": 45.52614542682926,
+       "printed_at": "data/scores/spider/main_experiment.txt:36"
+      },
+      "6": {
+       "line": 38,
+       "printed": 29.7,
+       "rebuilt": 29.735321979543574,
+       "printed_at": "data/scores/spider/main_experiment.txt:38"
+      },
+      "20": {
+       "line": 40,
+       "printed": 22.1,
+       "rebuilt": 22.131220853412067,
+       "printed_at": "data/scores/spider/main_experiment.txt:40"
+      },
+      "40": {
+       "line": 42,
+       "printed": 18.7,
+       "rebuilt": 18.683519815728985,
+       "printed_at": "data/scores/spider/main_experiment.txt:42"
+      },
+      "60": {
+       "line": 44,
+       "printed": 17.2,
+       "rebuilt": 17.186337749195168,
+       "printed_at": "data/scores/spider/main_experiment.txt:44"
+      }
+     },
+     "max_abs_diff_vs_json_S2_formula_curve": 2.708937518747234e-06,
+     "values": {
+      "r1": 45.52614542682926,
+      "r20": 22.131220853412067,
+      "r60": 17.186337749195168
+     }
+    },
+    "averaged_rate_baseline": {
+     "source": "data/spider/pairs_anon.csv",
+     "definition": "data/scores/spider/main_experiment.txt section S3 (lines 50-65)",
+     "method": "per target seed t: a, b = mean over the 328 of fc<t>_a, fc<t>_b; gap(r) = 100 x (a - b)^r, x from the start-note columns; mean over t",
+     "x": 0.8323170731707317,
+     "rates_by_target_seed": {
+      "2": {
+       "a": 0.6973219146341463,
+       "b": 0.1400665030487805
+      },
+      "3": {
+       "a": 0.6970617012195122,
+       "b": 0.13253792682926832
+      },
+      "4": {
+       "a": 0.7001783628048781,
+       "b": 0.13999277134146343
+      },
+      "5": {
+       "a": 0.6967779512195122,
+       "b": 0.136264368902439
+      }
+     },
+     "check_against_printed": {
+      "1": {
+       "line": 55,
+       "printed": 46.661,
+       "printed_at": "data/scores/spider/main_experiment.txt:55",
+       "rebuilt": 46.66132562602245
+      },
+      "6": {
+       "line": 56,
+       "printed": 2.585,
+       "printed_at": "data/scores/spider/main_experiment.txt:56",
+       "rebuilt": 2.584861814031798
+      },
+      "10": {
+       "line": 57,
+       "printed": 0.255,
+       "printed_at": "data/scores/spider/main_experiment.txt:57",
+       "rebuilt": 0.2554988510404119
+      },
+      "20": {
+       "line": 58,
+       "printed": 0.001,
+       "printed_at": "data/scores/spider/main_experiment.txt:58",
+       "rebuilt": 0.0007860025003092807
+      },
+      "60": {
+       "line": 59,
+       "printed": 0.0,
+       "printed_at": "data/scores/spider/main_experiment.txt:59",
+       "rebuilt": 7.195683392264456e-14
+      }
+     },
+     "also_equals": "data/scores/spider/main_experiment.json key S3.baseline_curve"
+    }
+   }
+  },
+  "fig_where": {
+   "size_in": [
+    3.25,
+    3.7
+   ],
+   "question_set": "328 paired questions; top 44 = the first 44 pairs of the frozen one-round ranking (88 questions), rest = the other 120 pairs (240 questions)",
+   "runs": "mean of four runs per start, seeds 2-5",
+   "panel_a": {
+    "top44_band": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_gap_top44",
+     "transform": "x 88 / 328 (S5 'bands')"
+    },
+    "rest_band": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_gap_rest",
+     "transform": "x 240 / 328"
+    },
+    "outline": {
+     "source": "data/spider/gap_by_round.csv",
+     "column": "mean4_gap_all"
+    },
+    "checked_against": {
+     "top44_r1": {
+      "value": 25.38109756097561,
+      "interval": [
+       16.917613636363637,
+       31.938474423104996
+      ],
+      "printed_at": "data/scores/spider/main_experiment.txt:81",
+      "key": "S5.band_top44_r1"
+     },
+     "top44_r60": {
+      "value": 15.320121951219512,
+      "interval": [
+       7.574351917613637,
+       21.97037337662337
+      ],
+      "printed_at": "data/scores/spider/main_experiment.txt:82",
+      "key": "S5.band_top44_r60"
+     },
+     "rest_r1": {
+      "value": 20.579268292682926,
+      "interval": [
+       13.72375247035573,
+       28.772339242959745
+      ],
+      "printed_at": "data/scores/spider/main_experiment.txt:83",
+      "key": "S5.band_rest_r1"
+     },
+     "rest_r60": {
+      "value": 2.7439024390243905,
+      "interval": [
+       -0.38128514785795525,
+       6.175440814352296
+      ],
+      "printed_at": "data/scores/spider/main_experiment.txt:84",
+      "key": "S5.band_rest_r60"
+     }
+    },
+    "intervals": "none drawn; the printed S5 intervals at rounds 1 and 60 are listed in checked_against"
+   },
+   "panel_b": {
+    "observed": {
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "C.<t>.value and C.<t>.ci",
+     "t": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58
+     ],
+     "printed_at": {
+      "2": "data/scores/spider/main_experiment.txt:198",
+      "4": "data/scores/spider/main_experiment.txt:198",
+      "6": "data/scores/spider/main_experiment.txt:198",
+      "8": "data/scores/spider/main_experiment.txt:198",
+      "10": "data/scores/spider/main_experiment.txt:198",
+      "12": "data/scores/spider/main_experiment.txt:198",
+      "14": "data/scores/spider/main_experiment.txt:198",
+      "16": "data/scores/spider/main_experiment.txt:198",
+      "18": "data/scores/spider/main_experiment.txt:198",
+      "20": "data/scores/spider/main_experiment.txt:198",
+      "22": "data/scores/spider/main_experiment.txt:198",
+      "24": "data/scores/spider/main_experiment.txt:198",
+      "26": "data/scores/spider/main_experiment.txt:198",
+      "28": "data/scores/spider/main_experiment.txt:198",
+      "30": "data/scores/spider/main_experiment.txt:198",
+      "32": "data/scores/spider/main_experiment.txt:198",
+      "34": "data/scores/spider/main_experiment.txt:198",
+      "36": "data/scores/spider/main_experiment.txt:198",
+      "38": "data/scores/spider/main_experiment.txt:198",
+      "40": "data/scores/spider/main_experiment.txt:198",
+      "42": "data/scores/spider/main_experiment.txt:198",
+      "44": "data/scores/spider/main_experiment.txt:198",
+      "46": "data/scores/spider/main_experiment.txt:198",
+      "48": "data/scores/spider/main_experiment.txt:198",
+      "50": "data/scores/spider/main_experiment.txt:198",
+      "52": "data/scores/spider/main_experiment.txt:198",
+      "54": "data/scores/spider/main_experiment.txt:198",
+      "56": "data/scores/spider/main_experiment.txt:198",
+      "58": "data/scores/spider/main_experiment.txt:198"
+     },
+     "recomputed_from": "data/spider/gap_by_round.csv column mean4_gap_all",
+     "interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, seed 0); 15 of the 20 databases hold the 328 paired questions (score_paper txt line 2); resamples databases only, not run-to-run noise (score_paper txt line 197)",
+     "values": {
+      "2": 0.8760162601626017,
+      "4": 0.9118329466357308,
+      "6": 0.9643765903307888,
+      "8": 0.9419525065963061,
+      "10": 0.969187675070028,
+      "12": 0.976878612716763,
+      "14": 0.9556213017751479,
+      "16": 0.9380804953560372,
+      "18": 0.9636963696369638,
+      "20": 1.0102739726027397,
+      "22": 0.9559322033898304,
+      "24": 0.9893617021276596,
+      "26": 1.014336917562724,
+      "28": 0.9823321554770317,
+      "30": 0.9856115107913669,
+      "32": 0.9525547445255473,
+      "34": 0.9770114942528737,
+      "36": 0.9372549019607842,
+      "38": 1.0460251046025106,
+      "40": 1.004,
+      "42": 0.9760956175298805,
+      "44": 0.9877551020408164,
+      "46": 1.0082644628099173,
+      "48": 0.9918032786885246,
+      "50": 0.9752066115702479,
+      "52": 1.0,
+      "54": 1.0169491525423728,
+      "56": 1.025,
+      "58": 0.9634146341463415
+     }
+    },
+    "per_pair_formula": {
+     "source": "data/spider/pairs_anon.csv",
+     "method": "ratio of the rebuilt formula curve (fig_shape (b))",
+     "values": {
+      "2": 0.877,
+      "4": 0.9153,
+      "6": 0.9355,
+      "8": 0.9477,
+      "10": 0.9559,
+      "12": 0.9619,
+      "14": 0.9666,
+      "16": 0.9703,
+      "18": 0.9734,
+      "20": 0.976,
+      "22": 0.9782,
+      "24": 0.9801,
+      "26": 0.9817,
+      "28": 0.9832,
+      "30": 0.9845,
+      "32": 0.9857,
+      "34": 0.9867,
+      "36": 0.9876,
+      "38": 0.9885,
+      "40": 0.9892,
+      "42": 0.9899,
+      "44": 0.9905,
+      "46": 0.9911,
+      "48": 0.9916,
+      "50": 0.9921,
+      "52": 0.9925,
+      "54": 0.9929,
+      "56": 0.9933,
+      "58": 0.9936
+     }
+    }
+   }
+  },
+  "fig_memory": {
+   "size_in": [
+    3.25,
+    2.45
+   ],
+   "question_set": "328 paired questions (164 twin pairs; the session scorers call them the session questions of U); gap = correct minus wrong start at round 20, points",
+   "markers": "filled circle = pooled point with 95% interval; small open circles above = individual seeds/runs; open diamond = one seed with its own 95% interval",
+   "order_top_to_bottom": [
+    "table",
+    "twin_view",
+    "own_view",
+    "chat_off",
+    "memory_file",
+    "chat_think_on"
+   ],
+   "items": [
+    {
+     "key": "table",
+     "label": "Table of twin records, fresh call (4 runs)",
+     "value": 22.25609756097561,
+     "ci": [
+      12.912617573663498,
+      30.593319159902062
+     ],
+     "seeds": {
+      "2": 24.390243902439025,
+      "3": 21.341463414634145,
+      "4": 21.341463414634145,
+      "5": 21.951219512195124
+     },
+     "reads_self": false,
+     "src": {
+      "value": "data/scores/spider/main_experiment.json S1.gap_r20",
+      "printed_at": "data/scores/spider/main_experiment.txt:16",
+      "per_run": "data/scores/spider/main_experiment.json S1.gap_r20.per_run"
+     },
+     "n_seeds": 4,
+     "interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, seed 0); 15 of the 20 databases hold the 328 paired questions (score_paper txt line 2)"
+    },
+    {
+     "key": "twin_view",
+     "label": "Conversation, twin's answers only (1 seed)",
+     "value": 25.6098,
+     "ci": [
+      16.8444,
+      34.6154
+     ],
+     "seeds": {
+      "0": 25.6098
+     },
+     "reads_self": false,
+     "src": {
+      "value": "data/scores/spider/memory_forms_seed0.json views.twin.by_round[round 20].gap",
+      "printed_at": "data/scores/spider/memory_forms_seed0.txt:18"
+     },
+     "n_seeds": 1,
+     "interval_kind": "95% interval over 2000 resamples of the 20 databases (session scorers' header); the 328 session questions lie in 15 of them (score_paper txt line 2); pooled intervals treat the three seeds as one estimate over the same resamples"
+    },
+    {
+     "key": "own_view",
+     "label": "Conversation, own answers only (1 seed)",
+     "value": 31.0976,
+     "ci": [
+      24.083,
+      38.9243
+     ],
+     "seeds": {
+      "0": 31.0976
+     },
+     "reads_self": true,
+     "src": {
+      "value": "data/scores/spider/memory_forms_seed0.json views.own.by_round[round 20].gap",
+      "printed_at": "data/scores/spider/memory_forms_seed0.txt:19"
+     },
+     "n_seeds": 1,
+     "interval_kind": "95% interval over 2000 resamples of the 20 databases (session scorers' header); the 328 session questions lie in 15 of them (score_paper txt line 2); pooled intervals treat the three seeds as one estimate over the same resamples"
+    },
+    {
+     "key": "chat_off",
+     "label": "Continuing conversation (3 seeds)",
+     "value": 49.2886,
+     "ci": [
+      37.1476,
+      60.6256
+     ],
+     "seeds": {
+      "0": 51.8293,
+      "1": 47.561,
+      "2": 48.4756
+     },
+     "reads_self": true,
+     "src": {
+      "value": "data/scores/spider/memory_forms_more_seeds.json pooled.chat.gap_by_round[round 20].gap",
+      "per_seed": "data/scores/spider/memory_forms_more_seeds.json cells.chat|seed<k>.gap_by_round[round 20].gap",
+      "printed_at": "data/scores/spider/memory_forms_more_seeds.txt:25"
+     },
+     "n_seeds": 3,
+     "interval_kind": "95% interval over 2000 resamples of the 20 databases (session scorers' header); the 328 session questions lie in 15 of them (score_paper txt line 2); pooled intervals treat the three seeds as one estimate over the same resamples"
+    },
+    {
+     "key": "memory_file",
+     "label": "Memory file, fresh call (3 seeds)",
+     "value": 59.0447,
+     "ci": [
+      51.1054,
+      67.1546
+     ],
+     "seeds": {
+      "0": 59.1463,
+      "1": 59.4512,
+      "2": 58.5366
+     },
+     "reads_self": true,
+     "src": {
+      "value": "data/scores/spider/memory_forms_more_seeds.json pooled.md.gap_by_round[round 20].gap",
+      "per_seed": "data/scores/spider/memory_forms_more_seeds.json cells.md|seed<k>.gap_by_round[round 20].gap",
+      "printed_at": "data/scores/spider/memory_forms_more_seeds.txt:52"
+     },
+     "n_seeds": 3,
+     "interval_kind": "95% interval over 2000 resamples of the 20 databases (session scorers' header); the 328 session questions lie in 15 of them (score_paper txt line 2); pooled intervals treat the three seeds as one estimate over the same resamples"
+    },
+    {
+     "key": "chat_think_on",
+     "label": "Continuing conversation, thinking on (3 seeds)",
+     "value": 19.9187,
+     "ci": [
+      16.2531,
+      23.5145
+     ],
+     "seeds": {
+      "0": 22.2561,
+      "1": 18.9024,
+      "2": 18.5976
+     },
+     "reads_self": true,
+     "src": {
+      "value": "data/scores/spider/thinking_on_more_seeds.json table.on|pooled.gap20",
+      "printed_at": "data/scores/spider/thinking_on_more_seeds.txt:31",
+      "per_seed": "data/scores/spider/thinking_on_more_seeds.json cells.on|seed<k>.reported.gap_by_round.20",
+      "per_seed_printed_at": {
+       "0": "data/scores/spider/thinking_on_more_seeds.txt:25",
+       "1": "data/scores/spider/thinking_on_more_seeds.txt:27",
+       "2": "data/scores/spider/thinking_on_more_seeds.txt:29"
+      }
+     },
+     "n_seeds": 3,
+     "interval_kind": "95% interval over 2000 resamples of the 20 databases (session scorers' header); the 328 session questions lie in 15 of them (score_paper txt line 2); pooled intervals treat the three seeds as one estimate over the same resamples"
+    }
+   ]
+  },
+  "fig_forecast": {
+   "size_in": [
+    3.25,
+    1.7
+   ],
+   "question_set": "328 paired questions; each forecast is the mean over the four target seeds 2-5",
+   "forecasts": {
+    "One-round test": {
+     "value": 13.54335970557597,
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "E.F0 probe24 only.g60",
+     "printed_at": "data/scores/spider/main_experiment.txt:208",
+     "interval": null
+    },
+    "6 rounds, raw": {
+     "value": 24.945740723133206,
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "E.F1e loop g1-6 other seed [mle].g60",
+     "printed_at": "data/scores/spider/main_experiment.txt:209",
+     "interval": null
+    },
+    "6 rounds, add-0.5": {
+     "value": 0.0022210651695914185,
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "E.F1e loop g1-6 other seed [jeff].g60",
+     "printed_at": "data/scores/spider/main_experiment.txt:210",
+     "interval": null
+    },
+    "60 rounds, raw": {
+     "value": 17.18633782814394,
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "E.F1full loop g1-60 other seed [mle].g60",
+     "printed_at": "data/scores/spider/main_experiment.txt:211",
+     "interval": null
+    },
+    "60 rounds, add-0.5": {
+     "value": 6.177426823572067,
+     "source": "data/scores/spider/main_experiment.json",
+     "key": "E.F1full loop g1-60 other seed [jeff].g60",
+     "printed_at": "data/scores/spider/main_experiment.txt:212",
+     "interval": null
+    }
+   },
+   "forecast_intervals": "none: the scorer prints none ('No interval: these are reproductions of printed diagnostic rows', data/scores/spider/main_experiment.txt line 214)",
+   "smoothing": "add-0.5 = diag_transfer's [jeff] estimator (r + 0.5) / (n + 1) (score_paper txt line 213); drawn as open circles, raw rates as filled circles",
+   "observed": {
+    "value": 18.0640243902439,
+    "interval": [
+     8.236951717103025,
+     26.8093431663837
+    ],
+    "interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, seed 0); 15 of the 20 databases hold the 328 paired questions (score_paper txt line 2)",
+    "source": "data/scores/spider/main_experiment.json",
+    "key": "S1.gap_r60",
+    "printed_at": "data/scores/spider/main_experiment.txt:18",
+    "n_runs": 4
+   }
+  },
+  "fig_fixes": {
+   "size_in": [
+    3.25,
+    3.75
+   ],
+   "question_set": "U, the 344 start-sensitive questions; Spider dev, qwen3.8-27b, exec, f = 0, direct, twin retrieval, replace memory; 60 generations",
+   "late_window": "generations 41-60 (mean over the window)",
+   "arms": {
+    "PLAIN": "plain loop",
+    "RANDOM": "random checking: 88 random questions of U checked against the answer key before storing",
+    "ROWS": "data rows: three rows of each table in the prompt (schema_rows 3)",
+    "CHECK": "targeted checking: the 88 top-ranked questions checked against the answer key",
+    "CHECK+ROWS": "targeted checking and data rows"
+   },
+   "markers": "panel (a): filled circle = mean of seeds 4 and 10 with its pooled 95% interval; small open circles above = each seed; open diamond = random checking, seed 4 only (no seed-10 gold-start run), with its seed-4 interval. Panel (b): blue = correct start, vermillion = wrong start, pooled over seeds 4 and 10; open markers = random checking, seed 4 only; no intervals drawn in (b)",
+   "interval_kind": "95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, bistable.Boot); pooled values are the mean of the two seeds taken in each resample with the same database draws; databases only, not run-to-run noise",
+   "order_top_to_bottom": [
+    "PLAIN",
+    "RANDOM",
+    "ROWS",
+    "CHECK",
+    "CHECK+ROWS"
+   ],
+   "items": [
+    {
+     "arm": "PLAIN",
+     "label": "plain loop",
+     "n_seeds": 2,
+     "gap": {
+      "value": 18.1395,
+      "interval": [
+       10.9209,
+       24.0676
+      ]
+     },
+     "gold": {
+      "value": 46.7878,
+      "interval": [
+       41.1248,
+       54.1194
+      ]
+     },
+     "wrong": {
+      "value": 28.6483,
+      "interval": [
+       21.4229,
+       38.2754
+      ]
+     },
+     "seed_gaps": {
+      "4": 18.3576,
+      "10": 17.9215
+     },
+     "per_seed": {
+      "4": {
+       "gold": {
+        "value": 47.093,
+        "interval": [
+         41.1455,
+         54.9233
+        ]
+       },
+       "wrong": {
+        "value": 28.7355,
+        "interval": [
+         20.8971,
+         39.4091
+        ]
+       },
+       "gap": {
+        "value": 18.3576,
+        "interval": [
+         10.9689,
+         24.1063
+        ]
+       }
+      },
+      "10": {
+       "gold": {
+        "value": 46.4826,
+        "interval": [
+         41.2355,
+         53.3854
+        ]
+       },
+       "wrong": {
+        "value": 28.561,
+        "interval": [
+         21.6815,
+         37.3104
+        ]
+       },
+       "gap": {
+        "value": 17.9215,
+        "interval": [
+         10.656,
+         24.086
+        ]
+       }
+      }
+     },
+     "src": {
+      "pooled": "data/scores/spider/data_rows_and_checking_seed10.json tables.pooled.PLAIN.U",
+      "per_seed": "data/scores/spider/data_rows_and_checking_seed10.json tables.seed<k>.PLAIN.U",
+      "printed_at": {
+       "4": "data/scores/spider/data_rows_and_checking_seed10.txt:61",
+       "10": "data/scores/spider/data_rows_and_checking_seed10.txt:66",
+       "pooled": "data/scores/spider/data_rows_and_checking_seed10.txt:71"
+      }
+     }
+    },
+    {
+     "arm": "RANDOM",
+     "label": "random checking (seed 4 only)",
+     "n_seeds": 1,
+     "gap": {
+      "value": 14.4622,
+      "interval": [
+       8.9335,
+       18.9037
+      ]
+     },
+     "gold": {
+      "value": 50.3198,
+      "interval": [
+       44.6173,
+       58.2312
+      ]
+     },
+     "wrong": {
+      "value": 35.8576,
+      "interval": [
+       29.3545,
+       45.452
+      ]
+     },
+     "seed_gaps": {
+      "4": 14.4622
+     },
+     "per_seed": {
+      "4": {
+       "gold": {
+        "value": 50.3198,
+        "interval": [
+         44.6173,
+         58.2312
+        ]
+       },
+       "wrong": {
+        "value": 35.8576,
+        "interval": [
+         29.3545,
+         45.452
+        ]
+       },
+       "gap": {
+        "value": 14.4622,
+        "interval": [
+         8.9335,
+         18.9037
+        ]
+       }
+      },
+      "10": {
+       "wrong": {
+        "value": 34.9564,
+        "interval": [
+         28.7495,
+         44.1296
+        ]
+       }
+      }
+     },
+     "src": {
+      "seed4": "data/scores/spider/targeted_checking_seed4.json late_accuracy.RANDOM|gold, late_accuracy.RANDOM|wrong, late_gap.RANDOM",
+      "seed10_wrong": "data/scores/spider/targeted_checking_seed10.json late_accuracy.seed10|RANDOM|wrong",
+      "printed_at": {
+       "seed4 gold": "data/scores/spider/targeted_checking_seed4.txt:51",
+       "seed4 wrong": "data/scores/spider/targeted_checking_seed4.txt:52",
+       "seed4 gap": "data/scores/spider/targeted_checking_seed4.txt:53",
+       "seed10 wrong": "data/scores/spider/targeted_checking_seed10.txt:43"
+      }
+     }
+    },
+    {
+     "arm": "ROWS",
+     "label": "data rows",
+     "n_seeds": 2,
+     "gap": {
+      "value": 9.1497,
+      "interval": [
+       2.9082,
+       15.0815
+      ]
+     },
+     "gold": {
+      "value": 49.1061,
+      "interval": [
+       43.4098,
+       56.078
+      ]
+     },
+     "wrong": {
+      "value": 39.9564,
+      "interval": [
+       31.2849,
+       49.0362
+      ]
+     },
+     "seed_gaps": {
+      "4": 9.6948,
+      "10": 8.6047
+     },
+     "per_seed": {
+      "4": {
+       "gold": {
+        "value": 50.9884,
+        "interval": [
+         45.4233,
+         58.2727
+        ]
+       },
+       "wrong": {
+        "value": 41.2936,
+        "interval": [
+         32.4858,
+         50.7263
+        ]
+       },
+       "gap": {
+        "value": 9.6948,
+        "interval": [
+         4.2794,
+         15.4501
+        ]
+       }
+      },
+      "10": {
+       "gold": {
+        "value": 47.2238,
+        "interval": [
+         40.6427,
+         53.9775
+        ]
+       },
+       "wrong": {
+        "value": 38.6192,
+        "interval": [
+         29.9282,
+         47.3067
+        ]
+       },
+       "gap": {
+        "value": 8.6047,
+        "interval": [
+         1.4621,
+         15.272
+        ]
+       }
+      }
+     },
+     "src": {
+      "pooled": "data/scores/spider/data_rows_and_checking_seed10.json tables.pooled.ROWS.U",
+      "per_seed": "data/scores/spider/data_rows_and_checking_seed10.json tables.seed<k>.ROWS.U",
+      "printed_at": {
+       "4": "data/scores/spider/data_rows_and_checking_seed10.txt:62",
+       "10": "data/scores/spider/data_rows_and_checking_seed10.txt:67",
+       "pooled": "data/scores/spider/data_rows_and_checking_seed10.txt:72"
+      }
+     }
+    },
+    {
+     "arm": "CHECK",
+     "label": "targeted checking",
+     "n_seeds": 2,
+     "gap": {
+      "value": 5.3706,
+      "interval": [
+       0.2508,
+       9.4249
+      ]
+     },
+     "gold": {
+      "value": 51.9985,
+      "interval": [
+       45.557,
+       60.0265
+      ]
+     },
+     "wrong": {
+      "value": 46.6279,
+      "interval": [
+       40.5373,
+       54.1277
+      ]
+     },
+     "seed_gaps": {
+      "4": 6.7733,
+      "10": 3.968
+     },
+     "per_seed": {
+      "4": {
+       "gold": {
+        "value": 53.0233,
+        "interval": [
+         46.1345,
+         61.661
+        ]
+       },
+       "wrong": {
+        "value": 46.25,
+        "interval": [
+         40.3471,
+         53.5588
+        ]
+       },
+       "gap": {
+        "value": 6.7733,
+        "interval": [
+         0.78,
+         11.4816
+        ]
+       }
+      },
+      "10": {
+       "gold": {
+        "value": 50.9738,
+        "interval": [
+         44.5853,
+         58.723
+        ]
+       },
+       "wrong": {
+        "value": 47.0058,
+        "interval": [
+         40.5944,
+         54.7682
+        ]
+       },
+       "gap": {
+        "value": 3.968,
+        "interval": [
+         -0.3739,
+         7.4667
+        ]
+       }
+      }
+     },
+     "src": {
+      "pooled": "data/scores/spider/data_rows_and_checking_seed10.json tables.pooled.CHECK.U",
+      "per_seed": "data/scores/spider/data_rows_and_checking_seed10.json tables.seed<k>.CHECK.U",
+      "printed_at": {
+       "4": "data/scores/spider/data_rows_and_checking_seed10.txt:63",
+       "10": "data/scores/spider/data_rows_and_checking_seed10.txt:68",
+       "pooled": "data/scores/spider/data_rows_and_checking_seed10.txt:73"
+      }
+     }
+    },
+    {
+     "arm": "CHECK+ROWS",
+     "label": "checking + data rows",
+     "n_seeds": 2,
+     "gap": {
+      "value": 4.7747,
+      "interval": [
+       2.109,
+       7.1483
+      ]
+     },
+     "gold": {
+      "value": 55.2544,
+      "interval": [
+       47.5492,
+       63.0814
+      ]
+     },
+     "wrong": {
+      "value": 50.4797,
+      "interval": [
+       43.0222,
+       58.004
+      ]
+     },
+     "seed_gaps": {
+      "4": 5.3634,
+      "10": 4.186
+     },
+     "per_seed": {
+      "4": {
+       "gold": {
+        "value": 55.5669,
+        "interval": [
+         47.6501,
+         63.6815
+        ]
+       },
+       "wrong": {
+        "value": 50.2035,
+        "interval": [
+         42.8137,
+         57.6414
+        ]
+       },
+       "gap": {
+        "value": 5.3634,
+        "interval": [
+         2.5545,
+         8.0108
+        ]
+       }
+      },
+      "10": {
+       "gold": {
+        "value": 54.9419,
+        "interval": [
+         47.4979,
+         62.4623
+        ]
+       },
+       "wrong": {
+        "value": 50.7558,
+        "interval": [
+         43.2399,
+         58.4232
+        ]
+       },
+       "gap": {
+        "value": 4.186,
+        "interval": [
+         0.9075,
+         6.9918
+        ]
+       }
+      }
+     },
+     "src": {
+      "pooled": "data/scores/spider/data_rows_and_checking_seed10.json tables.pooled.CHECK+ROWS.U",
+      "per_seed": "data/scores/spider/data_rows_and_checking_seed10.json tables.seed<k>.CHECK+ROWS.U",
+      "printed_at": {
+       "4": "data/scores/spider/data_rows_and_checking_seed10.txt:64",
+       "10": "data/scores/spider/data_rows_and_checking_seed10.txt:69",
+       "pooled": "data/scores/spider/data_rows_and_checking_seed10.txt:74"
+      }
+     }
+    }
+   ],
+   "random_checking_seed10_wrong_start_not_plotted": {
+    "value": 34.9564,
+    "interval": [
+     28.7495,
+     44.1296
+    ],
+    "source": "data/scores/spider/targeted_checking_seed10.json",
+    "key": "late_accuracy.seed10|RANDOM|wrong",
+    "printed_at": "data/scores/spider/targeted_checking_seed10.txt:43"
+   },
+   "sources": {
+    "data/scores/spider/targeted_checking_seed4.json": "b68eb9018f0eb10fda4142a5e8dba287bde0cc737d0ffc81bf0edeaf8e41aef4",
+    "data/scores/spider/targeted_checking_seed4.txt": "45b92934401292a011e18390d6e4d8c54617352b2bbca54a0a0472a3b609b1ae",
+    "data/scores/spider/targeted_checking_seed10.json": "ff17028bdd4bdf94490b1a950c8fde7a9dec364e7168980f5c208e5336324815",
+    "data/scores/spider/targeted_checking_seed10.txt": "2bc8881c5505e6c03a17c4de5ae4af6dded199e189b44d3b4784ba65bf204d29",
+    "data/scores/spider/data_rows_and_checking_seed10.json": "cb8fbe9fcb615a9660cfe36d62f168a905dda2f53bbef257941007ccf40add74",
+    "data/scores/spider/data_rows_and_checking_seed10.txt": "f2501645b8dab66185b096b0f16265e1b8499783cb7eaceedc56a70325fb760b"
+   },
+   "differences_from_task_reference_values": "none (every reference value matches the file to 0.1)"
+  },
+  "fig_filterlaw": {
+   "size_in": [
+    3.25,
+    5.0
+   ],
+   "question_set": "U (344 start-sensitive questions) for qwen3.8-27b; the Haiku self-check arm is on Haiku's own U (320 questions)",
+   "law": "F_t = gamma^(t-1) x G_ref,t, gamma = share of answers kept, G_ref = the unfiltered loop's gap on the same seed (tail60); in (b) the general forecast of the filter law scorer (per-question acceptance of right and wrong answers) over the window of generations 4-6",
+   "panel_a": {
+    "ce": {
+     "label": "10% rejected, seed 4",
+     "gamma": 0.9,
+     "rejected_share": 0.1,
+     "seed": 4,
+     "source": "data/scores/spider/random_rejection_seed4.json by_generation",
+     "printed_at": "data/scores/spider/random_rejection_seed4.txt:19-38",
+     "observed_G": [
+      43.314,
+      34.8837,
+      31.1047,
+      23.5465,
+      20.6395,
+      15.407,
+      14.5349,
+      14.8256,
+      12.5,
+      10.7558,
+      7.8488,
+      7.8488,
+      5.2326,
+      4.9419,
+      1.7442,
+      4.6512,
+      3.4884,
+      4.0698,
+      4.6512,
+      3.4884
+     ],
+     "observed_G_interval": [
+      [
+       34.2612,
+       52.0226
+      ],
+      [
+       25.2744,
+       43.9888
+      ],
+      [
+       22.5616,
+       39.6961
+      ],
+      [
+       15.5911,
+       31.9271
+      ],
+      [
+       12.9116,
+       28.8374
+      ],
+      [
+       6.9644,
+       23.7491
+      ],
+      [
+       4.803,
+       24.8167
+      ],
+      [
+       6.8047,
+       23.5561
+      ],
+      [
+       4.6079,
+       21.2632
+      ],
+      [
+       1.0927,
+       22.4617
+      ],
+      [
+       -0.7542,
+       18.0933
+      ],
+      [
+       -0.7527,
+       17.6295
+      ],
+      [
+       -3.7165,
+       16.021
+      ],
+      [
+       -4.9055,
+       16.389
+      ],
+      [
+       -7.6272,
+       10.5954
+      ],
+      [
+       -4.3239,
+       15.3856
+      ],
+      [
+       -3.4483,
+       11.1511
+      ],
+      [
+       -3.3787,
+       12.3123
+      ],
+      [
+       -1.4428,
+       11.8593
+      ],
+      [
+       -0.7466,
+       9.292
+      ]
+     ],
+     "forecast_F": [
+      45.9302,
+      33.2267,
+      27.314,
+      22.6753,
+      20.4078,
+      16.8221,
+      14.8309,
+      12.6526,
+      11.3874,
+      9.235,
+      8.4129,
+      7.8453,
+      7.3891,
+      5.9852,
+      5.0542,
+      4.5488,
+      3.9323,
+      3.4906,
+      3.0979,
+      2.7488
+     ],
+     "forecast_F_interval": [
+      [
+       37.0812,
+       55.7636
+      ],
+      [
+       25.2377,
+       41.4936
+      ],
+      [
+       20.0766,
+       34.8586
+      ],
+      [
+       15.9819,
+       29.8147
+      ],
+      [
+       13.5349,
+       28.0723
+      ],
+      [
+       10.8307,
+       22.8739
+      ],
+      [
+       9.1423,
+       20.7972
+      ],
+      [
+       6.7711,
+       18.622
+      ],
+      [
+       6.5732,
+       16.2417
+      ],
+      [
+       4.9945,
+       13.1782
+      ],
+      [
+       4.5949,
+       12.2411
+      ],
+      [
+       4.6704,
+       11.1497
+      ],
+      [
+       4.338,
+       10.5181
+      ],
+      [
+       3.6895,
+       8.0065
+      ],
+      [
+       3.0147,
+       6.9064
+      ],
+      [
+       2.7492,
+       5.9812
+      ],
+      [
+       2.423,
+       5.0928
+      ],
+      [
+       2.1446,
+       4.5362
+      ],
+      [
+       1.7983,
+       4.1058
+      ],
+      [
+       1.6538,
+       3.609
+      ]
+     ],
+     "unfiltered_reference_G_ref": [
+      45.9302,
+      36.9186,
+      33.7209,
+      31.1047,
+      31.1047,
+      28.4884,
+      27.907,
+      26.4535,
+      26.4535,
+      23.8372,
+      24.1279,
+      25.0,
+      26.1628,
+      23.5465,
+      22.093,
+      22.093,
+      21.2209,
+      20.9302,
+      20.6395,
+      20.3488
+     ]
+    },
+    "cf_seed": {
+     "label": "10% rejected, seed 5",
+     "gamma": 0.9,
+     "rejected_share": 0.1,
+     "seed": 5,
+     "source": "data/scores/spider/random_rejection_seed5_and_30pct.json comparisons.seed.by_generation",
+     "printed_at": "data/scores/spider/random_rejection_seed5_and_30pct.txt:31-50",
+     "observed_G": [
+      47.3837,
+      36.3372,
+      28.7791,
+      25.0,
+      22.9651,
+      20.3488,
+      18.0233,
+      16.5698,
+      15.1163,
+      13.6628,
+      10.7558,
+      9.8837,
+      7.2674,
+      7.8488,
+      5.814,
+      5.5233,
+      4.3605,
+      3.7791,
+      5.814,
+      4.3605
+     ],
+     "observed_G_interval": [
+      [
+       39.0944,
+       56.1649
+      ],
+      [
+       29.3371,
+       43.3082
+      ],
+      [
+       22.3133,
+       35.2815
+      ],
+      [
+       20.4334,
+       30.9252
+      ],
+      [
+       17.4376,
+       29.5751
+      ],
+      [
+       12.6695,
+       28.3422
+      ],
+      [
+       10.2476,
+       26.0535
+      ],
+      [
+       9.3508,
+       24.7928
+      ],
+      [
+       7.4811,
+       23.8095
+      ],
+      [
+       7.0936,
+       21.3297
+      ],
+      [
+       2.9972,
+       19.6356
+      ],
+      [
+       3.2253,
+       16.8919
+      ],
+      [
+       0.4007,
+       14.7059
+      ],
+      [
+       0.8414,
+       14.9008
+      ],
+      [
+       -1.4096,
+       13.5684
+      ],
+      [
+       -0.8698,
+       12.761
+      ],
+      [
+       -1.7683,
+       12.2963
+      ],
+      [
+       -1.9239,
+       12.1217
+      ],
+      [
+       -0.9781,
+       14.7334
+      ],
+      [
+       -0.4832,
+       10.6529
+      ]
+     ],
+     "forecast_F": [
+      43.8953,
+      33.2267,
+      27.314,
+      24.3706,
+      19.6449,
+      16.6504,
+      15.1399,
+      12.9307,
+      11.7628,
+      10.0234,
+      9.5278,
+      8.1189,
+      7.1428,
+      6.2069,
+      5.3202,
+      5.0276,
+      4.4171,
+      3.733,
+      3.3597,
+      2.8274
+     ],
+     "forecast_F_interval": [
+      [
+       34.8534,
+       54.4719
+      ],
+      [
+       23.4887,
+       42.9898
+      ],
+      [
+       18.4588,
+       36.3587
+      ],
+      [
+       16.6325,
+       32.8808
+      ],
+      [
+       12.4006,
+       27.3543
+      ],
+      [
+       10.5372,
+       23.0399
+      ],
+      [
+       8.7822,
+       21.5067
+      ],
+      [
+       7.1927,
+       18.6008
+      ],
+      [
+       6.7005,
+       16.9455
+      ],
+      [
+       5.4905,
+       14.3121
+      ],
+      [
+       5.704,
+       13.5686
+      ],
+      [
+       4.483,
+       11.6624
+      ],
+      [
+       4.0343,
+       10.1054
+      ],
+      [
+       3.495,
+       8.8873
+      ],
+      [
+       2.7152,
+       7.9678
+      ],
+      [
+       2.9859,
+       6.9095
+      ],
+      [
+       2.4704,
+       6.1771
+      ],
+      [
+       2.0419,
+       5.3113
+      ],
+      [
+       1.8836,
+       4.6822
+      ],
+      [
+       1.6421,
+       3.929
+      ]
+     ],
+     "unfiltered_reference_G_ref": [
+      43.8953,
+      36.9186,
+      33.7209,
+      33.4302,
+      29.9419,
+      28.1977,
+      28.4884,
+      27.0349,
+      27.3256,
+      25.8721,
+      27.3256,
+      25.8721,
+      25.2907,
+      24.4186,
+      23.2558,
+      24.4186,
+      23.8372,
+      22.3837,
+      22.3837,
+      20.9302
+     ]
+    },
+    "cf_rate": {
+     "label": "30% rejected, seed 4",
+     "gamma": 0.7,
+     "rejected_share": 0.3,
+     "seed": 4,
+     "source": "data/scores/spider/random_rejection_seed5_and_30pct.json comparisons.rate.by_generation",
+     "printed_at": "data/scores/spider/random_rejection_seed5_and_30pct.txt:101-120",
+     "observed_G": [
+      43.8953,
+      25.8721,
+      18.314,
+      11.6279,
+      9.8837,
+      5.5233,
+      7.5581,
+      7.5581,
+      5.814,
+      7.5581,
+      3.4884,
+      5.814,
+      4.3605,
+      4.9419,
+      6.3953,
+      5.5233,
+      4.6512,
+      2.907,
+      2.907,
+      2.0349
+     ],
+     "observed_G_interval": [
+      [
+       34.4179,
+       54.4623
+      ],
+      [
+       17.9575,
+       34.0003
+      ],
+      [
+       12.2943,
+       23.7116
+      ],
+      [
+       7.1429,
+       15.751
+      ],
+      [
+       4.3367,
+       14.7065
+      ],
+      [
+       0.7659,
+       10.3454
+      ],
+      [
+       0.9753,
+       12.8794
+      ],
+      [
+       1.9231,
+       12.6323
+      ],
+      [
+       1.3572,
+       10.8116
+      ],
+      [
+       2.6176,
+       13.0569
+      ],
+      [
+       -1.5518,
+       9.9452
+      ],
+      [
+       -1.2457,
+       13.4619
+      ],
+      [
+       0.0,
+       8.8416
+      ],
+      [
+       0.4737,
+       9.7653
+      ],
+      [
+       2.7149,
+       10.0
+      ],
+      [
+       2.4021,
+       8.6469
+      ],
+      [
+       0.3508,
+       8.193
+      ],
+      [
+       -2.336,
+       6.3229
+      ],
+      [
+       -0.916,
+       6.0319
+      ],
+      [
+       -3.7795,
+       7.4077
+      ]
+     ],
+     "forecast_F": [
+      45.9302,
+      25.843,
+      16.5233,
+      10.6689,
+      7.4682,
+      4.788,
+      3.2832,
+      2.1786,
+      1.525,
+      0.9619,
+      0.6816,
+      0.4943,
+      0.3621,
+      0.2281,
+      0.1498,
+      0.1049,
+      0.0705,
+      0.0487,
+      0.0336,
+      0.0232
+     ],
+     "forecast_F_interval": [
+      [
+       37.0812,
+       55.7636
+      ],
+      [
+       19.6293,
+       32.2728
+      ],
+      [
+       12.1451,
+       21.0873
+      ],
+      [
+       7.5196,
+       14.028
+      ],
+      [
+       4.9531,
+       10.2731
+      ],
+      [
+       3.0827,
+       6.5105
+      ],
+      [
+       2.0239,
+       4.604
+      ],
+      [
+       1.1659,
+       3.2064
+      ],
+      [
+       0.8803,
+       2.1751
+      ],
+      [
+       0.5202,
+       1.3726
+      ],
+      [
+       0.3722,
+       0.9917
+      ],
+      [
+       0.2943,
+       0.7025
+      ],
+      [
+       0.2126,
+       0.5155
+      ],
+      [
+       0.1406,
+       0.3052
+      ],
+      [
+       0.0894,
+       0.2048
+      ],
+      [
+       0.0634,
+       0.1379
+      ],
+      [
+       0.0435,
+       0.0913
+      ],
+      [
+       0.0299,
+       0.0633
+      ],
+      [
+       0.0195,
+       0.0445
+      ],
+      [
+       0.014,
+       0.0305
+      ]
+     ],
+     "unfiltered_reference_G_ref": [
+      45.9302,
+      36.9186,
+      33.7209,
+      31.1047,
+      31.1047,
+      28.4884,
+      27.907,
+      26.4535,
+      26.4535,
+      23.8372,
+      24.1279,
+      25.0,
+      26.1628,
+      23.5465,
+      22.093,
+      22.093,
+      21.2209,
+      20.9302,
+      20.6395,
+      20.3488
+     ]
+    }
+   },
+   "panel_a_drawn": "markers = observed G_t, dashed lines = forecast F_t, grey = G_ref (solid seed 4, dotted seed 5); intervals not drawn (listed here; 95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, bistable.Boot))",
+   "panel_b": [
+    {
+     "arm": "E1 rand0.95_0.76",
+     "label": "95/76",
+     "kind": "random",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 0.95,
+     "y_keep_wrong": 0.76,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 19.670542635658915,
+      "interval": [
+       10.622050807670881,
+       28.31137719561377
+      ]
+     },
+     "forecast": {
+      "value": 17.472041841215827,
+      "interval": [
+       11.306206323052235,
+       23.060078832168852
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 2.1985007944430883,
+      "interval": [
+       -2.4679122599624965,
+       6.102047234707013
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='E1 rand0.95_0.76'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:19"
+    },
+    {
+     "arm": "I rand1_0.9",
+     "label": "100/90",
+     "kind": "random",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 1.0,
+     "y_keep_wrong": 0.9,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 26.453488372093027,
+      "interval": [
+       17.174285747094757,
+       35.69379028996884
+      ]
+     },
+     "forecast": {
+      "value": 25.17003599642672,
+      "interval": [
+       16.807870580831715,
+       33.41447595540743
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 1.2834523756663074,
+      "interval": [
+       -2.2671933816946415,
+       4.717222834542723
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='I rand1_0.9'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:29"
+    },
+    {
+     "arm": "D/B sigma2",
+     "label": "100/50",
+     "kind": "random",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 1.0,
+     "y_keep_wrong": 0.5,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 14.874031007751938,
+      "interval": [
+       9.584739407574054,
+       20.92416286149162
+      ]
+     },
+     "forecast": {
+      "value": 13.43772767137498,
+      "interval": [
+       6.3373729091662545,
+       18.916773630328446
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 1.4363033363769588,
+      "interval": [
+       -4.702984613055123,
+       8.37597044641717
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='D/B sigma2'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:53"
+    },
+    {
+     "arm": "I rand1_0.25",
+     "label": "100/25",
+     "kind": "random",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 1.0,
+     "y_keep_wrong": 0.25,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 11.046511627906977,
+      "interval": [
+       6.364475977097336,
+       16.211331164689373
+      ]
+     },
+     "forecast": {
+      "value": 9.874750275781935,
+      "interval": [
+       1.9231006890399516,
+       16.276692962139922
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 1.171761352125042,
+      "interval": [
+       -6.63336062181714,
+       8.463388406400641
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='I rand1_0.25'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:37"
+    },
+    {
+     "arm": "I rand1_0.1",
+     "label": "100/10",
+     "kind": "random",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 1.0,
+     "y_keep_wrong": 0.1,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 10.513565891472869,
+      "interval": [
+       5.840755738347705,
+       15.527785736012959
+      ]
+     },
+     "forecast": {
+      "value": 8.717918764327326,
+      "interval": [
+       0.03926089457175563,
+       16.5325477960841
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 1.7956471271455428,
+      "interval": [
+       -5.978559338600196,
+       8.574005491959113
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='I rand1_0.1'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:45"
+    },
+    {
+     "arm": "D/B oracle",
+     "label": "answer key",
+     "kind": "key",
+     "model": "qwen3.8-27b",
+     "x_keep_right": 1.0,
+     "y_keep_wrong": 0.0,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 10.465116279069766,
+      "interval": [
+       6.437777692661253,
+       14.942719670065298
+      ]
+     },
+     "forecast": {
+      "value": 8.289859015200022,
+      "interval": [
+       -0.8640433951665417,
+       17.1393267050499
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "HOLDS",
+     "observed_minus_forecast": {
+      "value": 2.175257263869744,
+      "interval": [
+       -7.286364554981209,
+       10.175703802207952
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='D/B oracle'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:61"
+    },
+    {
+     "arm": "Q llm",
+     "label": "self-check",
+     "kind": "self",
+     "model": "qwen3.8-27b",
+     "x_keep_right": null,
+     "y_keep_wrong": null,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 18.604651162790695,
+      "interval": [
+       11.324957406850634,
+       27.026850270874164
+      ]
+     },
+     "forecast": {
+      "value": 6.7823252399906035,
+      "interval": [
+       -7.512738965572436,
+       17.235895872388554
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "FAILS",
+     "observed_minus_forecast": {
+      "value": 11.822325922800092,
+      "interval": [
+       3.5705260890727772,
+       24.90630090795422
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='Q llm'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:71"
+    },
+    {
+     "arm": "Q llmr",
+     "label": "self-check, 2nd prompt",
+     "kind": "self",
+     "model": "qwen3.8-27b",
+     "x_keep_right": null,
+     "y_keep_wrong": null,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 20.49418604651163,
+      "interval": [
+       13.165778474399165,
+       28.42682013281502
+      ]
+     },
+     "forecast": {
+      "value": 8.955015383674318,
+      "interval": [
+       -7.989680397297013,
+       20.136233721896392
+      ]
+     },
+     "G_ref": 29.748062015503876,
+     "verdict": "FAILS",
+     "observed_minus_forecast": {
+      "value": 11.53917066283731,
+      "interval": [
+       3.130483759362667,
+       26.934164766370465
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='Q llmr'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:77"
+    },
+    {
+     "arm": "Haiku Q llm",
+     "label": "self-check, Haiku",
+     "kind": "self",
+     "model": "claude-haiku-5-5-cli-low",
+     "x_keep_right": null,
+     "y_keep_wrong": null,
+     "seeds": [
+      0,
+      1
+     ],
+     "window": "generations 4-6",
+     "observed": {
+      "value": 16.5625,
+      "interval": [
+       13.123580760556809,
+       22.947837297006068
+      ]
+     },
+     "forecast": {
+      "value": 8.644992830946396,
+      "interval": [
+       7.264225704118492,
+       10.802992550380475
+      ]
+     },
+     "G_ref": 28.385416666666668,
+     "verdict": "FAILS",
+     "observed_minus_forecast": {
+      "value": 7.917507169053604,
+      "interval": [
+       4.465929611801321,
+       13.259244686520878
+      ]
+     },
+     "source": "data/scores/spider/filter_law.json arms[name='Haiku Q llm'].windows.g4-6.B",
+     "printed_at": "data/scores/spider/filter_law.txt:202"
+    }
+   ],
+   "panel_b_drawn": "filled circles = the six primary arms (filters that depend on correctness only), labelled with the percent of right / wrong answers kept; open squares = self-check judges (the loop's own model judges its answer; 'Haiku' = Haiku's own loop and judge); no intervals drawn: the 95% intervals of observed and forecast are listed per point (95% percentile interval over 2000 resamples of Spider's 20 development databases (database bootstrap, bistable.Boot), shared by probe, reference and filtered loop, so the two are correlated and the scorer's interval of observed minus forecast, d_interval, is the one to quote)",
+   "panel_b_window_note": "the filter law scorer's six-generation window is generations 4-6 (mean), not generation 6 alone",
+   "sources": {
+    "data/scores/spider/random_rejection_seed4.json": "7a14db29a540676a32e60d40094c74c259fae998c529121beda86b6f8f521f5e",
+    "data/scores/spider/random_rejection_seed4.txt": "5f6fce78f82b8e8bcefc76ccaf32ce4bc0b2405939217a7e1f2630146460be8b",
+    "data/scores/spider/random_rejection_seed5_and_30pct.json": "6ad76a173d45b282189dcedb1746b84b0954ecc56f2f0ba14ab387d2922feb09",
+    "data/scores/spider/random_rejection_seed5_and_30pct.txt": "526985d323530c90ee9c6abf78bc6deaccb412a3c197487329933f7a0a150e08",
+    "data/scores/spider/filter_law.json": "8761140e287c03acfed95a9e8ddcc5104ede84f41214827efb782925cafb9c1d",
+    "data/scores/spider/filter_law.txt": "6db933ef2df2f9e957ef6b12b3d5050f001d684c85326355089e83ad83e62d19"
+   },
+   "differences_from_task_reference_values": "none (every reference value matches the file to 0.1)"
+  }
+ },
+ "inputs": {
+  "data/spider/pairs_anon.csv": {
+   "sha256": "5b51e4fb392441a19421d4dd6e07ef9cf0fb8049b0c817d88f538104554b63ef"
+  },
+  "data/spider/gap_by_round.csv": {
+   "sha256": "920b07aa110bb73d4928d7701c1d88b94d535bb0c7e2ed136348f34820d39f47"
+  },
+  "data/scores/spider/main_experiment.json": {
+   "sha256": "ca750b486b980af67a1ee2155d6630d22ce3876c5a4a271f8223487ff4fcf1fb"
+  },
+  "data/scores/spider/main_experiment.txt": {
+   "sha256": "d5f85c182c6e1a54979fd9b9561d322532ba5f77fe82826023754019cd69c1f2"
+  },
+  "data/scores/spider/memory_forms_seed0.json": {
+   "sha256": "5bc474c2a434ba7f3abbcda2ac0c5dd683a3bcf440262184ebaa8251a5149881"
+  },
+  "data/scores/spider/memory_forms_seed0.txt": {
+   "sha256": "214510ebe13251cf34de205d2b87db807198e63f636da7cf472b490c1e035990"
+  },
+  "data/scores/spider/memory_forms_more_seeds.json": {
+   "sha256": "69e8dd5ee0f02f23940e019ebfb9131f8230867fd690c85fe37dc5785adc760c"
+  },
+  "data/scores/spider/memory_forms_more_seeds.txt": {
+   "sha256": "24b73296a901b5f9761832c65c5ae63b04203fc9f61d99c96f4304dfdab6212f"
+  },
+  "data/scores/spider/thinking_on_more_seeds.json": {
+   "sha256": "02051b5c8eef9b3a4db72374ac8e9a16a51a0bea9c937408ab284a630906a10a"
+  },
+  "data/scores/spider/thinking_on_more_seeds.txt": {
+   "sha256": "647c45ad2e5f734e2becd42d0051566dc0aa46edac88e072f29184dfcc0b34c6"
+  },
+  "data/scores/spider/targeted_checking_seed4.json": {
+   "sha256": "b68eb9018f0eb10fda4142a5e8dba287bde0cc737d0ffc81bf0edeaf8e41aef4"
+  },
+  "data/scores/spider/targeted_checking_seed4.txt": {
+   "sha256": "45b92934401292a011e18390d6e4d8c54617352b2bbca54a0a0472a3b609b1ae"
+  },
+  "data/scores/spider/targeted_checking_seed10.json": {
+   "sha256": "ff17028bdd4bdf94490b1a950c8fde7a9dec364e7168980f5c208e5336324815"
+  },
+  "data/scores/spider/targeted_checking_seed10.txt": {
+   "sha256": "2bc8881c5505e6c03a17c4de5ae4af6dded199e189b44d3b4784ba65bf204d29"
+  },
+  "data/scores/spider/data_rows_and_checking_seed10.json": {
+   "sha256": "cb8fbe9fcb615a9660cfe36d62f168a905dda2f53bbef257941007ccf40add74"
+  },
+  "data/scores/spider/data_rows_and_checking_seed10.txt": {
+   "sha256": "f2501645b8dab66185b096b0f16265e1b8499783cb7eaceedc56a70325fb760b"
+  },
+  "data/scores/spider/random_rejection_seed4.json": {
+   "sha256": "7a14db29a540676a32e60d40094c74c259fae998c529121beda86b6f8f521f5e"
+  },
+  "data/scores/spider/random_rejection_seed4.txt": {
+   "sha256": "5f6fce78f82b8e8bcefc76ccaf32ce4bc0b2405939217a7e1f2630146460be8b"
+  },
+  "data/scores/spider/random_rejection_seed5_and_30pct.json": {
+   "sha256": "6ad76a173d45b282189dcedb1746b84b0954ecc56f2f0ba14ab387d2922feb09"
+  },
+  "data/scores/spider/random_rejection_seed5_and_30pct.txt": {
+   "sha256": "526985d323530c90ee9c6abf78bc6deaccb412a3c197487329933f7a0a150e08"
+  },
+  "data/scores/spider/filter_law.json": {
+   "sha256": "8761140e287c03acfed95a9e8ddcc5104ede84f41214827efb782925cafb9c1d"
+  },
+  "data/scores/spider/filter_law.txt": {
+   "sha256": "6db933ef2df2f9e957ef6b12b3d5050f001d684c85326355089e83ad83e62d19"
+  }
+ },
+ "checks_passed": [
+  "observed four-run mean gap from gap_by_round.csv equals score_paper JSON S1.observed_curve at all 60 rounds (max abs diff < 1e-5) and equals the mean of the s2-s5 columns",
+  "observed gap and both start accuracies at rounds 1, 6, 20, 40, 60 (four-run mean and each run) equal the scorer's printed values (score_paper txt S1 block, lines 13-32) to rounding, and the JSON values to 1e-5",
+  "per-pair formula rebuilt from pairs_anon.csv equals the scorer's printed formula gap at rounds 1, 6, 20, 40, 60 within 0.05 points (score_paper txt lines 36-44), per target seed too; equals JSON S2.formula_curve at all 60 rounds (max abs diff 2.71e-06)",
+  "averaged-rate baseline rebuilt from pairs_anon.csv (S3 definition) equals JSON S3.baseline_curve (1e-3) and the printed values at rounds 1, 6, 10, 20, 60 (score_paper txt lines 55-59); per-seed a, b equal S3.rates_by_target_seed; x equals line 54",
+  "bands from gap_by_round.csv (top44 x 88/328, rest x 240/328) add up to the gap and equal the scorer's S5 band values at rounds 1 and 60 (score_paper txt lines 81, 82, 83, 84; JSON to 1e-4)",
+  "retained share G(t+2)/G(t), t = 2..58 even, recomputed from mean4_gap_all equals score_paper JSON C (1e-4) and the printed section C values (txt lines 198-198, to rounding)",
+  "fig_memory: every value and interval read from the scorer JSON equals the printed line (to rounding); pooled = mean of the three seeds; thinking-on runs's thinking-off seeds equal memory forms (three seeds)'s chat seeds",
+  "fig_forecast: section E values (JSON) equal the printed lines 208-212; the sixty-round raw forecast equals the rebuilt per-pair formula at round 60; E's observed value equals S1.gap_r60",
+  "fig_fixes: every late value (gold, wrong, gap and 95% interval) read from the data rows and checking JSON tables equals the printed 2 x 2 lines of score_cg txt; seed-4 values equal targeted checking (seed 4)'s JSON, seed-10 PLAIN and CHECK equal targeted checking (seed 10)'s JSON (1e-3); pooled = mean of seeds 4 and 10 (0.01); RANDOM's seed-4 values equal targeted checking (seed 4)'s printed late values and its seed-10 wrong start equals targeted checking (seed 10)'s printed value and data rows and checking's table; no seed-10 RANDOM gold start exists",
+  "fig_filterlaw (a): G_t, F_t and G_ref,t at generations 1-20 for the three runs (JSON by_generation) equal the printed 'By generation' lines of score_ce / score_cf txt; F_t = gamma^(t-1) G_ref,t (2e-3); the seed-4 reference is identical in random rejection (seed 4) and random rejection (seed 5, 30%)-rate",
+  "fig_filterlaw (b): observed and forecast gap (window g4-6) and both 95% intervals for the six primary arms and three self-check arms equal the printed filter law(B) lines of score_filterlaw_cd txt"
+ ],
+ "discrepancies": []
+}

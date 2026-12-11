@@ -1,0 +1,507 @@
+{
+ "n_planned": 328,
+ "n_databases": 15,
+ "n_lambda": 273,
+ "resamples": 2000,
+ "seed": 20261203,
+ "thresholds": {
+  "a": 0.65,
+  "b": 0.2,
+  "c": 0.1,
+  "d": 0.6
+ },
+ "logprob_status": "measured",
+ "by_core": {
+  "CORE": {
+   "n_core": 44,
+   "n_others": 284,
+   "a_auc_entropy": [
+    0.7194702304737516,
+    [
+     0.6584417730908152,
+     0.8239937813873193
+    ],
+    0
+   ],
+   "entropy_mean_core": [
+    0.8083288523508447,
+    [
+     0.5999086496211663,
+     1.0988708060934365
+    ],
+    0
+   ],
+   "entropy_mean_others": [
+    0.36800681321327133,
+    [
+     0.29949693508462244,
+     0.43205397272235396
+    ],
+    0
+   ],
+   "split_core": [
+    0.4772727272727273,
+    [
+     0.34283834586466166,
+     0.6923076923076923
+    ],
+    0
+   ],
+   "split_others": [
+    0.21830985915492956,
+    [
+     0.1752136752136752,
+     0.2608729833196609
+    ],
+    0
+   ],
+   "b_split_diff": [
+    0.25896286811779773,
+    [
+     0.129516412710056,
+     0.45129714035964
+    ],
+    0
+   ],
+   "never_core": [
+    0.25,
+    [
+     0.1111111111111111,
+     0.36666666666666664
+    ],
+    0
+   ],
+   "never_others": [
+    0.5422535211267606,
+    [
+     0.4556290322580645,
+     0.6282916963015647
+    ],
+    0
+   ],
+   "acc_core": [
+    0.4090909090909091,
+    [
+     0.34703536184210526,
+     0.47224195075757563
+    ],
+    0
+   ],
+   "acc_others": [
+    0.31558098591549294,
+    [
+     0.26490120069974554,
+     0.36346590909090903
+    ],
+    0
+   ],
+   "old_auc_entropy": [
+    0.7241917413572343,
+    [
+     0.6636119038200723,
+     0.8078269616500998
+    ],
+    0
+   ],
+   "old_split_core": [
+    0.5909090909090909,
+    [
+     0.47823616600790514,
+     0.7647058823529411
+    ],
+    0
+   ],
+   "old_split_others": [
+    0.24295774647887325,
+    [
+     0.19587068579112504,
+     0.29071284125379165
+    ],
+    0
+   ],
+   "old_never_core": [
+    0.29545454545454547,
+    [
+     0.15,
+     0.4
+    ],
+    0
+   ],
+   "old_never_others": [
+    0.5845070422535211,
+    [
+     0.5033514299149319,
+     0.6602576335877862
+    ],
+    0
+   ],
+   "d_n": {
+    "core": 44,
+    "others": 211
+   },
+   "d_auc_smaller_absdiff": [
+    0.6733089185695821,
+    [
+     0.5348082609534007,
+     0.8290265879124556
+    ],
+    0
+   ],
+   "absdiff_median_core": 1.6278121934148544,
+   "absdiff_median_others": 3.723852309294216
+  },
+  "FROZEN44": {
+   "n_core": 88,
+   "n_others": 240,
+   "a_auc_entropy": [
+    0.672750946969697,
+    [
+     0.5926887126987763,
+     0.7606396228774004
+    ],
+    0
+   ],
+   "entropy_mean_core": [
+    0.6895153642323055,
+    [
+     0.505112710333041,
+     0.8807533580121547
+    ],
+    0
+   ],
+   "entropy_mean_others": [
+    0.3308460516815139,
+    [
+     0.2759977872633804,
+     0.3927829438721447
+    ],
+    0
+   ],
+   "split_core": [
+    0.3977272727272727,
+    [
+     0.27690789473684213,
+     0.5394868421052631
+    ],
+    0
+   ],
+   "split_others": [
+    0.2,
+    [
+     0.16379119621605126,
+     0.2415399197145405
+    ],
+    0
+   ],
+   "b_split_diff": [
+    0.1977272727272727,
+    [
+     0.07133903087068305,
+     0.3344309061975883
+    ],
+    0
+   ],
+   "never_core": [
+    0.375,
+    [
+     0.27937091503267975,
+     0.5
+    ],
+    0
+   ],
+   "never_others": [
+    0.55,
+    [
+     0.4541284403669725,
+     0.6413864942528735
+    ],
+    0
+   ],
+   "acc_core": [
+    0.32066761363636365,
+    [
+     0.23749699519230769,
+     0.37501302083333327
+    ],
+    0
+   ],
+   "acc_others": [
+    0.330859375,
+    [
+     0.26670389951140955,
+     0.39776644445830683
+    ],
+    0
+   ],
+   "old_auc_entropy": [
+    0.6782670454545454,
+    [
+     0.5967236120933522,
+     0.7550032649253732
+    ],
+    0
+   ],
+   "old_split_core": [
+    0.4659090909090909,
+    [
+     0.35,
+     0.5606152993348115
+    ],
+    0
+   ],
+   "old_split_others": [
+    0.225,
+    [
+     0.1910569105691057,
+     0.25984645669291334
+    ],
+    0
+   ],
+   "old_never_core": [
+    0.4431818181818182,
+    [
+     0.3333333333333333,
+     0.5946335758835757
+    ],
+    0
+   ],
+   "old_never_others": [
+    0.5833333333333334,
+    [
+     0.49641785714285713,
+     0.66547181372549
+    ],
+    0
+   ],
+   "d_n": {
+    "core": 88,
+    "others": 167
+   },
+   "d_auc_smaller_absdiff": [
+    0.5598802395209581,
+    [
+     0.4424515651665185,
+     0.6782826778126999
+    ],
+    0
+   ],
+   "absdiff_median_core": 3.0312081884576543,
+   "absdiff_median_others": 3.5733752071887466
+  }
+ },
+ "c_rho": [
+  0.3477737275415825,
+  [
+   0.19599293230657572,
+   0.4582379802295398
+  ],
+  0
+ ],
+ "c_third_diff": [
+  0.3013300999412111,
+  [
+   0.17579412695174523,
+   0.42529743414492127
+  ],
+  0
+ ],
+ "c_second_zero_share": 0.5934065934065934,
+ "agree": {
+  "entropy_spearman": [
+   0.8970846042552245,
+   [
+    0.845564742584736,
+    0.9334138203280793
+   ],
+   0
+  ],
+  "entropy_pearson": [
+   0.9104088372475215,
+   [
+    0.8681682960654022,
+    0.9495693166649312
+   ],
+   0
+  ],
+  "second_spearman": [
+   0.8791726481242634,
+   [
+    0.8282402510313183,
+    0.9166727221939747
+   ],
+   0
+  ],
+  "second_pearson": [
+   0.8432791076073608,
+   [
+    0.7940183074158698,
+    0.8912707652222217
+   ],
+   0
+  ],
+  "acc_pearson": [
+   0.9672106283330575,
+   [
+    0.9532567404954968,
+    0.9813062752593616
+   ],
+   0
+  ],
+  "split_old": 95,
+  "split_new": 83,
+  "split_old_only": 24,
+  "split_new_only": 12,
+  "split_both": 71,
+  "never_old": 179,
+  "never_new": 165,
+  "never_changed": 14,
+  "split_changed_core": 9
+ },
+ "verdicts": {
+  "a": true,
+  "b": true,
+  "c_rho": true,
+  "c_third": true,
+  "d": true,
+  "c": true
+ },
+ "inputs": {
+  "plan": {
+   "file": "results/spiderworld/split/plan_qwen3.8-27b.json",
+   "sha256": "5fcd2e894bbb3628"
+  },
+  "new": [
+   {
+    "file": "results/spiderworld/split/harvest_qwen3.8-27b_n32_d0_shard0of1.json",
+    "sha256": "21a32a432c18855a"
+   }
+  ],
+  "old": [
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard0of7.json",
+    "sha256": "add2a9d6088139e3"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard1of7.json",
+    "sha256": "6efb2e8efe26323d"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard2of7.json",
+    "sha256": "e120cc431dbef01e"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard3of7.json",
+    "sha256": "326ddeab39e2640d"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard4of7.json",
+    "sha256": "4e28db2f5454dac4"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard5of7.json",
+    "sha256": "259b346c7f565793"
+   },
+   {
+    "file": "results/spiderworld/harvest_qwen3.8-27b_n8_d2_shard6of7.json",
+    "sha256": "80853209a610c114"
+   }
+  ],
+  "probe": [
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard0of6.json",
+    "sha256": "11bce4090d22b53a"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard1of6.json",
+    "sha256": "37527493451eb34c"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard2of6.json",
+    "sha256": "10bd8d1b1f117b79"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard3of6.json",
+    "sha256": "951a16c009fa0c52"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard4of6.json",
+    "sha256": "532c0d641fdeb22f"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_empty_seed0_k8_shard5of6.json",
+    "sha256": "4d8a2515e0966530"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard0of6.json",
+    "sha256": "d81ef15b3b16b770"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard1of6.json",
+    "sha256": "5c485c1e895b7575"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard2of6.json",
+    "sha256": "9bd5c875c7053eaf"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard3of6.json",
+    "sha256": "553659fc04420985"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard4of6.json",
+    "sha256": "783ea9e184b1755b"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_gold_seed0_k8_shard5of6.json",
+    "sha256": "c07552d608b11ef8"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard0of6.json",
+    "sha256": "313cf016a647bc77"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard1of6.json",
+    "sha256": "1a9e0dcc541572dc"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard2of6.json",
+    "sha256": "7efe7e18dd7c5212"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard3of6.json",
+    "sha256": "354e0a1f0295582b"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard4of6.json",
+    "sha256": "5126798185cd5e81"
+   },
+   {
+    "file": "results/spiderworld/probe/probe_qwen3.8-27b_direct_exec_f0_wrong_seed0_k8_shard5of6.json",
+    "sha256": "16fe26183c4cdbe9"
+   }
+  ],
+  "logprob": {
+   "file": "results/spiderworld/split/logprob_qwen3.8-27b.json",
+   "sha256": "cdc1702a17ffa80e",
+   "method": "chat",
+   "n_items": 255,
+   "n_boundary_excluded": 0
+  }
+ },
+ "git": {
+  "commit": "a42c18c207ac894aa34f888b77bb815e64a5b884",
+  "dirty": true,
+  "dirty_files": [
+   "trackB/results/spiderworld/filter60/filter_law_exploratory.txt",
+   "trackB/results/spiderworld/keeplast/",
+   "trackB/results/spiderworld/long60/copier_features_exploratory.txt",
+   "trackB/results/spiderworld/natural/mixed_records_exploratory.txt",
+   "trackB/results/spiderworld/natural60acc/score_natural60acc_qwen3.8-27b_interim_g20.json",
+   "trackB/results/spiderworld/natural60acc/score_natural60acc_qwen3.8-27b_interim_g20.txt",
+   "trackB/results/spiderworld/split/harvest_qwen3.8-27b_n32_d0_shard0of1.json",
+   "trackB/results/spiderworld/split/harvest_qwen3.8-27b_n32_d0_shard0of1.steps.jsonl.gz",
+   "trackB/results/spiderworld/split/logprob_qwen3.8-27b.json",
+   "trackB/results/spiderworld/split/logprob_qwen3.8-27b_check.json"
+  ]
+ }
+}

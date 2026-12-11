@@ -1,0 +1,312 @@
+{
+ "model": "claude-haiku-5-5-cli-low",
+ "gens": 3,
+ "resamples": 2000,
+ "n_comparisons": 4,
+ "n_U": 320,
+ "files": [
+  {
+   "file": "start_FAG_seed0.json",
+   "tag": "FAG",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 35,
+    "to_right": 42
+   },
+   "T_wrong_n": 34,
+   "T_right_n": 36,
+   "S_n": 962,
+   "c_n": 0,
+   "d_n": 26
+  },
+  {
+   "file": "start_FAG_seed1.json",
+   "tag": "FAG",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 30,
+    "to_right": 37
+   },
+   "T_wrong_n": 29,
+   "T_right_n": 34,
+   "S_n": 971,
+   "c_n": 0,
+   "d_n": 17
+  },
+  {
+   "file": "start_FAW_seed0.json",
+   "tag": "FAW",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 9,
+    "to_right": 63
+   },
+   "T_wrong_n": 9,
+   "T_right_n": 58,
+   "S_n": 967,
+   "c_n": 0,
+   "d_n": 8
+  },
+  {
+   "file": "start_FAW_seed1.json",
+   "tag": "FAW",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 7,
+    "to_right": 66
+   },
+   "T_wrong_n": 7,
+   "T_right_n": 60,
+   "S_n": 966,
+   "c_n": 0,
+   "d_n": 6
+  }
+ ],
+ "prereg": {
+  "verdicts": [
+   "a",
+   "b",
+   "e"
+  ],
+  "a": [
+   0.4,
+   0.65
+  ],
+  "b": {
+   "upper": 0.04,
+   "point": 0.02
+  },
+  "e": 2.5
+ },
+ "T_wrong": {
+  "value": 0.6709,
+  "ci": [
+   0.5333,
+   0.7778
+  ],
+  "n": 79
+ },
+ "T_right": {
+  "value": 0.3989,
+  "ci": [
+   0.3128,
+   0.5145
+  ],
+  "n": 188
+ },
+ "S": {
+  "all": {
+   "intercept": {
+    "value": 0.0031,
+    "ci": [
+     -0.0011,
+     0.0079
+    ]
+   },
+   "S_wrong": {
+    "value": 0.0074,
+    "ci": [
+     -0.0052,
+     0.0233
+    ]
+   },
+   "S_right": {
+    "value": -0.0041,
+    "ci": [
+     -0.009,
+     0.0034
+    ]
+   },
+   "n": 3866,
+   "n_with_wrong_flip_shown": 268,
+   "n_with_right_flip_shown": 687,
+   "shown_flipped_to_wrong": 282,
+   "shown_flipped_to_right": 749
+  },
+  "U": {
+   "intercept": {
+    "value": 0.0125,
+    "ci": [
+     -0.0041,
+     0.0366
+    ]
+   },
+   "S_wrong": {
+    "value": 0.0297,
+    "ci": [
+     -0.0116,
+     0.0677
+    ]
+   },
+   "S_right": {
+    "value": -0.0184,
+    "ci": [
+     -0.0408,
+     0.0045
+    ]
+   },
+   "n": 1013,
+   "n_with_wrong_flip_shown": 90,
+   "n_with_right_flip_shown": 217,
+   "shown_flipped_to_wrong": 95,
+   "shown_flipped_to_right": 245
+  }
+ },
+ "c": {
+  "flip": {
+   "value": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "control": {
+   "value": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "diff": {
+   "value": null,
+   "ci": [
+    null,
+    null
+   ]
+  },
+  "n": 0,
+  "n_pairs": 0
+ },
+ "d": [
+  {
+   "gen": 1,
+   "n": 57,
+   "excess": {
+    "value": 0.6491,
+    "ci": [
+     0.5439,
+     0.7667
+    ]
+   },
+   "flipped_member": {
+    "value": 0.0526,
+    "ci": [
+     0.0,
+     0.1316
+    ]
+   },
+   "twin": {
+    "value": 0.5965,
+    "ci": [
+     0.4545,
+     0.7308
+    ]
+   }
+  },
+  {
+   "gen": 2,
+   "n": 57,
+   "excess": {
+    "value": 0.5965,
+    "ci": [
+     0.4167,
+     0.7397
+    ]
+   },
+   "flipped_member": {
+    "value": 0.5789,
+    "ci": [
+     0.4103,
+     0.7174
+    ]
+   },
+   "twin": {
+    "value": 0.0175,
+    "ci": [
+     0.0,
+     0.045
+    ]
+   }
+  },
+  {
+   "gen": 3,
+   "n": 57,
+   "excess": {
+    "value": 0.614,
+    "ci": [
+     0.4677,
+     0.75
+    ]
+   },
+   "flipped_member": {
+    "value": 0.0526,
+    "ci": [
+     -0.0208,
+     0.1277
+    ]
+   },
+   "twin": {
+    "value": 0.5614,
+    "ci": [
+     0.4186,
+     0.6964
+    ]
+   }
+  }
+ ],
+ "e": [
+  {
+   "gen": 1,
+   "n": 773,
+   "diff_points": {
+    "value": -0.91,
+    "ci": [
+     -3.18,
+     0.59
+    ]
+   }
+  },
+  {
+   "gen": 2,
+   "n": 773,
+   "diff_points": {
+    "value": -0.39,
+    "ci": [
+     -1.48,
+     0.69
+    ]
+   }
+  },
+  {
+   "gen": 3,
+   "n": 773,
+   "diff_points": {
+    "value": -1.16,
+    "ci": [
+     -3.4,
+     0.15
+    ]
+   }
+  }
+ ],
+ "verdicts": {
+  "a": {
+   "value": 0.6709,
+   "holds": false
+  },
+  "b": {
+   "value": 0.0074,
+   "upper": 0.0233,
+   "holds": true
+  },
+  "e": {
+   "value": -1.16,
+   "holds": true
+  },
+  "spread": "AC(b) and AC(e) hold: no sign that errors spread beyond the pair"
+ }
+}

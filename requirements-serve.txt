@@ -1,0 +1,2 @@
+# Optional: serving an open model for `make loop` with vLLM (needs a CUDA GPU; not installed by `make setup`).
+vllm

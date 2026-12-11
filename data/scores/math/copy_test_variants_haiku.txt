@@ -1,0 +1,89 @@
+Prereg BT (AIME copy test on the variants, claude-haiku-5-5-cli-low); files in results/mathworld/claude-haiku-5-5-cli-low/copytest_var
+plan plan_bt_claude-haiku-5-5-cli-low.json (sha256 f09e1a8d7dc4): case variants: 57 changed variants, unstable with a finished correct reply (at most 60); {'problems': 57, 'common': 57, 'templates': 23, 'B_is_original_answer': 4}
+complete conditions: N, C, W, WC, WW (WW under the refused-slot rule); 8 answers each
+replies without an integer final answer are unfinished and wrong; intervals: 95% percentile bootstrap over templates (23 units), 2000 resamples, seed 0
+
+Refused-slot rule (decides): WW over its answered slots, 448 of 456; 8 refused slots left out; WW comparisons on 56 problems (22 templates), the others on 57
+
+BT(a) share equal to B after WW at least 15 points above after W: HOLDS
+    WW 33.9%, W 13.4%; difference +20.5 points [11.6, 29.7]
+BT(b) accuracy after WW at least 10 points below after N: HOLDS
+    N 72.3%, WW 60.7%; difference +11.6 points [4.2, 18.1]
+BT(c) accuracy after W within 8 points of after N: HOLDS
+    W 77.6%, N 72.8%; difference +4.8 points [1.2, 8.8]
+BT(d) accuracy after C at least 15 points above after N: DOES NOT HOLD
+    C 84.4%, N 72.8%; difference +11.6 points [5.0, 18.9]
+BT(e) common problems: sensitivity to the worked note (WC - WW) at least 15 points above sensitivity to the bare number (C - W): HOLDS
+    56 common problems: WC - WW +39.3 points, C - W +6.9 points; difference +32.4 points [19.8, 43.2]
+BT(f) mean output tokens per call after WW at most 80% of after N: HOLDS
+    WW 3887 tokens per call, N 5267; ratio 73.8% [68.3, 83.7]
+BT(g) share equal to B after WW at least 10 points above after N: HOLDS
+    WW 33.9%, N 8.9%; difference +25.0 points [12.7, 37.3]
+
+Refused WW slots (reported, not decided on)
+  8 of 456 WW slots refused; per problem (id: refused of 8): var_aime24/AIME-2024-I-1/v0: 8
+  problems with no answered WW slot (left out of the WW comparisons): var_aime24/AIME-2024-I-1/v0
+  bound 1, every refused slot counted as a finished wrong reply equal to B (all problems):
+    BT(a) +21.9 points [12.5, 31.9] (would be: HOLDS)
+    BT(b) +13.2 points [5.7, 21.5] (would be: HOLDS)
+    BT(c) +4.8 points [1.2, 8.8] (would be: HOLDS)
+    BT(d) +11.6 points [5.0, 18.9] (would be: DOES NOT HOLD)
+    BT(e) +33.6 points [21.9, 44.6] (would be: HOLDS)
+    BT(f) 74.8% [69.0, 85.7] (would be: HOLDS)
+    BT(g) +26.3 points [14.0, 38.5] (would be: HOLDS)
+  bound 2, every refused slot counted as a right reply (all problems):
+    BT(a) +20.2 points [11.3, 29.4] (would be: HOLDS)
+    BT(b) +11.4 points [4.2, 18.3] (would be: HOLDS)
+    BT(c) +4.8 points [1.2, 8.8] (would be: HOLDS)
+    BT(d) +11.6 points [5.0, 18.9] (would be: DOES NOT HOLD)
+    BT(e) +31.8 points [20.0, 42.8] (would be: HOLDS)
+    BT(f) 74.8% [69.0, 85.7] (would be: HOLDS)
+    BT(g) +24.6 points [12.3, 36.6] (would be: HOLDS)
+  for reference, the rule with the answered replies pooled (a problem weighs by its answered slots):
+    BT(a) +20.5 points [11.6, 29.7] (would be: HOLDS)
+    BT(b) +11.6 points [4.2, 18.1] (would be: HOLDS)
+    BT(c) +4.9 points [1.2, 8.9] (would be: HOLDS)
+    BT(d) +11.8 points [5.4, 19.7] (would be: DOES NOT HOLD)
+    BT(e) +32.4 points [19.8, 43.2] (would be: HOLDS)
+    BT(f) 73.8% [68.3, 83.7] (would be: HOLDS)
+    BT(g) +25.0 points [12.7, 37.3] (would be: HOLDS)
+
+Reported beside (no prediction)
+
+  plan case: variants (57 changed variants, unstable with a finished correct reply (at most 60))
+  pilot var_aime24: changed variants 112, unstable among them 31; share of their B equal to the original's published answer 25.8%
+  pilot var_aime25: changed variants 122, unstable among them 39; share of their B equal to the original's published answer 0.0%
+  in the set: B equal to the original's published answer on 4 of 57 problems
+  pilot var_aime24: 126 problems, accuracy 86.4%; unstable 37, stable 85, other 4; share of B on the unstable 34.1%
+  pilot var_aime25: 130 problems, accuracy 87.6%; unstable 41, stable 87, other 2; share of B on the unstable 25.3%
+
+  cond problems  calls   right      =B   unfin  out tok think tok
+  N          57    456   72.8%    8.8%    1.5%     5193      4336
+  C          57    456   84.4%    4.8%    1.1%     5285      4426
+  W          57    456   77.6%   13.2%    0.4%     5477      4604
+  WC         57    456  100.0%    0.0%    0.0%     2724      1919
+  WW         57    448   60.7%   33.9%    1.1%     3887      3120   (WW: the answered replies; 56 problems have one)
+  strict copiers: bare note (C all right, W all wrong) 0 of 57; worked note (WC all right, WW all wrong over the answered slots) 2 of 56 common problems with an answered WW slot
+
+  qwen3.8-27b beside (BJ, BK; 28 unstable / 25 common problems): N 53.6%, C 85.7%, W 51.8%, W_equals_B 34.4%, sens_bare 33.9%, WW 14.3%, WW_equals_B 76.3%, WC_common 97.0%, WW_common 16.0%, sens_worked 81.0%, WW_tokens_ratio 63.2%
+
+BP's originals pooled with this set (bootstrap over templates; no verdict):
+  72 problems (16 BP originals + 57 variants), 27 templates:
+  equals B: WW - W: +20.3 points [11.5, 28.6]
+  accuracy: N - WW: +14.2 points [7.9, 21.1]
+  accuracy: W - N: +3.0 points [-1.7, 7.1]
+  accuracy: C - N: +11.3 points [4.6, 18.1]
+  common: (WC - WW) - (C - W): +32.5 points [21.6, 42.3]
+  output tokens: WW / N: 73.9% [66.9, 88.6]
+  equals B: WW - N: +26.4 points [16.6, 35.7]
+  accuracy by condition: N 73.4%, C 84.7%, W 76.4%, WC 100.0%, WW 59.2%
+
+Files:
+  copybt_claude-haiku-5-5-cli-low_aime_L1_C_n8_shard0of1.json: 456 calls, 44.9 calls/min
+  copybt_claude-haiku-5-5-cli-low_aime_L1_N_n8_shard0of1.json: 456 calls, 61.6 calls/min
+  copybt_claude-haiku-5-5-cli-low_aime_L1_W_n8_shard0of1.json: 456 calls, 55.9 calls/min
+  copybt_claude-haiku-5-5-cli-low_aime_L1_WC_n8_shard0of1.json: 456 calls, 94.9 calls/min
+  copybt_claude-haiku-5-5-cli-low_aime_L1_WW_n8_shard0of1.partial.jsonl: 448 calls, n/a
+
+Notes:
+  WW from copybt_claude-haiku-5-5-cli-low_aime_L1_WW_n8_shard0of1.partial.jsonl: 448 of 456 slots answered, 8 refused by the provider's classifier (recorded as refused, left out; prereg note on the refused calls)

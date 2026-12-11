@@ -1,0 +1,121 @@
+registered,experiment,model,run_files,calls,prompt_tokens,output_tokens,wall_hours,files_without_token_counts
+yes,Twenty-generation loops of the 27B,qwen3.8-27b,12,248160,173523901,8344599,12.395,0
+yes,"Six-generation loops on two more Qwen models (35B part, with harvest and read rule)",qwen3.6-35b-a3b,20,151622,104519500,8210284,5.952,0
+yes,"Six-generation loops on two more Qwen models (9B part, with harvest and read rule)",qwen3.5-9b,20,156902,108402144,8335469,4.124,0
+yes,Frozen-memory probe of the 27B,qwen3.8-27b,18,27736,21442640,1189776,1.636,0
+yes,Six-generation loops on Claude Haiku (with its no-memory harvest),claude-haiku-5-5,12,41360,54508245,3835741,0.393,0
+yes,Follow-up loops: agreement filter,qwen3.8-27b,12,148896,102672656,5031825,7.327,0
+yes,Follow-up loops: filter ramp,qwen3.8-27b,2,62040,43517483,2078200,3.112,0
+yes,Follow-up loops: no twin record,qwen3.8-27b,18,111672,77182006,3852982,5.583,0
+yes,Follow-up loops: status tags,qwen3.8-27b,12,74448,54517494,2520529,3.788,0
+yes,Haiku: second seed and the half filter,claude-haiku-5-5,12,74448,101466639,6709396,0.866,0
+yes,The follow-up experiments on Claude Haiku: agreement filter,claude-haiku-5-5,12,148896,102609058,13048228,1.958,0
+yes,The follow-up experiments on Claude Haiku: filter ramp,claude-haiku-5-5,2,62040,86521958,5427864,0.823,0
+yes,The follow-up experiments on Claude Haiku: no twin record,claude-haiku-5-5,9,55836,77046651,6409357,0.785,0
+yes,The follow-up experiments on Claude Haiku: status tags,claude-haiku-5-5,6,37224,53582880,3664471,0.514,0
+yes,The follow-up experiments on Claude Haiku: frozen-memory probe,claude-haiku-5-5,12,25264,39782336,3562545,0.379,0
+yes,"Rate-matched (""yoked"") random filter: second seed of the filter ramp",qwen3.8-27b,2,62040,43506079,2076314,3.111,0
+yes,"Rate-matched (""yoked"") random filter: yoked loops",claude-haiku-5-5,6,37224,51125365,3233994,0.702,0
+yes,"Rate-matched (""yoked"") random filter: yoked loops",qwen3.8-27b,6,37224,25647581,1261149,1.839,0
+yes,Sixty-generation horizon of the 27B (generations 21-60 only),qwen3.8-27b,4,165440,117171716,5567813,8.529,0
+yes,Dose-response of the write filter and of the fresh share,claude-haiku-5-5,30,186120,254284748,16346789,2.740,0
+yes,Dose-response of the write filter and of the fresh share,qwen3.8-27b,30,186120,127979834,6280369,9.182,0
+yes,Sampling temperature in the loop,qwen3.8-27b,12,74448,51005173,2512065,3.642,0
+yes,"Visible reasoning (""deliberate style"") in the loop",qwen3.8-27b,6,37224,25569379,6139337,5.365,0
+yes,Natural memory: similar records instead of the twin's record,qwen3.8-27b,24,148896,104944590,5030245,7.416,0
+yes,Natural memory on Claude Haiku,claude-haiku-5-5,24,148896,208178686,13295613,1.744,0
+yes,Transplant: repairing or damaging the bistable pairs once,qwen3.8-27b,10,103400,73289508,3494129,5.192,0
+yes,"Long horizon on Claude Haiku, 60 generations (generations 21-60 only)",claude-haiku-5-5,2,82720,117151352,6823041,1.202,0
+yes,Targeted verification: checking only some questions,qwen3.8-27b,12,74448,52278223,2502297,3.711,0
+yes,Transplant on Claude Haiku,claude-haiku-5-5,5,51700,73517955,4362185,0.688,0
+yes,Targeted verification on Claude Haiku,claude-haiku-5-5,12,74448,103406109,6465349,0.943,0
+yes,Targeted verification with a label-free choice of questions: loops with the top-ranked pairs checked,claude-haiku-5-5,4,24816,34687419,2071428,0.331,0
+yes,Targeted verification with a label-free choice of questions: loops with the top-ranked pairs checked,qwen3.8-27b,4,24816,17538414,836211,1.241,0
+yes,Targeted verification with a label-free choice of questions: second probe,claude-haiku-5-5,6,12240,19758264,1632313,0.175,0
+yes,Targeted verification with a label-free choice of questions: second probe,qwen3.8-27b,9,13464,10661680,580189,0.811,0
+yes,Label-free check of 60 questions by another model,claude-haiku-5-5,4,797,1594,55668,,0
+yes,Label-free check of 60 questions by another model,qwen3.8-27b,4,24816,17532686,837469,1.327,0
+yes,After the check stops,qwen3.8-27b,6,62040,43778118,2075719,3.084,0
+yes,Sixty generations with similar records shown instead of the twin,qwen3.8-27b,4,248160,179924857,8334086,12.894,0
+yes,Mixed starts: part of the memory starts wrong,qwen3.8-27b,6,37224,26338732,1248292,1.858,0
+yes,"Sixty generations with similar records shown, Haiku",claude-haiku-5-5,2,124080,179251348,10420703,2.016,0
+yes,"Mixed starts, Haiku",claude-haiku-5-5,6,37224,52282176,3103368,0.522,0
+yes,"After the check stops, Haiku",claude-haiku-5-5,6,62040,87773202,5221409,1.086,0
+yes,A one-time audit of the memory by another model,qwen3.8-27b,16,165440,117186912,5579630,8.283,0
+yes,"Lock-prone pairs named in advance, tested on new seeds",qwen3.8-27b,4,248160,175813735,8365058,12.698,0
+yes,High-sample probe of the locked questions after 60 generations,qwen3.8-27b,8,103900,80706600,4758909,6.361,0
+yes,Randomised flips: does a planted error spread beyond its pair?,claude-haiku-5-5,8,24816,34906045,2055104,0.285,0
+yes,Randomised flips: does a planted error spread beyond its pair?,qwen3.8-27b,24,74448,52714830,2501705,3.711,0
+yes,Mixed-start control for Haiku,claude-haiku-5-5,3,18612,25953136,1535255,0.225,0
+yes,Paraphrase groups of four (with the paraphrase harvest and an agreement control),qwen3.8-27b,71,158424,123881948,5829436,8.544,0
+yes,A weak filter and a leaky filter over 60 generations (27B),qwen3.8-27b,6,372240,263068881,12525820,19.021,0
+yes,A start from other models' wrong answers,qwen3.8-27b,2,12408,8830320,422321,0.625,0
+yes,More neighbours: 16 records instead of 4,qwen3.8-27b,8,49632,58540861,1668057,3.246,0
+yes,The group world over 20 generations,qwen3.8-27b,8,217760,171346489,7766763,11.660,0
+yes,"Paraphrase groups of four, Claude Haiku",claude-haiku-5-5,26,62553,95627979,5532767,0.706,0
+yes,"A weak filter and a leaky filter over 60 generations, Claude Haiku",claude-haiku-5-5,3,186120,262363740,15678797,2.370,0
+yes,"One-step read rule, Claude Haiku",claude-haiku-5-5,1,2205,3505584,310273,0.027,0
+yes,The filter curve,qwen3.8-27b,8,496320,350740555,16694593,25.355,0
+yes,A stronger model of the same family: Claude Sonnet,claude-sonnet-5-5,9,22748,29101231,1611102,0.316,0
+yes,Two more model families: Gemma 4 31B,gemma-4-31b-it,13,41708,28817710,1549053,2.342,0
+yes,Append-only memory over 60 generations,qwen3.8-27b,4,248160,179761709,8393672,13.139,0
+yes,Memory shown as the agent's own earlier turns (chat form),qwen3.8-27b,6,37224,26898881,1154295,1.808,0
+yes,What a rejection does: keep the last accepted record,qwen3.8-27b,4,248160,175847273,8336012,12.684,0
+yes,Are the copiers the questions whose own answers are split?,qwen3.8-27b,2,10496,5208832,464400,0.508,1
+yes,One continuing session per pair,qwen3.8-27b,9,59040,85825792,2203661,4.322,0
+yes,Matched probe and fresh-seed forecast (collaborator),qwen3.8-27b,6,138160,98669014,4795896,7.174,0
+yes,Memory file read by a fresh call,qwen3.8-27b,6,19680,35398335,793505,1.681,0
+yes,"Higher sampling temperature (1.0, 1.5)",qwen3.8-27b,74,389912,352602590,14672740,22.963,0
+yes,Token-level certainty and tipping scores,qwen3.8-27b,2,,,,0.046,2
+yes,Wiping the history of a stuck session,qwen3.8-27b,9,29520,47698452,1121721,2.304,0
+yes,"Data rows shown in the schema, one round",qwen3.8-27b,19,38232,51176952,1656460,2.871,0
+yes,"A better label-free tipping score, fresh seed",qwen3.8-27b,5,124080,87891993,4180663,6.414,3
+yes,Thinking on,qwen3.8-27b,6,20552,31822051,10134701,9.101,0
+yes,What a workspace may carry over a flush,qwen3.8-27b,15,60024,126336390,2526933,5.566,0
+yes,Evidence against proposals in one round,qwen3.8-27b,18,49824,36760549,2130302,2.818,0
+yes,Checking a fixed budget of pairs,qwen3.8-27b,25,517000,363770297,17319948,25.855,0
+yes,"Note loop with data rows, 60 generations",qwen3.8-27b,2,124080,156291528,4191525,8.310,0
+yes,More seeds for the chat session and memory file,qwen3.8-27b,14,65600,124887409,2509182,5.648,0
+yes,Mathematics pilot without memory (long-answer rerun),qwen3.8-27b,2,480,94104,2420577,1.790,0
+yes,"Mathematics pilot without memory, three reasoning levels",qwen3.8-27b,24,30168,4533100,53270732,39.723,1
+yes,"Thinking-on sessions, seeds 1 and 2",qwen3.8-27b,4,26240,53043672,8624425,9.648,0
+yes,"Note loop with data rows, seed 1",qwen3.8-27b,2,124080,156274730,4188762,8.299,0
+yes,Mathematics one-round copy test with a supplied note,qwen3.8-27b,10,11924,1956360,44286288,32.451,0
+yes,A model as the write filter: one-step measurement,claude-haiku-5-5,4,28854,30931485,585971,0.380,0
+yes,A model as the write filter: one-step measurement,qwen3.8-27b,4,9618,5008388,19236,0.186,0
+yes,"Self-check inside the loop, Claude Haiku",claude-haiku-5-5,12,148881,100881017,7953861,1.912,0
+yes,Self-check inside the loop,qwen3.8-27b,12,148836,89140356,2669973,5.139,0
+yes,"One model answers, another checks: 27B answers, Haiku checks",claude-haiku-5-5,6,15854,31708,586495,,0
+yes,"One model answers, another checks: 27B answers, Haiku checks",qwen3.8-27b,6,37224,24763791,1266361,2.371,0
+yes,"One model answers, another checks: Haiku answers, 27B checks",claude-haiku-5-5,6,37224,50719471,3301431,1.878,0
+yes,"One model answers, another checks: Haiku answers, 27B checks",qwen3.8-27b,6,14638,7456458,29276,,0
+yes,Twenty-generation loops on the 9B model,qwen3.5-9b,3,62040,43640103,2060625,1.247,0
+yes,"ALFWorld pair loops (household tasks, 9B), with their harvests and pair probe",qwen3.5-9b,11,320003,,,18.102,11
+yes,"ALFWorld pair loops (household tasks, 9B), with their harvests and pair probe",qwen3.8-27b,2,12796,,,1.170,2
+yes,AIME copy test on Claude Haiku (with its no-note pilot on the originals),claude-haiku-5-5,9,1120,263678,3974429,0.399,0
+yes,"AIME copy test on the variants, Haiku (with its no-note pilot)",claude-haiku-5-5,8,3872,1145243,14784715,1.176,0
+yes,AIME copy test with thinking on,qwen3.8-27b,5,1096,3111768,23808143,19.909,0
+yes,"AIME variants without memory, working shown, 16,000-token limit",qwen3.8-27b,12,2048,340576,9729854,7.171,0
+yes,Answer note and worked note over thirty generations,qwen3.8-27b,7,26160,40854837,126487459,96.559,0
+yes,"Conversation planting test, own record x twin record",qwen3.8-27b,1,20928,13395552,857856,1.111,0
+yes,"Data rows and checking with data rows over 60 generations, seed 10",qwen3.8-27b,4,248160,312114311,8333822,16.568,0
+yes,Law-exam pilot without memory,qwen3.8-27b,2,6160,2431616,19133212,13.741,0
+yes,Mathematics one-round copy test on AIME with the model's own wrong answer as the note,qwen3.8-27b,5,1152,273680,7911216,5.823,0
+yes,"Maths memory loops on the AIME variants, with a no-memory vote as the baseline",qwen3.8-27b,14,22472,27670312,103707305,77.555,0
+yes,"Memory file read by a fresh call, Haiku, Spider",claude-haiku-5-5,8,12000,42365213,1418386,0.410,0
+yes,"Memory loop on AIME, Claude Haiku",claude-haiku-5-5,6,7680,807915,23618851,2.066,0
+yes,"Note loop with data rows, Haiku, 20 generations",claude-haiku-5-5,2,41360,86870615,3571554,0.499,0
+yes,"Note loop with data rows, seed 4 (matched to the reference seed)",qwen3.8-27b,2,124080,156242027,4175267,8.289,0
+yes,One round on AIME with a worked solution as the note,qwen3.8-27b,6,424,2904128,1430872,1.211,0
+yes,"Random rejection at one rate (10% of answers), seed 4",qwen3.8-27b,2,41360,29088077,1396627,2.074,0
+yes,Random rejection at one rate: a second seed and a second rate,qwen3.8-27b,4,82720,57767265,2796452,4.140,0
+yes,"Second run of the memory file, Haiku, Spider",claude-haiku-5-5,8,12000,42302712,1407841,0.440,0
+yes,"Targeted checking over 60 generations, alone and with data rows",qwen3.8-27b,6,372240,330623354,12464457,20.894,0
+yes,"Targeted checking over 60 generations, second seed (seed 10)",qwen3.8-27b,5,310200,218970092,10406082,15.801,0
+yes,"Ten-generation AIME memory loops in four forms (note, log, md, chat)",qwen3.8-27b,8,17440,157540462,82567917,68.220,0
+yes,The variants memory loop on Claude Haiku,claude-haiku-5-5,12,12084,2633175,49087533,7.831,0
+yes,The worked-solution note over ten generations,qwen3.8-27b,2,4240,14666152,12034437,9.473,0
+yes,"When to spend a small checking budget: early, spread or late",qwen3.8-27b,6,372240,263379127,12495299,19.017,0
+no,Runs that belong to no registered section,qwen3.8-27b,50,263114,181326274,12561611,15.575,0
+no,Runs that belong to no registered section,claude-haiku-5-5,1,6204,8628845,518651,0.081,0
+no,Runs that belong to no registered section,claude-haiku-5-5,6,124080,172826270,10713561,1.567,0

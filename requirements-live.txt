@@ -1,0 +1,3 @@
+# Optional: the quickstart's live small-model section (Part 3) outside Colab. Colab already has both.
+torch==2.15.0
+transformers==5.27.1

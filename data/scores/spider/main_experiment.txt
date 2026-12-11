@@ -1,0 +1,267 @@
+PAPER SCORER: THE DECK'S HEADLINE NUMBERS WITH INTERVALS, qwen3.8-27b, Spider. Written by spiderworld/score_paper.py; laptop only, no model calls.
+Intervals: 95% percentile over 2000 resamples of Spider's 20 databases (bistable.Boot weights, seed 0); every statistic recomputed in each resample. Databases holding questions: the 328 paired questions 15, U (344) 19, all 1034 questions 20; a resample that draws none of a set's databases leaves that statistic undefined (counted where it happens).
+'matches the deck after rounding': the value rounded half-up to the deck's precision equals the deck's number.
+
+CONVENTIONS (non-executing answers; file:line in spiderworld/)
+  (i) Accuracy and gap. An answer with no parsed query, or whose query fails or times out, is graded strict = False (sqlguard.py:298-310: the verdict starts as strict False, executed False and returns early for sql None or a failed run). It counts as wrong in every accuracy and gap here; denominators are all questions of the set.
+  (ii) Memory write, exec judge, f = 0, replace memory. Only an executed answer is stored (memloop.py:16-18 'Unparsed or failed queries are never stored'; judge_stores, memloop.py:544-547, returns False when not executed; new_record returns None, memloop.py:596-598). The loop starts each generation's memory empty (run.py:753 new_mem = {}), adds only stored records (run.py:763) and for these plain arms (twin retrieval, replace memory, no on_reject keep) makes that the next memory (run.py:794-795: mem = new_mem), so a non-executing answer REMOVES the question's record: in the next round its twin is shown no twin record. (Keeping the old record is the separate on_reject keep arm of section AR, memloop.py:902-905, run.py:665; memloop.next_store, memloop.py:741-745, serves only the natural-memory arms.)
+  (ii-b) Self-check arm (judge llm, section Q-27B; the S8 runs): an executed answer is stored only if the model's own check says yes (llm_stores, memloop.py:576-578; new_record returns None otherwise, memloop.py:588-589). The run files have on_reject and memory unset (cfg: replace memory, no keep), so the same run.py:753/763/794-795 path applies: a rejected answer REMOVES the question's record, exactly as a non-executing one does. score_judgeloop asserts stored == executed and judged yes on every step (score_judgeloop.py:234).
+  (iii) Twin record state. twin_state is 'A' (absent) when the twin has no record, else 'C' or 'W' by the record's correctness (memloop.py:538-541). diag_transfer's rates count only steps with state C (for a) or W (for b) (loop_counts, diag_transfer.py:98-107); absent steps enter neither, so 'twin record wrong' means a stored, executed, wrong answer and never 'no record'. In the one-round probe the conditions are twin_gold (the gold query planted as the twin's record), twin_wrong (the twin's harvest wrong note, an executable wrong answer, planted) and twin_removed (no twin record); a and b use twin_gold and twin_wrong only (diag_transfer.rates_probe, diag_transfer.py:145-160; freeze_tail.lambdas, freeze_tail.py:113-122).
+  Steps of the 328 with no twin record shown, per run (of 19680): g2 6, w2 0, g3 9, w3 2, g4 13, w4 2, g5 11, w5 1, g6 12, w6 1
+
+==============================================================================================================
+S1 SHAPE. Store-everything memory (exec, f = 0), 328 paired start-sensitive questions (164 twin pairs with both members in U), mean of the four 60-round runs (long60 seeds 2, 3; tail60 seeds 4, 5). Gap = accuracy from the correct (gold) start minus from the wrong start, points. Definition: scratch data.py / data_acc.py (fig 4).
+   gap at round  1: 46.0 [36.9, 57.5]; per run s2 46.6 / s3 43.9 / s4 47.9 / s5 45.4   | deck 46; matches the deck after rounding: yes
+   gap at round  6: 30.0 [19.7, 41.1]; per run s2 29.6 / s3 31.1 / s4 29.3 / s5 29.9
+   gap at round 20: 22.3 [12.9, 30.6]; per run s2 24.4 / s3 21.3 / s4 21.3 / s5 22.0   | deck 22; matches the deck after rounding: yes
+   gap at round 40: 19.1 [9.8, 27.3]; per run s2 15.9 / s3 17.4 / s4 20.1 / s5 22.9
+   gap at round 60: 18.1 [8.2, 26.8]; per run s2 14.0 / s3 19.8 / s4 18.3 / s5 20.1   | deck 18; matches the deck after rounding: yes
+   accuracy from the correct start, round  1: 70.5 [62.4, 78.9]; per run s2 70.1 / s3 69.2 / s4 71.6 / s5 71.0
+   accuracy from the wrong start,   round  1: 24.5 [18.9, 31.8]; per run s2 23.5 / s3 25.3 / s4 23.8 / s5 25.6
+   accuracy from the correct start, round  6: 57.9 [50.3, 67.1]; per run s2 57.9 / s3 57.3 / s4 57.3 / s5 59.1
+   accuracy from the wrong start,   round  6: 28.0 [21.5, 36.4]; per run s2 28.4 / s3 26.2 / s4 28.0 / s5 29.3
+   accuracy from the correct start, round 20: 51.4 [44.7, 60.0]; per run s2 54.0 / s3 50.0 / s4 49.4 / s5 52.1
+   accuracy from the wrong start,   round 20: 29.1 [22.3, 38.3]; per run s2 29.6 / s3 28.7 / s4 28.0 / s5 30.2
+   accuracy from the correct start, round 40: 48.4 [41.9, 57.6]; per run s2 47.0 / s3 47.3 / s4 48.8 / s5 50.6
+   accuracy from the wrong start,   round 40: 29.3 [22.0, 39.2]; per run s2 31.1 / s3 29.9 / s4 28.7 / s5 27.7
+   accuracy from the correct start, round 60: 47.9 [41.3, 56.9]; per run s2 44.8 / s3 48.5 / s4 48.5 / s5 49.7
+   accuracy from the wrong start,   round 60: 29.8 [22.0, 40.1]; per run s2 30.8 / s3 28.7 / s4 30.2 / s5 29.6
+   no-memory level (mean accuracy of the 32 fresh no-memory samples of section AS): 32.8 [28.8, 37.3]
+   check: the four-run gap equals diag_transfer's printed 'ogap' at every round (to 1e-9).
+
+==============================================================================================================
+S2 THE PER-PAIR FORMULA (diag_transfer row 'F1full loop g1-60 other seed [mle]'). For each target run (seed t), each question's a = P(right | twin's shown record correct) and b = P(right | twin's record wrong) are r / n counted over generations 1-60 of the partner seed's gold- and wrong-start runs (2<->3, 4<->5); n = 0 -> the rate pooled over the 328; exact Markov chain over each pair's four joint states from the start records; forecast per target seed, then averaged over the four.
+   check: the forecast equals diag_transfer's printed 'fgap' at every round (to 1e-9); the vectorised chain equals diag_transfer.pair_chain.
+   pooled fallback cells (question, state with n = 0) per target seed: {2: 29, 3: 26, 4: 33, 5: 29}
+   formula gap at round  1: 45.5 [37.1, 55.8]; per run s2 45.1 / s3 46.2 / s4 45.1 / s5 45.7
+      observed beside it 46.0 [36.9, 57.5]
+   formula gap at round  6: 29.7 [20.6, 38.6]; per run s2 29.7 / s3 29.8 / s4 30.7 / s5 28.7
+      observed beside it 30.0 [19.7, 41.1]
+   formula gap at round 20: 22.1 [14.3, 29.5]; per run s2 22.1 / s3 22.1 / s4 23.5 / s5 20.8
+      observed beside it 22.3 [12.9, 30.6]
+   formula gap at round 40: 18.7 [11.3, 25.3]; per run s2 18.7 / s3 18.6 / s4 20.2 / s5 17.3
+      observed beside it 19.1 [9.8, 27.3]
+   formula gap at round 60: 17.2 [9.9, 23.6]; per run s2 17.3 / s3 17.2 / s4 18.7 / s5 15.6   | deck 17; matches the deck after rounding: yes
+      observed beside it 18.1 [8.2, 26.8]   | deck 18
+   formula minus observed at round 20: -0.1 [-2.1, +1.7]; per run s2 -2.2 / s3 +0.8 / s4 +2.1 / s5 -1.1
+   formula minus observed at round 60: -0.9 [-3.8, +2.1]; per run s2 +3.2 / s3 -2.7 / s4 +0.4 / s5 -4.5
+
+==============================================================================================================
+S3 THE AVERAGED-RATE BASELINE. Decision for the paper: the same forecast as S2 with every question's (a, b) replaced by the mean over the 328 questions of exactly the per-question rates S2 uses (per target seed: the partner seed's rates, pooled fallback included), so the two forecasts differ only by averaging. With one (a, b) for all, the chain gives gap(r) = x * (a - b)^r, x = mean over the 328 of (gold start record correct - wrong start record correct) (asserted against the chain).
+   averaged rates per rate set (target seed <- measured on seed): t2<-s3 a 0.6973, b 0.1401; t3<-s2 a 0.6971, b 0.1325; t4<-s5 a 0.7002, b 0.1400; t5<-s4 a 0.6968, b 0.1363
+   a (mean of the four sets): 0.6978 [0.6195, 0.7806]
+   b (mean of the four sets): 0.1372 [0.0958, 0.1911]
+   x = 0.8323 (273 of 328 wrong start records wrong, 0 gold start records wrong)
+   baseline gap at round  1: 46.661 [38.493, 56.170]; per run s2 46.381 / s3 46.986 / s4 46.625 / s5 46.653
+   baseline gap at round  6: 2.585 [0.919, 7.278]; per run s2 2.492 / s3 2.694 / s4 2.572 / s5 2.581
+   baseline gap at round 10: 0.255 [0.047, 1.422]; per run s2 0.240 / s3 0.274 / s4 0.253 / s5 0.255
+   baseline gap at round 20: 0.001 [0.000, 0.024]; per run s2 0.001 / s3 0.001 / s4 0.001 / s5 0.001
+   baseline gap at round 60: 0.000 [0.000, 0.000]; per run s2 0.000 / s3 0.000 / s4 0.000 / s5 0.000
+   first round with the baseline below 1 point: 8 (95% over resamples 6 to 11); deck: 'predicts the gap gone by round 10' -> below 1 point by round 10: yes
+   The deck's two rate sets (beside, not the paper's baseline):
+     slide text a = 0.64, b = 0.16: recomputed a 0.6387, b 0.1607; appendix compute.py fig 1: question-weighted mean of diag_transfer section 1 'probe24 planted' group rows (one-round probe; n_a 328, n_b 273); gap (273/328)(a-b)^r at rounds 1, 6, 10, 20, 60: 39.8, 0.993, 0.0518, 3.23e-05, 4.86e-18
+     dashed curve a = 0.707, b = 0.137: recomputed a 0.7073, b 0.1374; main data.py fig 4: raw r/n per question from the loop runs of all four seeds pooled (both starts, generations 1-60), averaged over questions with an observation (n_a 328, n_b 304); gap (273/328)(a-b)^r at rounds 1, 6, 10, 20, 60: 47.4, 2.85, 0.301, 0.00109, 1.85e-13
+
+==============================================================================================================
+S4 WHOLE-BENCHMARK GAP at round 60: all 1034 questions, mean of the four runs (the run files' own strict_all at generation 60; recomputed from the steps, equal to it).
+   whole-benchmark gap at round 60: 5.9 [2.3, 9.4]; per run s2 4.6 / s3 6.6 / s4 5.8 / s5 6.6   | deck 6; matches the deck after rounding: yes
+
+==============================================================================================================
+S5 WHERE. One-round ranking of pairs = section AA's FROZEN ranking (tail60/frozen_pairs).
+   READ FROM score_tail60 (section AA, pre-registered; seeds 4, 5; U 344; window generations 41-60; not recomputed here):
+   top 44 pairs carry (points of the window gap): 15.8 [8.6, 21.4]   | deck 16; matches the deck after rounding: yes
+   mean gap over the window: 19.3 [11.0, 26.5]   | deck 19; matches the deck after rounding: yes
+   top 44 share of the window gap: 81.5% [69.3, 91.8]   | deck 82%; matches the deck after rounding: yes
+   top 22 share of the window gap: 55.2% [33.5, 72.0]
+   44 random pairs, mean share (null spread, not an interval): 26.8% (97.5th percentile 40.0%)   | deck 27%; matches the deck after rounding: yes
+   Four-run mean on the 328 (seeds 2-5; scratch data_s7.py):
+   top 22 pairs, accuracy from the correct start at round 60: 84.1 [65.6, 96.2]%; per run s2 86.4 / s3 77.3 / s4 86.4 / s5 86.4   | deck 84%; matches the deck after rounding: yes
+   top 22 pairs, accuracy from the wrong start at round 60: 4.0 [0.6, 11.4]%; per run s2 0.0 / s3 4.5 / s4 6.8 / s5 4.5   | deck 4%; matches the deck after rounding: yes
+   bands = points of the 328-question gap carried by a group: sum over its questions of (gold - wrong) / 328
+   top 44 pairs at round  1: 25.4 [16.9, 31.9] points; per run s2 25.0 / s3 25.3 / s4 25.3 / s5 25.9   | deck 25 points; matches the deck after rounding: yes
+   top 44 pairs at round 60: 15.3 [7.6, 22.0] points; per run s2 14.3 / s3 14.6 / s4 15.5 / s5 16.8   | deck 15 points; matches the deck after rounding: yes
+   other 120 pairs at round  1: 20.6 [13.7, 28.8] points; per run s2 21.6 / s3 18.6 / s4 22.6 / s5 19.5   | deck 21 points; matches the deck after rounding: yes
+   other 120 pairs at round 60: 2.7 [-0.4, 6.2] points; per run s2 -0.3 / s3 5.2 / s4 2.7 / s5 3.4   | deck 3 points; matches the deck after rounding: yes
+
+==============================================================================================================
+S6 WHO (ambiguity). Per question, its 32 fresh no-memory answers of section AS (score_split.features): results grouped by result hash (non-executing answers one more group). 'Ambiguous' = the second-largest group's share is above 0 (the question's own answers vary); 'clear' = all 32 answers give one result.
+   share ambiguous, top 22 pairs (44 questions): 72.7 [60.4, 85.0]%   | deck 73%; matches the deck after rounding: yes
+   share ambiguous, ranks 23-44 (44 questions): 61.4 [45.8, 78.6]%   | deck 61%; matches the deck after rounding: yes
+   share ambiguous, the other 120 pairs (240 questions): 36.2 [28.8, 43.6]%   | deck 36%; matches the deck after rounding: yes
+   Accuracy in rounds 51-60 (per question: mean over rounds 51-60 and the four runs), by ambiguity, with the no-memory accuracy (scratch data.py fig 6; the scratch interval used score_split.DBBoot, these use bistable.Boot):
+   ambiguous questions (n 146), correct start: 58.7 [47.5, 72.3]   | deck 59; matches the deck after rounding: yes
+   ambiguous questions (n 146), wrong start: 29.8 [22.4, 40.6]   | deck 30; matches the deck after rounding: yes
+   ambiguous questions (n 146), no memory: 39.5 [32.9, 44.4]   | deck 39; matches the deck after rounding: yes
+   clear questions (n 182), correct start: 39.3 [33.0, 47.0]   | deck 39; matches the deck after rounding: yes
+   clear questions (n 182), wrong start: 29.6 [20.9, 41.0]   | deck 30; matches the deck after rounding: yes
+   clear questions (n 182), no memory: 27.5 [22.2, 34.2]
+   Rank correlation (scratch data_s8b.py): over the 109 ranked pairs, Spearman's rho between the pair's mean answer entropy (bits, mean of its two questions' entropy over the 32 fresh answers) and the product of its two one-round sensitivities (frozen ranking's product_raw = max(lambda_1, 0) x max(lambda_2, 0)); resamples replicate each pair by its database's weight.
+   Spearman rho, entropy vs product of sensitivities (109 pairs): 0.333 [0.136, 0.489]   | deck 0.33; matches the deck after rounding: yes
+
+==============================================================================================================
+S7 TABLE-FORMAT MEMORY, NEVER CHANGING AFTER ROUND 1: share of the 328 questions whose result (result hash) in rounds 1-20 never differs from the previous round after round 1 (score_session.settle_round == 1), wrong start, the four 60-round runs read over rounds 1-20; mean of the four runs (scratch figs.py l8_never).
+   check: each run's share equals score_session's printed per-run value (section 3 reference).
+   never changing after round 1, wrong start, mean of four runs: 68.9 [61.4, 75.1]%; per run s2 68.6 / s3 68.9 / s4 69.5 / s5 68.6   | deck 69%; matches the deck after rounding: yes
+
+==============================================================================================================
+S8 SELF-CHECK AND ANSWER-KEY ARMS. U (344), seeds 0 and 1, accuracy at round 6 (score_followups.Ctx.mean_acc, as score_judgeloop; scratch data.py fig 10). Accept rates: the model's own check (judge llm) inside the loop, pooled over generations 1-6, the three starts and both seeds (score_judgeloop section 2).
+   exec   gold  start, round 6: 56.1 [48.9, 64.2]; per run s0 56.7 / s1 55.5
+   exec   wrong start, round 6: 26.9 [20.4, 35.4]; per run s0 26.7 / s1 27.0
+   oracle gold  start, round 6: 61.8 [52.5, 72.0]; per run s0 61.6 / s1 61.9
+   oracle wrong start, round 6: 53.3 [45.3, 62.9]; per run s0 52.6 / s1 54.1
+   llm    gold  start, round 6: 48.5 [42.3, 57.4]; per run s0 47.4 / s1 49.7
+   llm    wrong start, round 6: 31.5 [25.8, 38.9]; per run s0 30.8 / s1 32.3
+   self-check minus store-everything, wrong start: +4.7 [+1.5, +6.6] points   | deck 5 points; matches the deck after rounding: yes
+   self-check minus store-everything, correct start: -7.6 [-11.8, -3.3] points   | deck -7 points; matches the deck after rounding: no
+      (the provenance note: -7.6 rounds to -8, so the deck's 7 does not match)
+   start gap (correct minus wrong start), exec: +29.2 [+19.7, +39.0]
+   start gap (correct minus wrong start), oracle: +8.4 [+4.5, +13.2]
+   start gap (correct minus wrong start), llm: +17.0 [+9.3, +25.2]
+   Mean over the two starts (correct and wrong) at round 6:
+   store everything (exec), mean of the two starts: 41.5 [36.4, 47.8]
+   own check (llm), mean of the two starts: 40.0 [35.1, 46.9]
+   answer-key check (oracle), mean of the two starts: 57.6 [48.9, 67.0]
+   own check minus store everything, mean of the two starts: -1.5 [-3.6, +0.5]
+   answer-key check minus store everything, mean of the two starts: +16.1 [+9.4, +22.8]
+   own check accepts right answers (n 4890): 85.3 [81.0, 90.2]%   | deck 85%; matches the deck after rounding: yes
+   own check accepts wrong answers (n 7466): 87.1 [83.8, 90.7]%   | deck 87%; matches the deck after rounding: yes
+   check: accept rates equal score_judgeloop's printed values.
+
+==============================================================================================================
+S9 PAIRS BY FACTOR. POST HOC: THE THRESHOLD WAS CHOSEN AFTER SEEING THE DATA (0.9 main; 0.8 and 0.95 beside it for robustness). Factor of a pair = d_1 x d_2 with d = a - b, as the per-pair formula uses it (no clipping). Rate sources as in pairs_anon.csv: the one-round probe (diag_transfer F0 rates, fallback for unmeasured cells) and the four full-run sets (measured on the partner seed, applied to the target seed). A factor counts as at least the threshold when factor >= threshold - 1e-12 (float tolerance).
+S9a. Pairs (of 164) with factor >= threshold:
+   threshold 0.9: probe 26, fc2 43, fc3 43, fc4 44, fc5 42
+   threshold 0.8: probe 36, fc2 57, fc3 58, fc4 58, fc5 56
+   threshold 0.95: probe 25, fc2 33, fc3 34, fc4 39, fc5 35
+S9b. Contribution of the pairs BELOW the threshold to the formula's gap at round 60 (points on the 328 scale). Exact for the formula: with constant rates the chain is linear, so member q's gap at round 60 is f^30 x dx_q (f = its pair's factor, dx_q = gold-start minus wrong-start correctness of q's own start record; asserted against the chain). Contribution = 100 x sum over members of below-threshold pairs of f^30 dx_q / 328. Interval: the pair set is fixed at the point estimate; each resample recomputes the rates (pooled fallback included), f and the database-weighted sum. Bounds, same units: [exact] 100 x th^30 x (sum of dx_q over the below-threshold members) / 328, valid because every below-threshold pair has |f| < th (checked); [requested] (share of the 164 pairs below th) x th^30 x round-0 scale 83.23 (= 100 x 273/328), which is exact only if the below pairs carry the average start difference; [conservative] (share below) x th^30 x 100 (dx_q <= 1 for every member).
+   threshold 0.9 (th^30 = 0.04239): mean over target seeds 0.109 [0.043, 0.196] of a formula gap of 17.19
+      target 2 (rates of seed 3): 121 pairs below, contribution 0.118 of 17.27; bounds exact 2.507, requested 2.603, conservative 3.128
+      target 3 (rates of seed 2): 121 pairs below, contribution 0.100 of 17.16; bounds exact 2.507, requested 2.603, conservative 3.128
+      target 4 (rates of seed 5): 120 pairs below, contribution 0.140 of 18.70; bounds exact 2.494, requested 2.582, conservative 3.102
+      target 5 (rates of seed 4): 122 pairs below, contribution 0.078 of 15.62; bounds exact 2.559, requested 2.625, conservative 3.153
+   threshold 0.8 (th^30 = 0.001238): mean over target seeds 0.001 [0.001, 0.002] of a formula gap of 17.19
+      target 2 (rates of seed 3): 107 pairs below, contribution 0.002 of 17.27; bounds exact 0.065, requested 0.067, conservative 0.081
+      target 3 (rates of seed 2): 106 pairs below, contribution 0.001 of 17.16; bounds exact 0.064, requested 0.067, conservative 0.080
+      target 4 (rates of seed 5): 106 pairs below, contribution 0.001 of 18.70; bounds exact 0.063, requested 0.067, conservative 0.080
+      target 5 (rates of seed 4): 108 pairs below, contribution 0.001 of 15.62; bounds exact 0.066, requested 0.068, conservative 0.082
+   threshold 0.95 (th^30 = 0.2146): mean over target seeds 0.559 [0.255, 0.950] of a formula gap of 17.19
+      target 2 (rates of seed 3): 131 pairs below, contribution 0.707 of 17.27; bounds exact 13.873, requested 14.270, conservative 17.145
+      target 3 (rates of seed 2): 130 pairs below, contribution 0.658 of 17.16; bounds exact 13.742, requested 14.161, conservative 17.014
+      target 4 (rates of seed 5): 125 pairs below, contribution 0.488 of 18.70; bounds exact 13.219, requested 13.616, conservative 16.360
+      target 5 (rates of seed 4): 129 pairs below, contribution 0.383 of 15.62; bounds exact 13.677, requested 14.052, conservative 16.883
+S9c. Pairs with full-run factor >= threshold that are OUTSIDE the ranking's top 44 (of those at or above), split into unranked by the one-round test (the 55 pairs with an unmeasured wrong-note cell) and ranked but below the top 44:
+   threshold 0.9: fc2 12 of 43 (unranked 7, ranked below 44 5), fc3 13 of 43 (unranked 7, ranked below 44 6), fc4 12 of 44 (unranked 8, ranked below 44 4), fc5 12 of 42 (unranked 9, ranked below 44 3)
+   threshold 0.8: fc2 22 of 57 (unranked 12, ranked below 44 10), fc3 22 of 58 (unranked 12, ranked below 44 10), fc4 21 of 58 (unranked 11, ranked below 44 10), fc5 21 of 56 (unranked 14, ranked below 44 7)
+   threshold 0.95: fc2 7 of 33 (unranked 5, ranked below 44 2), fc3 7 of 34 (unranked 5, ranked below 44 2), fc4 10 of 39 (unranked 7, ranked below 44 3), fc5 7 of 35 (unranked 6, ranked below 44 1)
+S9d. OBSERVED gap carried by (A) the ranking's top 44 pairs, (B) pairs outside the top 44 whose full-run factor (measured on the PARTNER seed's runs, not on the run whose gap is observed) is >= threshold, (C) the rest; points on the 328 scale (sum over the group's questions of gold minus wrong / 328, so A + B + C = the total), at round 60 and averaged over rounds 51-60; per target seed and the four-seed mean (B and C differ by seed).
+   threshold 0.9, round 60: four-seed mean A 15.3 [7.6, 22.0]; B 3.2 [1.3, 5.5] (B unranked 2.2 [0.4, 4.4]; B ranked below 44 1.0 [0.0, 2.5]); C -0.5 [-3.1, 2.2]; total 18.1
+      seed 2: A (44 pairs) 14.3 [5.1, 22.4]; B (12 pairs) 3.0 [0.3, 6.3]; C (108 pairs) -3.4 [-8.0, 0.5]; Bu (7 pairs) 1.5 [-0.4, 4.1]; Br (5 pairs) 1.5 [0.0, 4.2]; total 14.0
+      seed 3: A (44 pairs) 14.6 [6.2, 21.8]; B (13 pairs) 3.0 [1.0, 5.6]; C (107 pairs) 2.1 [-0.0, 5.3]; Bu (7 pairs) 2.1 [0.3, 4.5]; Br (6 pairs) 0.9 [0.0, 2.6]; total 19.8
+      seed 4: A (44 pairs) 15.5 [8.4, 21.4]; B (12 pairs) 2.7 [1.0, 4.6]; C (108 pairs) 0.0 [-2.4, 2.5]; Bu (8 pairs) 2.1 [0.5, 3.9]; Br (4 pairs) 0.6 [0.0, 1.7]; total 18.3
+      seed 5: A (44 pairs) 16.8 [8.8, 23.4]; B (12 pairs) 4.0 [1.3, 7.2]; C (108 pairs) -0.6 [-4.6, 4.3]; Bu (9 pairs) 3.0 [0.3, 6.2]; Br (3 pairs) 0.9 [0.0, 2.6]; total 20.1
+   threshold 0.9, rounds 51-60: four-seed mean A 15.4 [7.7, 22.0]; B 3.2 [1.3, 5.4] (B unranked 2.2 [0.4, 4.3]; B ranked below 44 1.0 [0.0, 2.5]); C -0.3 [-2.9, 2.3]; total 18.3
+      seed 2: A (44 pairs) 14.6 [6.0, 22.2]; B (12 pairs) 2.9 [0.3, 6.1]; C (108 pairs) -2.3 [-6.7, 1.2]; Bu (7 pairs) 1.4 [-0.4, 3.7]; Br (5 pairs) 1.5 [0.0, 4.2]; total 15.2
+      seed 3: A (44 pairs) 14.4 [6.0, 21.7]; B (13 pairs) 2.8 [1.0, 5.1]; C (107 pairs) 0.6 [-2.1, 3.6]; Bu (7 pairs) 1.9 [0.3, 3.9]; Br (6 pairs) 0.9 [0.0, 2.6]; total 17.8
+      seed 4: A (44 pairs) 16.1 [8.9, 21.8]; B (12 pairs) 3.1 [1.1, 5.2]; C (108 pairs) -0.3 [-1.7, 0.7]; Bu (8 pairs) 2.5 [0.5, 4.6]; Br (4 pairs) 0.6 [0.0, 1.7]; total 18.8
+      seed 5: A (44 pairs) 16.4 [8.5, 23.1]; B (12 pairs) 4.0 [1.3, 7.2]; C (108 pairs) 0.8 [-2.6, 5.1]; Bu (9 pairs) 3.0 [0.3, 6.2]; Br (3 pairs) 0.9 [0.0, 2.6]; total 21.2
+   threshold 0.8, round 60: four-seed mean A 15.3 [7.6, 22.0]; B 2.7 [0.3, 5.6] (B unranked 1.6 [-0.1, 3.8]; B ranked below 44 1.1 [-0.3, 3.4]); C 0.0 [-1.4, 1.5]; total 18.1
+      seed 2: A (44 pairs) 14.3 [5.1, 22.4]; B (22 pairs) 1.2 [-3.6, 5.6]; C (98 pairs) -1.5 [-3.8, 0.6]; Bu (12 pairs) 0.3 [-4.0, 3.8]; Br (10 pairs) 0.9 [-1.4, 3.9]; total 14.0
+      seed 3: A (44 pairs) 14.6 [6.2, 21.8]; B (22 pairs) 3.4 [0.5, 7.0]; C (98 pairs) 1.8 [0.3, 4.2]; Bu (12 pairs) 2.1 [0.3, 4.5]; Br (10 pairs) 1.2 [-0.7, 4.4]; total 19.8
+      seed 4: A (44 pairs) 15.5 [8.4, 21.4]; B (21 pairs) 3.0 [1.1, 5.1]; C (99 pairs) -0.3 [-2.7, 2.3]; Bu (11 pairs) 2.1 [0.5, 3.9]; Br (10 pairs) 0.9 [0.0, 2.0]; total 18.3
+      seed 5: A (44 pairs) 16.8 [8.8, 23.4]; B (21 pairs) 3.4 [1.1, 6.0]; C (99 pairs) 0.0 [-2.5, 3.2]; Bu (14 pairs) 1.8 [0.0, 4.2]; Br (7 pairs) 1.5 [0.0, 3.6]; total 20.1
+   threshold 0.8, rounds 51-60: four-seed mean A 15.4 [7.7, 22.0]; B 2.6 [0.2, 5.4] (B unranked 1.5 [-0.2, 3.6]; B ranked below 44 1.1 [-0.3, 3.4]); C 0.3 [-1.0, 1.7]; total 18.3
+      seed 2: A (44 pairs) 14.6 [6.0, 22.2]; B (22 pairs) 0.8 [-4.4, 5.4]; C (98 pairs) -0.2 [-1.9, 1.3]; Bu (12 pairs) -0.1 [-4.8, 3.5]; Br (10 pairs) 0.9 [-1.4, 3.9]; total 15.2
+      seed 3: A (44 pairs) 14.4 [6.0, 21.7]; B (22 pairs) 3.0 [0.3, 6.6]; C (98 pairs) 0.5 [-1.2, 2.2]; Bu (12 pairs) 1.7 [0.1, 3.8]; Br (10 pairs) 1.3 [-0.5, 4.4]; total 17.8
+      seed 4: A (44 pairs) 16.1 [8.9, 21.8]; B (21 pairs) 3.2 [1.1, 5.4]; C (99 pairs) -0.5 [-1.9, 0.6]; Bu (11 pairs) 2.5 [0.5, 4.6]; Br (10 pairs) 0.7 [0.0, 1.7]; total 18.8
+      seed 5: A (44 pairs) 16.4 [8.5, 23.1]; B (21 pairs) 3.4 [1.1, 6.0]; C (99 pairs) 1.4 [-0.3, 3.9]; Bu (14 pairs) 1.8 [0.0, 4.2]; Br (7 pairs) 1.5 [0.0, 3.6]; total 21.2
+   threshold 0.95, round 60: four-seed mean A 15.3 [7.6, 22.0]; B 2.5 [1.0, 4.3] (B unranked 1.8 [0.3, 3.4]; B ranked below 44 0.7 [0.0, 1.9]); C 0.2 [-2.5, 3.1]; total 18.1
+      seed 2: A (44 pairs) 14.3 [5.1, 22.4]; B (7 pairs) 1.8 [0.2, 3.9]; C (113 pairs) -2.1 [-7.4, 2.5]; Bu (5 pairs) 0.9 [-0.4, 2.5]; Br (2 pairs) 0.9 [0.0, 2.6]; total 14.0
+      seed 3: A (44 pairs) 14.6 [6.2, 21.8]; B (7 pairs) 2.7 [0.7, 5.4]; C (113 pairs) 2.4 [0.0, 5.6]; Bu (5 pairs) 1.8 [0.0, 4.2]; Br (2 pairs) 0.9 [0.0, 2.6]; total 19.8
+      seed 4: A (44 pairs) 15.5 [8.4, 21.4]; B (10 pairs) 2.4 [0.7, 4.3]; C (110 pairs) 0.3 [-2.2, 2.8]; Bu (7 pairs) 2.1 [0.5, 3.9]; Br (3 pairs) 0.3 [0.0, 1.1]; total 18.3
+      seed 5: A (44 pairs) 16.8 [8.8, 23.4]; B (7 pairs) 3.0 [0.8, 5.9]; C (113 pairs) 0.3 [-3.7, 4.9]; Bu (6 pairs) 2.4 [0.3, 5.3]; Br (1 pairs) 0.6 [0.0, 2.3]; total 20.1
+   threshold 0.95, rounds 51-60: four-seed mean A 15.4 [7.7, 22.0]; B 2.5 [0.9, 4.2] (B unranked 1.8 [0.3, 3.4]; B ranked below 44 0.7 [0.0, 1.9]); C 0.4 [-2.4, 3.4]; total 18.3
+      seed 2: A (44 pairs) 14.6 [6.0, 22.2]; B (7 pairs) 1.7 [0.1, 3.7]; C (113 pairs) -1.1 [-6.2, 3.3]; Bu (5 pairs) 0.8 [-0.4, 2.2]; Br (2 pairs) 0.9 [0.0, 2.6]; total 15.2
+      seed 3: A (44 pairs) 14.4 [6.0, 21.7]; B (7 pairs) 2.5 [0.7, 4.8]; C (113 pairs) 0.9 [-1.7, 3.8]; Bu (5 pairs) 1.6 [0.0, 3.7]; Br (2 pairs) 0.9 [0.0, 2.6]; total 17.8
+      seed 4: A (44 pairs) 16.1 [8.9, 21.8]; B (10 pairs) 2.7 [0.8, 4.6]; C (110 pairs) 0.1 [-1.5, 1.6]; Bu (7 pairs) 2.3 [0.5, 4.3]; Br (3 pairs) 0.3 [0.0, 1.1]; total 18.8
+      seed 5: A (44 pairs) 16.4 [8.5, 23.1]; B (7 pairs) 3.0 [0.8, 5.9]; C (113 pairs) 1.7 [-1.9, 5.9]; Bu (6 pairs) 2.4 [0.3, 5.3]; Br (1 pairs) 0.6 [0.0, 2.3]; total 21.2
+
+==============================================================================================================
+ADDITIONS FOR THE THEORY SECTION
+A. Negative sensitivities. d = a - b (rate with a right twin record minus rate with a wrong one).
+   diag_transfer's per-pair formula never forms d and applies no treatment to it: pair_chain uses a and b as they are, so a negative d is KEPT (the member is then more likely right when its twin's record is wrong). Code line (spiderworld/diag_transfer.py, pair_chain): `p0 = a0 if x1_ else b0          # member 0 reads member 1's record` (and `p1 = a1 if x0_ else b1`). With constant rates a pair's gap decays as (d_1 d_2)^(r/2) every round trip, so a negative product makes it alternate in sign. (Clipping at 0, max(lambda, 0), happens only in section AA's ranking, freeze_tail.rank_pairs, not in the formula.)
+   one-round probe (diag_transfer F0 rates; 55 fallback cells): questions with d < 0: 16 of 328; pairs with a member d < 0: 16 of 164; pairs with d_1 x d_2 < 0: 6; pairs with both d < 0 (product > 0): 0; among the 273 questions with both conditions measured: 4
+   full-run rates for target seed 2 (measured on seed 3): questions with d < 0: 12 of 328; pairs with a member d < 0: 12 of 164; pairs with d_1 x d_2 < 0: 2; pairs with both d < 0 (product > 0): 0
+   full-run rates for target seed 3 (measured on seed 2): questions with d < 0: 11 of 328; pairs with a member d < 0: 11 of 164; pairs with d_1 x d_2 < 0: 1; pairs with both d < 0 (product > 0): 0
+   full-run rates for target seed 4 (measured on seed 5): questions with d < 0: 12 of 328; pairs with a member d < 0: 12 of 164; pairs with d_1 x d_2 < 0: 3; pairs with both d < 0 (product > 0): 0
+   full-run rates for target seed 5 (measured on seed 4): questions with d < 0: 12 of 328; pairs with a member d < 0: 12 of 164; pairs with d_1 x d_2 < 0: 2; pairs with both d < 0 (product > 0): 0
+C. Retained share per round trip, G(t+2) / G(t), observed four-run mean on the 328. DEFINED AFTER THE RUNS (post hoc; no prediction). It is a ratio of noisy numbers. Its interval resamples the 20 databases with the four runs held fixed: in each resample both G(t+2) and G(t) are the database-weighted four-run means of the same questions' observed gold-minus-wrong outcomes, recomputed from the fixed run files. It covers which databases (clusters of questions) happen to be in the benchmark; it does NOT cover run-to-run (sampling) variation of the model, which would need more runs, beyond the four-run averaging already in the point value.
+   all even t from 2 to 58 (one row): t2 0.876 [0.807, 0.918]; t4 0.912 [0.808, 0.964]; t6 0.964 [0.876, 1.025]; t8 0.942 [0.867, 0.991]; t10 0.969 [0.894, 1.010]; t12 0.977 [0.938, 1.052]; t14 0.956 [0.903, 1.013]; t16 0.938 [0.867, 1.003]; t18 0.964 [0.925, 1.004]; t20 1.010 [0.979, 1.055]; t22 0.956 [0.906, 1.008]; t24 0.989 [0.918, 1.055]; t26 1.014 [0.960, 1.117]; t28 0.982 [0.928, 1.010]; t30 0.986 [0.943, 1.045]; t32 0.953 [0.855, 1.008]; t34 0.977 [0.890, 1.042]; t36 0.937 [0.814, 0.986]; t38 1.046 [1.015, 1.144]; t40 1.004 [0.957, 1.049]; t42 0.976 [0.884, 1.030]; t44 0.988 [0.932, 1.046]; t46 1.008 [0.911, 1.089]; t48 0.992 [0.910, 1.105]; t50 0.975 [0.893, 1.028]; t52 1.000 [0.882, 1.091]; t54 1.017 [0.975, 1.133]; t56 1.025 [0.966, 1.135]; t58 0.963 [0.883, 1.012]
+D. Test sizes (n = calls behind each rate).
+   one-round probe, condition twin_gold (right twin note), n per question (n: questions): {24: 328}
+   one-round probe, condition twin_wrong (wrong twin note), n per question (n: questions): {0: 55, 24: 273}
+   (probe: 18 files; 8 samples per source memory x 3 sources = 24 per condition; a call also counts under every condition with an identical prompt (cells above 24 on the 328: 0); 0 = condition not measured (the twin has no wrong note) -> diag_transfer's fallback, the mean over measured questions)
+   full-run rates for target seed 2 (seed 3, 2 runs x 60 generations): n with a right twin record min/q1/median/q3/max [1, 2, 44, 90, 120] (zero for 0); with a wrong one [0, 30, 76, 118, 119] (zero for 29); both [118, 120, 120, 120, 120] (the rest of the 120 steps showed no twin record)
+   full-run rates for target seed 3 (seed 2, 2 runs x 60 generations): n with a right twin record min/q1/median/q3/max [1, 2, 46, 88, 120] (zero for 0); with a wrong one [0, 31, 74, 118, 119] (zero for 26); both [118, 120, 120, 120, 120] (the rest of the 120 steps showed no twin record)
+   full-run rates for target seed 4 (seed 5, 2 runs x 60 generations): n with a right twin record min/q1/median/q3/max [1, 2, 60, 90, 120] (zero for 0); with a wrong one [0, 30, 60, 118, 119] (zero for 33); both [114, 120, 120, 120, 120] (the rest of the 120 steps showed no twin record)
+   full-run rates for target seed 5 (seed 4, 2 runs x 60 generations): n with a right twin record min/q1/median/q3/max [1, 2, 34, 90, 120] (zero for 0); with a wrong one [0, 30, 85, 118, 119] (zero for 29); both [116, 120, 120, 120, 120] (the rest of the 120 steps showed no twin record)
+E. 'One round under-predicts, six rounds over-predicts' and 'smoothing the rates even slightly makes the forecast decay toward zero'. The scratch figure scripts contain no smoothing computation; both remarks match committed rows of diag_transfer section 2 (gap forecast at round 60 against the observed 18.1, four-target-seed means). Recomputed here with diag_transfer's functions:
+   one-round probe rates (F0 probe24 only): forecast gap at round 60 13.5 (round 6 19.9, round 20 15.3); observed 18.1
+   six-round rates, raw r/n (F1e loop g1-6 other seed [mle]): forecast gap at round 60 24.9 (round 6 30.0, round 20 25.8); observed 18.1
+   six-round rates, add-0.5 (F1e ... [jeff]): forecast gap at round 60 0.0 (round 6 11.7, round 20 1.1); observed 18.1
+   sixty-round rates, raw r/n (F1full ... [mle]): forecast gap at round 60 17.2 (round 6 29.7, round 20 22.1); observed 18.1
+   sixty-round rates, add-0.5 (F1full ... [jeff]): forecast gap at round 60 6.2 (round 6 26.0, round 20 15.3); observed 18.1
+   Pseudo-count: diag_transfer's [jeff] estimator, (r + 0.5) / (n + 1), i.e. kappa = 0.5 added to the right and to the wrong count of each (question, state). The deck states no kappa; it is taken to be this row (the only smoothing in a committed output). With it the sixty-round forecast at round 60 falls from 17.2 to 6.2, the six-round one from 24.9 to 0.0.
+   No interval: these are reproductions of printed diagnostic rows.
+G. How the per-pair formula's rates are conditioned (diag_transfer.py: loop_counts 98-107, rates_from_counts 125-142, F1full 304-312). For target seed t the counts come from the partner seed's gold-start AND wrong-start runs pooled, generations 1-60 (generation 1 shows the planted start records, 2-60 the loop's own records). For question q: denominator n_C = number of (run, generation) steps in which q was answered while its twin's record in memory was correct (twin_state 'C'); numerator r_C = those of them in which q's answer was strictly right; a = r_C / n_C. Likewise n_W, r_W, b with twin_state 'W'. Steps with no twin record ('A') are in neither. Nothing else is conditioned on: the up-to-four other same-database records shown (which ones, how many, right or wrong), the question's own earlier answers, the start and the generation are all averaged over as they occurred in those two runs. n = 0 -> the rate pooled over the 328 ([mle], rates_from_counts line 138).
+F. Effect of the other records with the twin's record held fixed.
+   The one-round probe (freeze_tail.py:9-14; probe cfg 'source_cfg'): three source memories = the memory after generation 6 of the seed-0 exec f = 0 runs from the gold, the wrong and the empty start; 8 samples per (question, condition, source). In twin_gold / twin_wrong the twin's record is replaced by the same planted record in every source, while the up-to-four other records are whatever that source memory holds. freeze_tail.lambdas and diag_transfer pool the three sources. Split by source on the 328 (question-averaged rates, aliases counted under each condition as those scorers count them; database-bootstrap intervals):
+   twin record right  source gold : 66.3 [59.3, 73.7]% right (n 328 questions; mean wrong other records shown 0.74)
+   twin record right  source wrong: 62.5 [56.1, 69.5]% right (n 328 questions; mean wrong other records shown 1.25)
+   twin record right  source empty: 62.8 [56.5, 69.8]% right (n 328 questions; mean wrong other records shown 1.10)
+   twin record right  gold-start minus wrong-start source memory (other records' effect at this twin state): +3.9 [+0.5, +8.6] points
+   twin record wrong  source gold : 16.8 [12.0, 23.3]% right (n 273 questions; mean wrong other records shown 0.74)
+   twin record wrong  source wrong: 16.1 [10.9, 23.3]% right (n 273 questions; mean wrong other records shown 1.27)
+   twin record wrong  source empty: 15.3 [10.6, 21.9]% right (n 273 questions; mean wrong other records shown 1.09)
+   twin record wrong  gold-start minus wrong-start source memory (other records' effect at this twin state): +0.7 [-1.0, +2.2] points
+   no twin record     source gold : 38.3 [32.0, 46.9]% right (n 328 questions; mean wrong other records shown 0.74)
+   no twin record     source wrong: 31.8 [27.6, 37.7]% right (n 328 questions; mean wrong other records shown 1.25)
+   no twin record     source empty: 36.1 [31.1, 43.2]% right (n 328 questions; mean wrong other records shown 1.10)
+   no twin record     gold-start minus wrong-start source memory (other records' effect at this twin state): +6.4 [+1.7, +12.8] points
+   Caveat: the source memories differ in more than the other records' correctness (which questions hold a record, and the record contents), and the probe questions are U's twinned questions only.
+   Committed measurements to cite instead of or beside this split:
+   - Section AC (randomised flips; flip/score_flip_qwen3.8-27b.txt lines 4-5, 12, 16-17): with the twin's record NOT flipped, the rise in P(wrong) at generation 1 per shown other record flipped to wrong, S_wrong = +0.0092 [+0.0003, +0.0198] over all targets (n 15412) and +0.0224 [-0.0013, +0.0524] on targets in U (n 4402); against T_wrong = +0.649 [+0.521, +0.752] for a twin record flipped to wrong. This is the pre-registered, randomised, in-loop measurement at a fixed twin record and the one to cite for the loop (question set: all targets, and U = 344 beside it; not the 328 exactly).
+   - The read rule (summary.txt section B, factorial-eligible targets, 264, harvest-time notes, not the 328): twin correct shown first, other records wrong 0 / 2 / 4 of 4: 71.2 / 63.3 / 57.3% (direct style); twin wrong first: 16.3 / 16.0 / 14.5%; twin absent: 45.6 / 36.0 / 30.4%. A controlled cell design, larger effects than in the loop because all four other records are planted wrong notes.
+   - Section E's no-twin-record arm (followups/score_followups_qwen3.8-27b.txt lines 198-204) removes the twin record, so it does not hold it fixed; section AF (16 other records instead of 4, fanout/) changes how many are shown. Neither is the fixed-twin contrast asked for.
+
+R1. Forecast of the round-60 gap by rate source, and forecast minus observed with a PAIRED database-bootstrap interval (the same resamples for forecast and observed; rates recomputed in each resample as in S2, pooled fallbacks included). Per-seed handling as diag_transfer: every loop-rate source is measured on the partner seed's gold- and wrong-start runs (2<->3, 4<->5) over its window and forecasts the target seed; forecast minus observed is formed per target seed and averaged over the four. The probe rates are one set for every target seed (fallback for an unmeasured wrong condition: the mean rate over measured questions, recomputed per resample).
+   one-round probe (F0 probe24 only)       : forecast 13.5 [6.9, 18.8]; forecast minus observed -4.5 [-12.4, +0.3]
+   six rounds, raw r/n (F1e [mle])         : forecast 24.9 [15.4, 33.5]; forecast minus observed +6.9 [+1.0, +13.0]
+   six rounds, add-0.5 (F1e [jeff])        : forecast 0.0 [0.0, 0.0]; forecast minus observed -18.1 [-26.8, -8.2]
+   sixty rounds, raw r/n (F1full [mle])    : forecast 17.2 [9.9, 23.6]; forecast minus observed -0.9 [-3.8, +2.1]
+   sixty rounds, add-0.5 (F1full [jeff])   : forecast 6.2 [3.5, 8.5]; forecast minus observed -11.9 [-18.4, -4.6]
+   check: the sixty-rounds-raw row reproduces S2's line exactly (forecast minus observed at round 60 -0.9 [-3.8, +2.1]: same value and interval to 1e-12)
+
+R2. HOW THE ONE-ROUND TEST WAS RUN (written by spiderworld/stateprobe.py, the state probe; files probe/, read as freeze_tail.probe_files and diag_transfer.probe_counts read them)
+   files: 18 (3 sources x 6 shards); the set equals the one freeze_tail.probe_files reads for section AA's ranking: yes
+   source memories (start, seed, after generation, judge, f): [('empty', 0, 6, 'exec', 0.0), ('gold', 0, 6, 'exec', 0.0), ('wrong', 0, 6, 'exec', 0.0)] - the memory after generation 6 of the seed-0 exec f = 0 runs from the correct (gold), wrong and empty start: confirmed
+   conditions: ['as_is', 'twin_gold', 'twin_removed', 'twin_wrong'] (as_is = the memory unchanged; twin_gold = the twin's record replaced by the gold query; twin_wrong = by the twin's harvest wrong note; twin_removed = no twin record). Samples K = [8] per (question, condition, source)
+   calls per (question, condition, source) on the 328, conditions twin_gold / twin_wrong: run under the condition itself {8: 1501}; counted with aliases (identical prompts of another condition, the 'also' field) {8: 1803}; so 8 per source and 24 per condition pooled: confirmed
+   twin_wrong unmeasured for 55 of the 328 questions; for 55 of them the twin has no harvest wrong note (nothing to plant) - all; they lie in 55 pairs (0 with both members unmeasured)
+   what uses those cells: the per-pair formula's probe-only forecast (F0) puts in the mean planted b over the measured questions (diag_transfer.rates_probe, diag_transfer.py:145-160); section AA's ranking leaves the pair out (freeze_tail.rank_pairs, freeze_tail.py:138-144): 55 pairs left out, equal to these 55: yes
+   total model calls of the probe: 27736 (sum of the files' meta.calls; res.calls gives 27736; aliased conditions are not called again)
+   section AA's ranking (frozen_pairs) computed from exactly these counts: yes (every ranked member's n and r for twin_gold and twin_wrong equal the counts here; the ranking uses raw r/n with no fallback, lambda = a - b clipped at 0 in the product)
+
+R3. OTHER RECORDS AGAINST THE TWIN RECORD (section AC; READ from flip/score_flip_qwen3.8-27b.txt, not recomputed; generation 1; flip minus control; 95% database intervals as printed there)
+   set U (the 344 questions of U; target-steps whose twin's record was flipped, n 336): twin record flipped to wrong, rise in P(wrong) T_wrong +0.649 [+0.521, +0.752] (line 12); flipped to right, rise in P(right) T_right +0.423 [+0.344, +0.510] (n 766, line 13)
+   set U (targets in U whose twin's record was not flipped, n 4402): per shown other record flipped to wrong, rise in P(wrong) S_wrong +0.0224 [-0.0013, +0.0524] (line 17)
+   set all targets (all 1034 questions; targets whose twin's record was not flipped, n 15412): S_wrong +0.0092 [+0.0003, +0.0198] (line 16)
+   The twin effect is printed for U only (flip scorer section TWIN, 'targets in U whose twin's record was flipped'); quote T_wrong and S_wrong on U together.
+
+R4. THINKING ON AGAINST OFF, round 20, the 328 session questions (sections AT, BH: off; BB, BB-2: on; seeds 0, 1, 2), loaded with score_think2.load_on / load_off and score_session.acc (round 20); pooled = the mean of the three seeds' statistics recomputed in every resample, on - off paired (score_think2.py:331-340)
+   check: the per-start pooled values reproduce score_think2's printed ones (correct start off 72.3 / on 52.5, wrong start off 23.0 / on 32.6, with their intervals): ok
+   seed 0: mean of the two starts, thinking off 48.5 [43.1, 53.5], on 40.4 [33.5, 48.8]; on - off -8.1 [-15.7, -1.8]
+   seed 1: mean of the two starts, thinking off 47.9 [42.2, 53.7], on 43.6 [36.9, 52.0]; on - off -4.3 [-10.6, +2.5]
+   seed 2: mean of the two starts, thinking off 46.5 [40.8, 51.9], on 43.8 [37.2, 52.0]; on - off -2.7 [-9.6, +3.1]
+   pooled: thinking off 47.6 [42.2, 52.7], on 42.6 [36.0, 50.7]; on - off -5.0 [-11.7, +0.5] points
+
+NOT ESTABLISHED: one model, one task; four runs per start (two of them, seeds 2 and 3, helped define the bistable pairs); about 15-20 database clusters, so the intervals are rough; S2, S3 and S6 were defined after the runs were seen (retrospective).

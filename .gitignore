@@ -1,0 +1,12 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# outputs of make quickstart / reproduce / loop / data
+outputs/
+figures/*.png
+data/spider_full/
+model-remembers-mistakes/
+.DS_Store

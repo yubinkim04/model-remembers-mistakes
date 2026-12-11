@@ -1,0 +1,511 @@
+{
+ "model": "qwen3.8-27b",
+ "gens": 3,
+ "resamples": 2000,
+ "n_comparisons": 16,
+ "n_U": 344,
+ "files": [
+  {
+   "file": "start_FAG_seed0.json",
+   "tag": "FAG",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 39,
+    "to_right": 44
+   },
+   "T_wrong_n": 37,
+   "T_right_n": 41,
+   "S_n": 955,
+   "c_n": 10,
+   "d_n": 28
+  },
+  {
+   "file": "start_FBG_seed0.json",
+   "tag": "FBG",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 33,
+    "to_right": 36
+   },
+   "T_wrong_n": 33,
+   "T_right_n": 33,
+   "S_n": 967,
+   "c_n": 8,
+   "d_n": 22
+  },
+  {
+   "file": "start_FAG_seed1.json",
+   "tag": "FAG",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 38,
+    "to_right": 39
+   },
+   "T_wrong_n": 37,
+   "T_right_n": 34,
+   "S_n": 962,
+   "c_n": 10,
+   "d_n": 27
+  },
+  {
+   "file": "start_FBG_seed1.json",
+   "tag": "FBG",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 32,
+    "to_right": 43
+   },
+   "T_wrong_n": 32,
+   "T_right_n": 35,
+   "S_n": 964,
+   "c_n": 12,
+   "d_n": 28
+  },
+  {
+   "file": "start_FAW_seed0.json",
+   "tag": "FAW",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 6,
+    "to_right": 75
+   },
+   "T_wrong_n": 6,
+   "T_right_n": 69,
+   "S_n": 958,
+   "c_n": 7,
+   "d_n": 5
+  },
+  {
+   "file": "start_FBW_seed0.json",
+   "tag": "FBW",
+   "seed": 0,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 13,
+    "to_right": 51
+   },
+   "T_wrong_n": 13,
+   "T_right_n": 49,
+   "S_n": 972,
+   "c_n": 3,
+   "d_n": 11
+  },
+  {
+   "file": "start_FAW_seed1.json",
+   "tag": "FAW",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 8,
+    "to_right": 61
+   },
+   "T_wrong_n": 7,
+   "T_right_n": 54,
+   "S_n": 971,
+   "c_n": 5,
+   "d_n": 4
+  },
+  {
+   "file": "start_FBW_seed1.json",
+   "tag": "FBW",
+   "seed": 1,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 12,
+    "to_right": 66
+   },
+   "T_wrong_n": 11,
+   "T_right_n": 61,
+   "S_n": 960,
+   "c_n": 9,
+   "d_n": 8
+  },
+  {
+   "file": "start_FAG_seed2.json",
+   "tag": "FAG",
+   "seed": 2,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 31,
+    "to_right": 38
+   },
+   "T_wrong_n": 29,
+   "T_right_n": 34,
+   "S_n": 971,
+   "c_n": 9,
+   "d_n": 23
+  },
+  {
+   "file": "start_FBG_seed2.json",
+   "tag": "FBG",
+   "seed": 2,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 32,
+    "to_right": 37
+   },
+   "T_wrong_n": 31,
+   "T_right_n": 31,
+   "S_n": 969,
+   "c_n": 7,
+   "d_n": 22
+  },
+  {
+   "file": "start_FAG_seed3.json",
+   "tag": "FAG",
+   "seed": 3,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 32,
+    "to_right": 54
+   },
+   "T_wrong_n": 31,
+   "T_right_n": 46,
+   "S_n": 955,
+   "c_n": 7,
+   "d_n": 23
+  },
+  {
+   "file": "start_FBG_seed3.json",
+   "tag": "FBG",
+   "seed": 3,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 28,
+    "to_right": 45
+   },
+   "T_wrong_n": 27,
+   "T_right_n": 34,
+   "S_n": 969,
+   "c_n": 8,
+   "d_n": 24
+  },
+  {
+   "file": "start_FAW_seed2.json",
+   "tag": "FAW",
+   "seed": 2,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 18,
+    "to_right": 61
+   },
+   "T_wrong_n": 18,
+   "T_right_n": 48,
+   "S_n": 964,
+   "c_n": 7,
+   "d_n": 13
+  },
+  {
+   "file": "start_FBW_seed2.json",
+   "tag": "FBW",
+   "seed": 2,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 9,
+    "to_right": 68
+   },
+   "T_wrong_n": 9,
+   "T_right_n": 64,
+   "S_n": 959,
+   "c_n": 12,
+   "d_n": 8
+  },
+  {
+   "file": "start_FAW_seed3.json",
+   "tag": "FAW",
+   "seed": 3,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 10,
+    "to_right": 75
+   },
+   "T_wrong_n": 9,
+   "T_right_n": 67,
+   "S_n": 955,
+   "c_n": 7,
+   "d_n": 8
+  },
+  {
+   "file": "start_FBW_seed3.json",
+   "tag": "FBW",
+   "seed": 3,
+   "gens": 3,
+   "n_flipped": {
+    "to_wrong": 6,
+    "to_right": 70
+   },
+   "T_wrong_n": 6,
+   "T_right_n": 66,
+   "S_n": 961,
+   "c_n": 8,
+   "d_n": 5
+  }
+ ],
+ "prereg": {
+  "verdicts": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "a": [
+   0.45,
+   0.7
+  ],
+  "b": {
+   "upper": 0.02,
+   "point": null
+  },
+  "c": {
+   "flip": 0.6,
+   "control": 0.15
+  },
+  "d": [
+   0.15,
+   0.6
+  ],
+  "e": 1.5
+ },
+ "T_wrong": {
+  "value": 0.6488,
+  "ci": [
+   0.5208,
+   0.7517
+  ],
+  "n": 336
+ },
+ "T_right": {
+  "value": 0.423,
+  "ci": [
+   0.3443,
+   0.5105
+  ],
+  "n": 766
+ },
+ "S": {
+  "all": {
+   "intercept": {
+    "value": -0.0004,
+    "ci": [
+     -0.0027,
+     0.0025
+    ]
+   },
+   "S_wrong": {
+    "value": 0.0092,
+    "ci": [
+     0.0003,
+     0.0198
+    ]
+   },
+   "S_right": {
+    "value": -0.0007,
+    "ci": [
+     -0.0056,
+     0.0044
+    ]
+   },
+   "n": 15412,
+   "n_with_wrong_flip_shown": 1177,
+   "n_with_right_flip_shown": 2844,
+   "shown_flipped_to_wrong": 1239,
+   "shown_flipped_to_right": 3127
+  },
+  "U": {
+   "intercept": {
+    "value": -0.0012,
+    "ci": [
+     -0.0089,
+     0.0058
+    ]
+   },
+   "S_wrong": {
+    "value": 0.0224,
+    "ci": [
+     -0.0013,
+     0.0524
+    ]
+   },
+   "S_right": {
+    "value": -0.0011,
+    "ci": [
+     -0.0125,
+     0.0172
+    ]
+   },
+   "n": 4402,
+   "n_with_wrong_flip_shown": 386,
+   "n_with_right_flip_shown": 985,
+   "shown_flipped_to_wrong": 413,
+   "shown_flipped_to_right": 1085
+  }
+ },
+ "c": {
+  "flip": {
+   "value": 0.9147,
+   "ci": [
+    0.7948,
+    1.0
+   ]
+  },
+  "control": {
+   "value": 0.0155,
+   "ci": [
+    0.0,
+    0.0263
+   ]
+  },
+  "diff": {
+   "value": 0.8992,
+   "ci": [
+    0.7701,
+    1.0
+   ]
+  },
+  "n": 129,
+  "n_pairs": 22
+ },
+ "d": [
+  {
+   "gen": 1,
+   "n": 259,
+   "excess": {
+    "value": 0.6332,
+    "ci": [
+     0.503,
+     0.7489
+    ]
+   },
+   "flipped_member": {
+    "value": 0.0193,
+    "ci": [
+     -0.0111,
+     0.0633
+    ]
+   },
+   "twin": {
+    "value": 0.6139,
+    "ci": [
+     0.4889,
+     0.7133
+    ]
+   }
+  },
+  {
+   "gen": 2,
+   "n": 259,
+   "excess": {
+    "value": 0.5521,
+    "ci": [
+     0.4178,
+     0.6737
+    ]
+   },
+   "flipped_member": {
+    "value": 0.5444,
+    "ci": [
+     0.4237,
+     0.6407
+    ]
+   },
+   "twin": {
+    "value": 0.0077,
+    "ci": [
+     -0.0213,
+     0.0537
+    ]
+   }
+  },
+  {
+   "gen": 3,
+   "n": 259,
+   "excess": {
+    "value": 0.529,
+    "ci": [
+     0.3814,
+     0.6584
+    ]
+   },
+   "flipped_member": {
+    "value": 0.0193,
+    "ci": [
+     -0.0297,
+     0.0791
+    ]
+   },
+   "twin": {
+    "value": 0.5097,
+    "ci": [
+     0.3899,
+     0.6089
+    ]
+   }
+  }
+ ],
+ "e": [
+  {
+   "gen": 1,
+   "n": 3430,
+   "diff_points": {
+    "value": 0.17,
+    "ci": [
+     -0.53,
+     0.92
+    ]
+   }
+  },
+  {
+   "gen": 2,
+   "n": 3430,
+   "diff_points": {
+    "value": 0.44,
+    "ci": [
+     -0.43,
+     1.42
+    ]
+   }
+  },
+  {
+   "gen": 3,
+   "n": 3430,
+   "diff_points": {
+    "value": -0.17,
+    "ci": [
+     -1.07,
+     0.76
+    ]
+   }
+  }
+ ],
+ "verdicts": {
+  "a": {
+   "value": 0.6488,
+   "holds": true
+  },
+  "b": {
+   "value": 0.0092,
+   "upper": 0.0198,
+   "holds": true
+  },
+  "c": {
+   "flip": 0.9147,
+   "control": 0.0155,
+   "holds": true
+  },
+  "d": {
+   "value": 0.529,
+   "holds": true
+  },
+  "e": {
+   "value": -0.17,
+   "holds": true
+  },
+  "spread": "AC(b) and AC(e) hold: no sign that errors spread beyond the pair"
+ }
+}
